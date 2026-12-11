@@ -1552,12 +1552,13 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
           <div class="admin-note">User affiche uniquement l’administrateur connecté. Target affiche les deux cibles e-mail des administrateurs NOVANOD.</div>
           <div id="message-target-status" class="status-msg"></div>
           <label class="form-label" for="message-topic-id">Topic Appwrite</label>
-          <select id="message-topic-id" class="input-field" required>
-            <option value="nova_admin" selected>nova_admin — Notifications administratives</option>
+          <select id="message-topic-id" class="input-field">
+            <option value="" selected>Utilisateurs cochés ci-dessus</option>
+            <option value="nova_admin">nova_admin — Notifications administratives</option>
             <option value="nova_security">nova_security — Alertes de sécurité</option>
             <option value="nova_clients">nova_clients — Notifications clients</option>
           </select>
-          <div class="admin-note">Les messages sont envoyés au Topic sélectionné. Les abonnés de ce Topic reçoivent la notification selon leurs abonnements et les canaux configurés dans Appwrite Messaging.</div>
+          <div class="admin-note">Choisis un Topic ou laisse « Utilisateurs cochés ci-dessus » pour envoyer uniquement aux comptes sélectionnés. Pour Push, chaque appareil doit être enregistré et abonné au canal Push dans Appwrite.</div>
           <div class="admin-form-grid">
             <div><label class="form-label" for="message-cc-targets">CC Targets (facultatif)</label><input id="message-cc-targets" class="input-field" placeholder="Laisser vide"></div>
             <div><label class="form-label" for="message-bcc-targets">BCC Targets (facultatif)</label><input id="message-bcc-targets" class="input-field" placeholder="Laisser vide"></div>
