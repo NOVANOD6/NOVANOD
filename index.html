@@ -711,6 +711,22 @@
     @media (min-width:700px){.nod-dashboard{max-width:820px}.nod-dashboard-actions{max-width:580px}.nod-art-button{min-height:100px}.nod-character-hotspot{right:3%;width:25%;}.nod-popup-ticket{max-width:370px;}}
     @media (max-height:500px) and (orientation:landscape){.nod-dashboard{padding-top:34px;gap:5px;min-height:95vh}.nod-dashboard-heading h1{font-size:24px}.nod-dashboard-heading{margin-bottom:0}.nod-art-button{min-height:42px;font-size:16px;padding:6px}.nod-popup-ticket{min-height:44px;bottom:5%;}.nod-logout{min-height:28px}.nod-subpage{padding-top:40px;min-height:90vh;}}
 
+  
+    /* BROUILLON MEDIA — images originales en fonds de véritables boutons */
+    .nod-media-gallery{position:relative;z-index:6;width:min(100%,620px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 auto 8px;}
+    .nod-media-tile{position:relative;display:flex;align-items:flex-end;justify-content:center;min-width:0;aspect-ratio:1.55/1;overflow:hidden;border:2px solid #FFF0C8;border-radius:11px;padding:7px;background-color:#3B1420;background-image:linear-gradient(0deg,rgba(25,7,13,.78),rgba(25,7,13,.02) 72%),var(--tile-image);background-size:cover;background-position:center;color:#FFFBD0;font:800 clamp(8px,1.1vw,11px) var(--font-body);letter-spacing:.35px;text-shadow:0 1px 3px #000;cursor:pointer;box-shadow:0 3px 0 #3B1420;}
+    .nod-media-tile:active{transform:translateY(3px);box-shadow:0 0 0 #3B1420;}
+    .nod-media-tile:focus-visible,.nod-character-hotspot:focus-visible{outline:3px solid #FFFBD0;outline-offset:3px;}
+    .nod-media-tile-wide{grid-column:span 3;aspect-ratio:4.8/1;}
+    .nod-media-page{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:#3B1420;}
+    .nod-page-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background:#3B1420;}
+    .nod-media-page:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,7,14,.25),rgba(28,7,14,.68));z-index:-1;pointer-events:none;}
+    .nod-page-content{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;}
+    .nod-page-content .btn-3d{flex-shrink:0;}
+    @media(max-width:520px){.nod-media-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.nod-media-tile{aspect-ratio:1.35/1}.nod-media-tile-wide{grid-column:span 2;aspect-ratio:2.8/1}.nod-dashboard{padding-top:54px}.nod-dashboard-actions{gap:7px}}
+    @media(orientation:landscape) and (max-height:500px){.nod-media-gallery{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,700px);gap:5px;margin-bottom:3px}.nod-media-tile{aspect-ratio:1.7/1;padding:4px}.nod-media-tile-wide{grid-column:span 1;aspect-ratio:1.7/1}.nod-dashboard{max-width:900px}.nod-dashboard-actions{width:min(65%,600px)}}
+    @media(min-width:900px){.nod-media-gallery{max-width:720px;gap:10px}.nod-media-tile{aspect-ratio:1.8/1}}
+
   </style>
 </head>
 <body>
@@ -1127,6 +1143,18 @@
         <span aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span><i id="notification-unread-dot"></i>
       </button>
 
+
+      <div class="nod-media-gallery" aria-label="Explorer les univers NOVANOD">
+        <button class="nod-media-tile" style="--tile-image:url('Brouillon/IMG-20260918-WA0002.jpg')" type="button" aria-label="Découvrir l'univers NOVANOD — image 1" onclick="navigateTo('screen-lore')"><span>THE STORY</span></button>
+        <button class="nod-media-tile" style="--tile-image:url('Brouillon/IMG-20261115-WA0000.jpg')" type="button" aria-label="Découvrir l'univers NOVANOD — image 2" onclick="navigateTo('screen-lore')"><span>THE STORY</span></button>
+        <button class="nod-media-tile" style="--tile-image:url('Brouillon/IMG-20261123-WA0000.jpg')" type="button" aria-label="Découvrir l'univers NOVANOD — image 3" onclick="navigateTo('screen-lore')"><span>THE STORY</span></button>
+        <button class="nod-media-tile" style="--tile-image:url('Brouillon/IMG-20261203-WA0000.jpg')" type="button" aria-label="Accéder à la boutique — image 4" onclick="navigateTo('screen-store')"><span>NOD STORE</span></button>
+        <button class="nod-media-tile" style="--tile-image:url('Brouillon/IMG-20261205-WA0001.jpg')" type="button" aria-label="Accéder à la boutique — image 5" onclick="navigateTo('screen-store')"><span>NOD STORE</span></button>
+        <button class="nod-media-tile" style="--tile-image:url('Brouillon/IMG-20261205-WA0004.jpg')" type="button" aria-label="Accéder à la boutique — image 6" onclick="navigateTo('screen-store')"><span>NOD STORE</span></button>
+        <button class="nod-media-tile" style="--tile-image:url('Brouillon/IMG-20261208-WA0001.jpg')" type="button" aria-label="Entrer dans NOD'S ROOM — image 7" onclick="navigateTo('screen-pop-up')"><span>NOD'S ROOM</span></button>
+        <button class="nod-media-tile" style="--tile-image:url('Brouillon/IMG-20261208-WA0002.jpg')" type="button" aria-label="Entrer dans NOD'S ROOM — image 8" onclick="navigateTo('screen-pop-up')"><span>NOD'S ROOM</span></button>
+        <button class="nod-media-tile nod-media-tile-wide" style="--tile-image:url('Brouillon/IMG-20261208-WA0006.jpg')" type="button" aria-label="Entrer dans NOD'S ROOM — image 9" onclick="navigateTo('screen-pop-up')"><span>EXPLORE NOD</span></button>
+      </div>
       <div class="nod-dashboard-actions">
         <button class="nod-art-button nod-lore-button" type="button" onclick="navigateTo('screen-lore')">
           <span class="nod-art-label">LORE (THE STORY)</span>
@@ -1154,18 +1182,20 @@
       <button class="btn-3d btn-light" onclick="navigateBack()">Retour</button>
     </div>
 
-    <div id="screen-store" class="view-screen nod-subpage">
-      <h2>NOD STORE</h2>
+    <div id="screen-store" class="view-screen nod-subpage nod-media-page nod-store-page">
+      <video class="nod-page-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="Brouillon/NOD%20pre-shop%20bg.mp4" type="video/mp4"></video>
+      <div class="nod-page-content"><h2>NOD STORE</h2>
       <p>Bienvenue dans la boutique NOVANOD.</p>
       <button class="btn-3d btn-red" type="button" onclick="showToast('La boutique sera ouverte dans cette section.')">Découvrir la boutique</button>
-      <button class="btn-3d btn-light" onclick="navigateBack()">Retour</button>
+      <button class="btn-3d btn-light" onclick="navigateBack()">Retour</button></div>
     </div>
 
-    <div id="screen-pop-up" class="view-screen nod-subpage">
-      <h2>NOD'S ROOM</h2>
+    <div id="screen-pop-up" class="view-screen nod-subpage nod-media-page nod-room-page">
+      <video class="nod-page-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="Brouillon/NOD%27s%20ROOM%20wesite%20animation.mp4" type="video/mp4"></video>
+      <div class="nod-page-content"><h2>NOD'S ROOM</h2>
       <p class="nod-popup-date">POP UP · 29/12/26</p>
       <p>Retrouve ici les informations de l'événement NOD'S ROOM.</p>
-      <button class="btn-3d btn-light" onclick="navigateBack()">Retour</button>
+      <button class="btn-3d btn-light" onclick="navigateBack()">Retour</button></div>
     </div>
 
     <div id="screen-notifications" class="view-screen nod-subpage nod-notifications-page">
