@@ -68,8 +68,8 @@ jobs:
       - name: Construire le rapport consolidé
         if: always()
         run: node scripts/build-audit-summary.mjs
-      - name: Transférer les captures de preuve vers Appwrite Storage
-        if: always() && hashFiles('artifacts/audit-summary.json') != ''
+      - name: Transférer uniquement les 6 captures Lighthouse finales vers Appwrite
+        if: always() && hashFiles('artifacts/audit-summary.json') != '' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         env:
           APPWRITE_ENDPOINT: ${{ secrets.APPWRITE_ENDPOINT }}
           APPWRITE_PROJECT_ID: ${{ secrets.APPWRITE_PROJECT_ID }}
@@ -77,7 +77,6 @@ jobs:
           APPWRITE_API_KEY: ${{ secrets.APPWRITE_API_KEY }}
           NOVA_AUDIT_TOKEN: ${{ secrets.NOVA_AUDIT_TOKEN || secrets.GITHUB_AUDIT_TOKEN }}
         run: node scripts/post-audit-artifacts.mjs
-
       - name: Envoyer le rapport à Appwrite
         if: always() && hashFiles('artifacts/audit-summary.json') != ''
         env:
@@ -100,7 +99,7 @@ jobs:
           name: novanod-audit-${{ github.run_id }}
           path: artifacts/
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 3
       - name: Échouer le workflow si les tests ou audits ont échoué
         if: steps.playwright.outcome == 'failure' || steps.lighthouse_mobile.outcome == 'failure' || steps.lighthouse_desktop.outcome == 'failure' || steps.lighthouse_privacy_mobile.outcome == 'failure' || steps.lighthouse_privacy_desktop.outcome == 'failure' || steps.lighthouse_terms_mobile.outcome == 'failure' || steps.lighthouse_terms_desktop.outcome == 'failure'
         run: exit 1
