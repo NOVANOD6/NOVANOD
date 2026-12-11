@@ -68,7 +68,7 @@
       min-height: 100vh;
       min-height: 100dvh;
       touch-action: manipulation;
-      background-color: transparent; /* Transparent pour laisser apparaître la vidéo en arrière-plan */
+      background-color: var(--cream-bg);
       color: var(--text-red);
       font-family: var(--font-body);
       display: flex;
@@ -120,68 +120,56 @@
       transform: translateY(2px) scale(0.95);
     }
 
-    /* --- VIDÉO DE FOND PLEIN ÉCRAN RESPONSIVE --- */
-    .bg-video {
+    /* --- FONDS PHOTO NOVANOD : accueil en images, sans vidéo globale --- */
+    .home-background {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      object-fit: cover;
-      background-color: var(--cream-bg);
-      z-index: 0; /* Visible au-dessus du fond html crème, mais derrière l'interface */
-    }
-
-    /* Bandes invisibles qui masquent le pixel de jonction résiduel (propre à la
-       compression de la vidéo) en le recouvrant d'un trait de couleur identique,
-       positionné dynamiquement en JS (voir updateSeamCover). Masquées par défaut :
-       elles n'existent qu'en mode paysage, là où le letterboxing est utilisé. */
-    .seam-cover {
-      display: none;
-      position: fixed;
-      background-color: var(--cream-bg-landscape);
-      z-index: 1;
+      inset: 0;
+      z-index: 0;
       pointer-events: none;
+      overflow: hidden;
+      background: #210910;
     }
-
-    /* Affichage intégral sans rognage en mode paysage avec fond crème exact */
-    @media screen and (orientation: landscape) {
-      .bg-video {
-        object-fit: contain;
-        background-color: var(--cream-bg-landscape);
-      }
-      .seam-cover { display: block; }
-      /* Téléphone horizontal (petite hauteur) */
-      .top-brand-logo-container {
-        top: 4px;
-      }
-      .top-brand-logo {
-        width: 30px;
-        height: 30px;
-      }
+    .home-background::before,
+    .home-background::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
     }
-
-    /* Tablette (en portrait ou paysage avec hauteur suffisante) */
-    @media screen and (min-width: 600px) and (min-height: 501px) {
-      .top-brand-logo-container {
-        top: 14px;
-      }
-      .top-brand-logo {
-        width: 58px;
-        height: 58px;
-      }
+    .home-background::before {
+      background-image: linear-gradient(180deg,rgba(28,7,14,.18),rgba(28,7,14,.48)),url("Brouillon/IMG-20261208-WA0006.jpg");
+      animation: nodHomePhotoA 24s infinite;
     }
-
-    /* PC & Grands écrans */
-    @media screen and (min-width: 1025px) and (min-height: 600px) {
-      .top-brand-logo-container {
-        top: 18px;
-      }
-      .top-brand-logo {
-        width: 68px;
-        height: 68px;
-      }
+    .home-background::after {
+      background-image: linear-gradient(180deg,rgba(28,7,14,.18),rgba(28,7,14,.48)),url("Brouillon/IMG-20261208-WA0001.jpg");
+      opacity: 0;
+      animation: nodHomePhotoB 24s infinite;
     }
+    @keyframes nodHomePhotoA {
+      0%, 28% { opacity: 1; }
+      36%, 92% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes nodHomePhotoB {
+      0%, 28% { opacity: 0; }
+      36%, 60% { opacity: 1; }
+      68%, 100% { opacity: 0; }
+    }
+    .home-background .home-photo-third {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,rgba(28,7,14,.18),rgba(28,7,14,.48)),url("Brouillon/IMG-20261203-WA0000.jpg") center/cover no-repeat;
+      opacity: 0;
+      animation: nodHomePhotoC 24s infinite;
+    }
+    @keyframes nodHomePhotoC {
+      0%, 60% { opacity: 0; }
+      68%, 92% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    body:not(.is-home) .home-background { display: none; }
 
     /* Container global Mobile */
     .app-viewport {
@@ -681,7 +669,7 @@
       }
     }
 
-    /* NOVANOD CONNECTED MENU — responsive layout; the original video remains the background */
+    /* NOVANOD CONNECTED MENU — responsive layout */
     .nod-dashboard{position:relative;min-height:min(76vh,720px);justify-content:center;gap:clamp(12px,2.2vh,24px);padding:clamp(54px,9vh,90px) 12px 18px;}
     .nod-dashboard-heading{width:100%;text-align:center;color:#FFF0C8;text-shadow:0 2px 4px rgba(0,0,0,.45);margin-bottom:clamp(4px,1.5vh,18px);}
     .nod-eyebrow{font-size:clamp(9px,1.2vw,13px);letter-spacing:1.4px;font-weight:800;}
@@ -758,25 +746,10 @@
 
   <!-- VIDÉO ARRIÈRE-PLAN DYNAMIQUE PORTRAIT / PAYSAGE / PC -->
   <video id="main-bg-video" class="bg-video" autoplay loop muted playsinline preload="metadata">
-    <source src="a.mp4?v=2" type="video/mp4" media="(orientation: portrait)">
-    <source src="b.mp4?v=2" type="video/mp4" media="(orientation: landscape)">
-    <source src="a.mp4?v=2" type="video/mp4">
-  </video>
+    <  <!-- Fonds photo de l'accueil : les vidéos a.mp4 et b.mp4 ne sont plus utilisées ici -->
+  <div class="home-background" aria-hidden="true"><div class="home-photo-third"></div></div>
 
-  <!-- Canvas invisible utilisé uniquement pour lire la couleur réelle de la vidéo (voir syncVideoBackgroundColor) -->
-  <canvas id="bg-color-sampler" width="1" height="1" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none;"></canvas>
-
-  <!-- Bandes de masquage de la jonction vidéo/fond, positionnées dynamiquement en JS (voir updateSeamCover) -->
-  <div id="seam-cover-left" class="seam-cover"></div>
-  <div id="seam-cover-right" class="seam-cover"></div>
-  <div id="seam-cover-top" class="seam-cover"></div>
-  <div id="seam-cover-bottom" class="seam-cover"></div>
-
-  <div class="app-viewport">
-
-    <!-- ================= ÉCRAN 1 : ACCUEIL PRINCIPAL ================= -->
-    <div id="screen-home" class="view-screen active">
-      <div class="welcome-text">
+ <div class="welcome-text">
         <p>Enter the space of NOD, a utopian world where you exist as you are.</p>
         <p>Adopt his pace, take a breath, catch his rhythm, and make yourself at home.</p>
         <p>In NOD's world, there's always a place for you.</p>
@@ -1247,135 +1220,14 @@
     // vraie couleur du bord de la vidéo EN DIRECT sur l'appareil du visiteur,
     // via un minuscule canvas invisible, et on l'applique au fond. Résultat :
     // un raccord pixel-perfect garanti, sur n'importe quel téléphone/navigateur.
-    // Si cette technique échoue (navigateur restrictif), la couleur de secours
-    // définie en CSS (--cream-bg-landscape) prend le relais automatiquement.
-    // ------------------------------------------------------------------
-    function syncVideoBackgroundColor() {
-      if (!bgVideo || !bgVideo.videoWidth) return;
-      try {
-        const canvas = document.getElementById('bg-color-sampler');
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        // On échantillonne un petit coin du cadre vidéo (zone de fond unie,
-        // jamais recouverte par le personnage ni les décorations centrales)
-        // et on le réduit à 1 pixel pour en obtenir la couleur moyenne exacte.
-        const cropSize = Math.max(20, Math.floor(bgVideo.videoWidth * 0.02));
-        ctx.drawImage(bgVideo, 0, 0, cropSize, cropSize, 0, 0, 1, 1);
-        const p = ctx.getImageData(0, 0, 1, 1).data;
-        document.documentElement.style.setProperty('--cream-bg-landscape', `rgb(${p[0]}, ${p[1]}, ${p[2]})`);
-      } catch (e) {
-        // Lecture impossible : on garde la couleur de secours du CSS, sans bloquer le site.
-      }
-    }
-    if (bgVideo) {
-      bgVideo.addEventListener('loadeddata', syncVideoBackgroundColor);
-      bgVideo.addEventListener('playing', syncVideoBackgroundColor);
-      if (bgVideo.readyState >= 2) syncVideoBackgroundColor();
-    }
-
-    // ------------------------------------------------------------------
-    // MASQUAGE DE LA JONCTION (anti-ligne, étape 2) :
-    // En mode paysage (object-fit: contain), la vidéo est centrée avec des
-    // bandes de couleur sur les côtés (pilier) ou en haut/bas (lettrage),
-    // selon que l'écran est plus large ou plus étroit que la vidéo. On calcule
-    // ici la position exacte de cette frontière, puis on y pose une fine bande
-    // (même couleur, via la variable déjà synchronisée) qui recouvre le pixel
-    // de transition résiduel propre à la compression de la vidéo.
-    // ------------------------------------------------------------------
-    const SEAM_STRIP_WIDTH = 10; // px — large tolérance de sécurité, invisible car même couleur
-    function updateSeamCover() {
-      const left = document.getElementById('seam-cover-left');
-      const right = document.getElementById('seam-cover-right');
-      const top = document.getElementById('seam-cover-top');
-      const bottom = document.getElementById('seam-cover-bottom');
-      if (!left || !right || !top || !bottom) return;
-
-      const isLandscape = window.matchMedia('(orientation: landscape)').matches;
-      [left, right, top, bottom].forEach(el => el.style.display = 'none');
-      if (!isLandscape || !bgVideo || !bgVideo.videoWidth || !bgVideo.videoHeight) return;
-
-      // On lit la taille RÉELLEMENT utilisée par le navigateur pour la vidéo
-      // (et non window.innerWidth/innerHeight, qui peuvent différer de 100vw/100vh
-      // sur mobile à cause de la barre d'adresse) — on colle ainsi exactement au
-      // calcul interne de "object-fit: contain" fait par le navigateur lui-même.
-      const rect = bgVideo.getBoundingClientRect();
-      const vw = rect.width;
-      const vh = rect.height;
-      const videoAspect = bgVideo.videoWidth / bgVideo.videoHeight;
-      const boxAspect = vw / vh;
-      const half = SEAM_STRIP_WIDTH / 2;
-
-      if (boxAspect > videoAspect) {
-        // Écran plus large que la vidéo : bandes verticales à gauche/droite (effet "pilier")
-        const contentWidth = vh * videoAspect;
-        const gap = (vw - contentWidth) / 2;
-        left.style.display = 'block';
-        left.style.top = rect.top + 'px'; left.style.height = vh + 'px'; left.style.width = SEAM_STRIP_WIDTH + 'px';
-        left.style.left = (rect.left + gap - half) + 'px';
-        right.style.display = 'block';
-        right.style.top = rect.top + 'px'; right.style.height = vh + 'px'; right.style.width = SEAM_STRIP_WIDTH + 'px';
-        right.style.left = (rect.left + vw - gap - half) + 'px';
-      } else {
-        // Écran plus étroit/haut que la vidéo : bandes horizontales en haut/bas ("lettrage")
-        const contentHeight = vw / videoAspect;
-        const gap = (vh - contentHeight) / 2;
-        top.style.display = 'block';
-        top.style.left = rect.left + 'px'; top.style.width = vw + 'px'; top.style.height = SEAM_STRIP_WIDTH + 'px';
-        top.style.top = (rect.top + gap - half) + 'px';
-        bottom.style.display = 'block';
-        bottom.style.left = rect.left + 'px'; bottom.style.width = vw + 'px'; bottom.style.height = SEAM_STRIP_WIDTH + 'px';
-        bottom.style.top = (rect.top + vh - gap - half) + 'px';
-      }
-    }
-    if (bgVideo) {
-      bgVideo.addEventListener('loadeddata', updateSeamCover);
-      bgVideo.addEventListener('playing', updateSeamCover);
-      if (bgVideo.readyState >= 2) updateSeamCover();
-    }
-    let seamResizeTimeout = null;
-    window.addEventListener('resize', () => {
-      clearTimeout(seamResizeTimeout);
-      seamResizeTimeout = setTimeout(updateSeamCover, 150);
-    });
-
-    const APPWRITE_ENDPOINT = 'https://fra.cloud.appwrite.io/v1';
-    const APPWRITE_PROJECT_ID = '6ad4bd7b0036d37d3561';
-    const REDIRECT_URL = window.location.origin + window.location.pathname;
-
-    let client = null;
-    let account = null;
-
-    try {
-      client = new Appwrite.Client();
-      client
-        .setEndpoint(APPWRITE_ENDPOINT)
-        .setProject(APPWRITE_PROJECT_ID);
-      account = new Appwrite.Account(client);
-    } catch (err) {
-      console.error("Erreur d'initialisation Appwrite:", err);
-    }
-
-    let resetUserId = null;
-    let resetSecret = null;
-    let toastTimeout = null;
-
-    function getInitialScreen() {
-      const hash = window.location.hash.replace('#', '');
-      if (hash && document.getElementById(hash)) {
-        return hash;
-      }
-      return 'screen-home';
-    }
-
-    let screenHistory = [getInitialScreen()];
-
-    function renderScreen(screenId) {
-      document.querySelectorAll('.view-screen').forEach(s => {
+    // Si cette technique échoue (navigateur restrictif), la couleur de se.forEach(s => {
         s.classList.remove('active');
       });
       const target = document.getElementById(screenId);
       if (target) {
         target.classList.add('active');
       }
+      document.body.classList.toggle('is-home', screenId === 'screen-home');
       // Le petit logo rond fait double emploi avec le "WELCOME TO NOVANOD"
       // déjà intégré à la vidéo de fond sur l'accueil (et peut le chevaucher
       // selon l'écran) : on ne l'affiche donc que sur les AUTRES écrans.
