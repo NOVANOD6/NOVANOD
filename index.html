@@ -121,55 +121,15 @@
     }
 
     /* --- FONDS PHOTO NOVANOD : accueil en images, sans vidéo globale --- */
-    .home-background {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background: #210910;
-    }
-    .home-background::before,
-    .home-background::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-position: center;
-      background-size: cover;
-      background-repeat: no-repeat;
-    }
-    .home-background::before {
-      background-image: linear-gradient(180deg,rgba(28,7,14,.18),rgba(28,7,14,.48)),url("Brouillon/IMG-20261208-WA0006.jpg");
-      animation: nodHomePhotoA 24s infinite;
-    }
-    .home-background::after {
-      background-image: linear-gradient(180deg,rgba(28,7,14,.18),rgba(28,7,14,.48)),url("Brouillon/IMG-20261208-WA0001.jpg");
-      opacity: 0;
-      animation: nodHomePhotoB 24s infinite;
-    }
-    @keyframes nodHomePhotoA {
-      0%, 28% { opacity: 1; }
-      36%, 92% { opacity: 0; }
-      100% { opacity: 1; }
-    }
-    @keyframes nodHomePhotoB {
-      0%, 28% { opacity: 0; }
-      36%, 60% { opacity: 1; }
-      68%, 100% { opacity: 0; }
-    }
-    .home-background .home-photo-third {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg,rgba(28,7,14,.18),rgba(28,7,14,.48)),url("Brouillon/IMG-20261203-WA0000.jpg") center/cover no-repeat;
-      opacity: 0;
-      animation: nodHomePhotoC 24s infinite;
-    }
-    @keyframes nodHomePhotoC {
-      0%, 60% { opacity: 0; }
-      68%, 92% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-    body:not(.is-home) .home-background { display: none; }
+    .home-background{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#210910;}
+    .home-background::before,.home-background::after,.home-background .home-photo-third{content:"";position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;}
+    .home-background::before{background-image:linear-gradient(180deg,rgba(28,7,14,.18),rgba(28,7,14,.48)),url("Brouillon/IMG-20261208-WA0006.jpg");animation:nodHomePhotoA 24s infinite;}
+    .home-background::after{background-image:linear-gradient(180deg,rgba(28,7,14,.18),rgba(28,7,14,.48)),url("Brouillon/IMG-20261208-WA0001.jpg");opacity:0;animation:nodHomePhotoB 24s infinite;}
+    .home-background .home-photo-third{background-image:linear-gradient(180deg,rgba(28,7,14,.18),rgba(28,7,14,.48)),url("Brouillon/IMG-20261203-WA0000.jpg");opacity:0;animation:nodHomePhotoC 24s infinite;}
+    @keyframes nodHomePhotoA{0%,28%{opacity:1}36%,92%{opacity:0}100%{opacity:1}}
+    @keyframes nodHomePhotoB{0%,28%{opacity:0}36%,60%{opacity:1}68%,100%{opacity:0}}
+    @keyframes nodHomePhotoC{0%,60%{opacity:0}68%,92%{opacity:1}100%{opacity:0}}
+    body:not(.is-home) .home-background{display:none;}
 
     /* Container global Mobile */
     .app-viewport {
@@ -737,19 +697,21 @@
 
   </style>
 </head>
-<body>
+<body class="is-home">
 
   <!-- LOGO ROND TOUT EN HAUT CENTRÉ AVEC ?v=5 POUR FORCER LA MISE À JOUR -->
   <div class="top-brand-logo-container">
     <img src="logo.png?v=5" alt="Logo NOVANOD" class="top-brand-logo" onclick="navigateTo('screen-home')">
   </div>
 
-  <!-- VIDÉO ARRIÈRE-PLAN DYNAMIQUE PORTRAIT / PAYSAGE / PC -->
-  <video id="main-bg-video" class="bg-video" autoplay loop muted playsinline preload="metadata">
-    <  <!-- Fonds photo de l'accueil : les vidéos a.mp4 et b.mp4 ne sont plus utilisées ici -->
+  <!-- Fond photo de l’accueil : aucune vidéo globale -->
   <div class="home-background" aria-hidden="true"><div class="home-photo-third"></div></div>
 
- <div class="welcome-text">
+  <div class="app-viewport">
+
+    <!-- ================= ÉCRAN 1 : ACCUEIL PRINCIPAL ================= -->
+    <div id="screen-home" class="view-screen active">
+      <div class="welcome-text">
         <p>Enter the space of NOD, a utopian world where you exist as you are.</p>
         <p>Adopt his pace, take a breath, catch his rhythm, and make yourself at home.</p>
         <p>In NOD's world, there's always a place for you.</p>
@@ -1202,25 +1164,39 @@
   <script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
 
   <script>
-    const bgVideo = document.getElementById('main-bg-video');
-    window.addEventListener('orientationchange', () => {
-      setTimeout(() => {
-        if (bgVideo) {
-          bgVideo.load();
-          bgVideo.play().catch(() => {});
-          setTimeout(() => { syncVideoBackgroundColor(); updateSeamCover(); }, 250);
-        }
-      }, 200);
-    });
+    const APPWRITE_ENDPOINT = 'https://fra.cloud.appwrite.io/v1';
+    const APPWRITE_PROJECT_ID = '6ad4bd7b0036d37d3561';
+    const REDIRECT_URL = window.location.origin + window.location.pathname;
 
-    // ------------------------------------------------------------------
-    // RACCORD AUTOMATIQUE DE COULEUR (anti-ligne) :
-    // Plutôt que de fixer une couleur de fond "au jugé" (qui varie légèrement
-    // d'un téléphone à l'autre selon comment il décode la vidéo), on lit la
-    // vraie couleur du bord de la vidéo EN DIRECT sur l'appareil du visiteur,
-    // via un minuscule canvas invisible, et on l'applique au fond. Résultat :
-    // un raccord pixel-perfect garanti, sur n'importe quel téléphone/navigateur.
-    // Si cette technique échoue (navigateur restrictif), la couleur de se.forEach(s => {
+    let client = null;
+    let account = null;
+
+    try {
+      client = new Appwrite.Client();
+      client
+        .setEndpoint(APPWRITE_ENDPOINT)
+        .setProject(APPWRITE_PROJECT_ID);
+      account = new Appwrite.Account(client);
+    } catch (err) {
+      console.error("Erreur d'initialisation Appwrite:", err);
+    }
+
+    let resetUserId = null;
+    let resetSecret = null;
+    let toastTimeout = null;
+
+    function getInitialScreen() {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById(hash)) {
+        return hash;
+      }
+      return 'screen-home';
+    }
+
+    let screenHistory = [getInitialScreen()];
+
+    function renderScreen(screenId) {
+      document.querySelectorAll('.view-screen').forEach(s => {
         s.classList.remove('active');
       });
       const target = document.getElementById(screenId);
