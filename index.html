@@ -716,7 +716,36 @@
     .nod-page-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:-2;background:#3B1420;}
     .nod-media-page:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,7,14,.25),rgba(28,7,14,.68));z-index:-1;pointer-events:none;}
     .nod-page-content{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;}
+
     .nod-page-content .btn-3d{flex-shrink:0;}
+
+    /* Visuels originaux Brouillon : panneaux de référence, sans doublons. */
+    .nod-lore-page{
+      background-color:#3B1420;
+      background-image:linear-gradient(180deg,rgba(28,7,14,.22),rgba(28,7,14,.58)),url("Brouillon/IMG-20261115-WA0000.jpg");
+      background-size:100% 100%,300% 100%;
+      background-position:center,right center;
+      background-repeat:no-repeat;
+      min-height:min(76vh,760px);
+      justify-content:flex-end;
+      padding:clamp(230px,43vh,390px) 18px 24px;
+    }
+    .nod-lore-page h2,.nod-lore-page p{width:min(100%,420px);padding:8px 12px;border-radius:9px;background:rgba(59,20,32,.82);}
+    .nod-lore-page .btn-3d{background:#E9324B;border:2px solid #FFF0C8;box-shadow:0 4px 0 #3B1420;}
+    .nod-room-page{background:#210910 url("Brouillon/IMG-20261208-WA0002.jpg") right center/200% 100% no-repeat;}
+    .nod-room-page .nod-page-video{opacity:.16;}
+    .nod-room-page:before{background:linear-gradient(180deg,rgba(28,7,14,.08),rgba(28,7,14,.32));}
+    .nod-room-page .nod-page-content{max-width:420px;margin:auto;padding:clamp(190px,34vh,300px) 14px 18px;}
+    .nod-room-page .nod-page-content p{background:rgba(28,7,14,.78);border-radius:10px;padding:9px 12px;}
+    .nod-room-page .nod-popup-date{font-weight:900;color:#FFF0C8;}
+    @media (max-width:520px){
+      .nod-lore-page{padding-top:clamp(210px,40vh,320px);}
+      .nod-room-page .nod-page-content{padding-top:clamp(175px,32vh,250px);}
+    }
+    @media (orientation:landscape) and (min-width:700px){
+      .nod-lore-page{padding-top:clamp(160px,30vh,250px);}
+      .nod-room-page .nod-page-content{padding-top:clamp(130px,25vh,210px);}
+    }
 
   </style>
 </head>
@@ -1156,7 +1185,7 @@
     </div>
 
     <!-- ================= PAGES DU MENU ================= -->
-    <div id="screen-lore" class="view-screen nod-subpage">
+    <div id="screen-lore" class="view-screen nod-subpage nod-media-page nod-lore-page">
       <h2>LORE (THE STORY)</h2>
       <p>L'histoire de NOVANOD et de l'univers de NOD.</p>
       <button class="btn-3d btn-light" onclick="navigateBack()">Retour</button>
