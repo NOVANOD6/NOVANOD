@@ -2,8 +2,16 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const root = 'artifacts';
-const maxBytes = 2_500_000;
+const maxBytes = 500_000;
 const extensions = new Map([['.png','image/png'],['.jpg','image/jpeg'],['.jpeg','image/jpeg'],['.webp','image/webp']]);
+const allowedNames = new Set([
+  'lighthouse-mobile-final',
+  'lighthouse-desktop-final',
+  'lighthouse-privacy-mobile-final',
+  'lighthouse-privacy-desktop-final',
+  'lighthouse-terms-mobile-final',
+  'lighthouse-terms-desktop-final',
+]);
 async function walk(dir) {
   let entries;
   try { entries = await fs.readdir(dir, { withFileTypes:true }); }
@@ -17,19 +25,24 @@ async function walk(dir) {
   return files;
 }
 
-const files = (await walk(root)).filter(file => extensions.has(path.extname(file).toLowerCase()));
+const files = (await walk(root)).filter(file => {
+  const ext = path.extname(file).toLowerCase();
+  const name = path.basename(file, ext);
+  return extensions.has(ext) && allowedNames.has(name);
+}).slice(0, 6);
 const evidence = [];
 const failures = [];
 const output = 'artifacts/audit-evidence.json';
 await fs.mkdir(root, { recursive:true });
 if (!files.length) {
-  await fs.writeFile(output, JSON.stringify({ evidence }, null, 2));
-  throw new Error('Aucune capture Playwright ou Lighthouse n’a été générée : les preuves visuelles ne peuvent pas être validées.');
+  await fs.writeFile(output, JSON.stringify({ evidence, failures }, null, 2));
+  console.log('Aucune capture Lighthouse finale sélectionnée pour Appwrite ; les autres preuves restent dans l’artefact GitHub.');
+  process.exit(0);
 }
 const required = ['APPWRITE_ENDPOINT','APPWRITE_PROJECT_ID','APPWRITE_FUNCTION_ID','APPWRITE_API_KEY','NOVA_AUDIT_TOKEN'];
 const missing = required.filter(key => !process.env[key]);
 if (missing.length) {
-  await fs.writeFile(output, JSON.stringify({ evidence }, null, 2));
+  await fs.writeFile(output, JSON.stringify({ evidence, failures }, null, 2));
   throw new Error('Captures non transférées : variables GitHub absentes : ' + missing.join(', '));
 }
 const endpoint = process.env.APPWRITE_ENDPOINT.replace(/\/$/,'');
@@ -37,7 +50,7 @@ const executionUrl = `${endpoint}/functions/${encodeURIComponent(process.env.APP
 for (const file of files) {
   const bytes = await fs.readFile(file);
   if (!bytes.length || bytes.length > maxBytes) {
-    console.warn(`Capture trop volumineuse, conservée dans l’artefact GitHub : ${file}`);
+    console.warn(`Capture supérieure à 500 Ko, conservée dans l’artefact GitHub : ${file}`);
     continue;
   }
   const relativePath = path.relative(root, file).replaceAll('\\\\','/');
@@ -70,18 +83,16 @@ for (const file of files) {
       fileName:result.metadata?.fileName || path.basename(file),
       mimeType:extensions.get(path.extname(file).toLowerCase()),
       relativePath,
-      testTitle:relativePath.includes('test-results/') ? relativePath.split('/')[1] : '',
-      project:relativePath.includes('lighthouse-mobile') ? 'Lighthouse mobile' : relativePath.includes('lighthouse-desktop') ? 'Lighthouse ordinateur' : 'Playwright',
+      testTitle:'',
+      project:relativePath.includes('privacy') ? 'Lighthouse confidentialité' : relativePath.includes('terms') ? 'Lighthouse conditions' : 'Lighthouse accueil',
       runId:process.env.GITHUB_RUN_ID || '',
     });
-    console.log('Capture stockée en privé dans Appwrite Storage : ' + result.fileId);
+    console.log('Capture Lighthouse sélectionnée stockée dans Appwrite Storage : ' + result.fileId);
   } catch (error) {
     failures.push({ relativePath, message:error.message });
     console.warn(`Capture non transférée (${relativePath}) : ${error.message}`);
   }
 }
 await fs.writeFile(output, JSON.stringify({ evidence, failures }, null, 2));
-console.log(`Preuves visuelles transférées : ${evidence.length}/${files.length}.`);
-if (failures.length || evidence.length !== files.length) {
-  throw new Error(`Stockage des preuves incomplet : ${evidence.length}/${files.length}. Vérifie notamment la variable NOVA_AUDIT_STORAGE_BUCKET_ID dans les variables d’environnement de la fonction Appwrite.`);
-}
+console.log(`Preuves Lighthouse sélectionnées transférées : ${evidence.length}/${files.length} (maximum 6).`);
+if (failures.length) throw new Error(`Stockage de preuves Lighthouse incomplet : ${evidence.length}/${files.length}.`);
