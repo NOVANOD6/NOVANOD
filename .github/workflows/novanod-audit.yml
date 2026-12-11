@@ -70,6 +70,7 @@ jobs:
         run: node scripts/build-audit-summary.mjs
       - name: Transférer uniquement les 6 captures Lighthouse finales vers Appwrite
         if: always() && hashFiles('artifacts/audit-summary.json') != '' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        continue-on-error: true
         env:
           APPWRITE_ENDPOINT: ${{ secrets.APPWRITE_ENDPOINT }}
           APPWRITE_PROJECT_ID: ${{ secrets.APPWRITE_PROJECT_ID }}
@@ -78,7 +79,8 @@ jobs:
           NOVA_AUDIT_TOKEN: ${{ secrets.NOVA_AUDIT_TOKEN || secrets.GITHUB_AUDIT_TOKEN }}
         run: node scripts/post-audit-artifacts.mjs
       - name: Envoyer le rapport à Appwrite
-        if: always() && hashFiles('artifacts/audit-summary.json') != ''
+        if: always() && hashFiles('artifacts/audit-summary.json') != '' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        continue-on-error: true
         env:
           APPWRITE_ENDPOINT: ${{ secrets.APPWRITE_ENDPOINT }}
           APPWRITE_PROJECT_ID: ${{ secrets.APPWRITE_PROJECT_ID }}
@@ -97,7 +99,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: novanod-audit-${{ github.run_id }}
-          path: artifacts/
+          path: |
+            artifacts/audit-summary.json
+            artifacts/audit-evidence.json
+            artifacts/playwright-results.json
+            artifacts/lighthouse-*.json
+            artifacts/lighthouse-*-final.*
+            artifacts/NOVANOD-site-audit-bundle.tar.gz
           if-no-files-found: warn
           retention-days: 3
       - name: Échouer le workflow si les tests ou audits ont échoué
