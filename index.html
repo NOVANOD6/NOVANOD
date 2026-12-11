@@ -719,7 +719,7 @@
     .nod-media-tile:focus-visible,.nod-character-hotspot:focus-visible{outline:3px solid #FFFBD0;outline-offset:3px;}
     .nod-media-tile-wide{grid-column:span 3;aspect-ratio:4.8/1;}
     .nod-media-page{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:#3B1420;}
-    .nod-page-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background:#3B1420;}
+    .nod-page-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:-2;background:#3B1420;}
     .nod-media-page:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,7,14,.25),rgba(28,7,14,.68));z-index:-1;pointer-events:none;}
     .nod-page-content{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;}
     .nod-page-content .btn-3d{flex-shrink:0;}
@@ -1836,6 +1836,31 @@
       const status = document.getElementById('push-connection-status');
       if (status && !active) status.textContent = 'Compte connecté. Connexion au service de notifications…';
       startPush().catch(error => { if (status) status.textContent = 'Notifications non connectées : ' + (error?.message || error); });
+    });
+    // Sample les coins de chaque vidéo pour prolonger sa vraie couleur de fond
+    // dans les bandes libres, sans étirer ni flouter le média original.
+    function syncNodPageVideoBackground(video) {
+      if (!video || !video.videoWidth || !video.videoHeight) return;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 8; canvas.height = 8;
+        const ctx = canvas.getContext('2d', { willReadFrequently:true });
+        ctx.drawImage(video, 0, 0, 8, 8);
+        const pixels = ctx.getImageData(0, 0, 8, 8).data;
+        const corners = [0, 7, 56, 63];
+        let red = 0, green = 0, blue = 0;
+        corners.forEach(index => { red += pixels[index*4]; green += pixels[index*4+1]; blue += pixels[index*4+2]; });
+        const color = 'rgb(' + Math.round(red/4) + ',' + Math.round(green/4) + ',' + Math.round(blue/4) + ')';
+        video.parentElement.style.backgroundColor = color;
+        video.style.backgroundColor = color;
+      } catch (error) { console.debug('NOVANOD video background sample unavailable:', error); }
+    }
+    document.querySelectorAll('.nod-page-video').forEach(video => {
+      video.addEventListener('loadeddata', () => syncNodPageVideoBackground(video), { once:true });
+      video.addEventListener('playing', () => syncNodPageVideoBackground(video));
+    });
+    window.addEventListener('orientationchange', () => {
+      document.querySelectorAll('.nod-page-video').forEach(video => syncNodPageVideoBackground(video));
     });
     renderPushHistory();
   </script>
