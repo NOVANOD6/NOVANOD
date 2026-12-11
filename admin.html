@@ -2800,19 +2800,30 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
         const content=document.getElementById('message-content').value.trim();
         const html=document.getElementById('message-html-mode').checked;
         const topicLabels={nova_admin:'administrateurs',nova_security:'sécurité',nova_clients:'clients'};
+        const selectedUsers=getSelectedMessageUsers();
+        const userIds=selectedUsers.map(user=>String(user.$id||user.id||user.userId||'')).filter(Boolean);
         if(!currentAdminUserId) throw new Error('Connecte-toi avec un compte administrateur.');
-        if(!topicId || !topicLabels[topicId]) throw new Error('Sélectionne un Topic NOVANOD valide.');
         if(!content) throw new Error('Le contenu du message est obligatoire.');
         if(channel==='email' && !subject) throw new Error('L’objet de l’e-mail est obligatoire.');
-        if(!confirm('Confirmer l’envoi '+channel.toUpperCase()+' au Topic '+topicId+' ('+topicLabels[topicId]+') ?')) return;
+        const useTopic=!!topicId;
+        if(useTopic && !topicLabels[topicId]) throw new Error('Sélectionne un Topic NOVANOD valide.');
+        if(!useTopic && !userIds.length) throw new Error('Sélectionne au moins un utilisateur ou un Topic.');
+        const targetLabel=useTopic?'Topic '+topicId+' ('+topicLabels[topicId]+')':userIds.length+' utilisateur(s) sélectionné(s)';
+        if(!confirm('Confirmer l’envoi '+channel.toUpperCase()+' à '+targetLabel+' ?')) return;
         button.disabled=true;
-        setStatus(document.getElementById('messaging-status'),'Envoi au Topic Appwrite '+topicId+'…','info');
+        setStatus(document.getElementById('messaging-status'),'Envoi à '+targetLabel+'…','info');
         try {
-          const result=await adminCall('message_send',{channel,userId:currentAdminUserId,topicId,subject,content,html});
+          const payload={channel,subject,content,html};
+          if(useTopic) payload.topicId=topicId; else payload.userIds=userIds;
+          const result=await adminCall('message_send',payload);
           const message=result.message||{};
-          const row={topicId,acceptedByAppwrite:!!result.acceptedByAppwrite,messageId:result.messageId||message.$id||null,deliveredTotal:Number(message.deliveredTotal||result.deliveredTotal||0),deliveredAt:message.deliveredAt||result.deliveredAt||null,deliveryErrors:message.deliveryErrors||result.deliveryErrors||[]};
-          out('messaging-output',{total:1,accepted:row.acceptedByAppwrite?1:0,results:[row],targetMode:'Topic Appwrite',topicId});
-          setStatus(document.getElementById('messaging-status'),row.acceptedByAppwrite?'Message accepté par Appwrite pour le Topic '+topicId+'. Vérifie ensuite la livraison des abonnés.':'Appwrite n’a pas confirmé l’acceptation du message.',row.acceptedByAppwrite?'success':'error');
+          const delivery=result.delivery||{};
+          const errors=delivery.deliveryErrors||message.deliveryErrors||[];
+          const delivered=Number(delivery.deliveredTotal??message.deliveredTotal??0);
+          const row={target:targetLabel,acceptedByAppwrite:!!result.acceptedByAppwrite,messageId:result.messageId||message.$id||null,deliveredTotal:delivered,deliveredAt:delivery.deliveredAt||message.deliveredAt||null,deliveryErrors:errors,deliveryConfirmed:!!delivery.deliveryConfirmed};
+          out('messaging-output',{total:1,accepted:row.acceptedByAppwrite?1:0,results:[row],targetMode:useTopic?'Topic Appwrite':'Utilisateurs sélectionnés'});
+          const statusText=!row.acceptedByAppwrite?'Appwrite n’a pas confirmé l’acceptation du message.':errors.length?'Message accepté, mais Appwrite signale des erreurs de livraison : '+errors.join(' ; '):delivered>0?'Livraison signalée par Appwrite pour '+delivered+' destinataire(s).':'Message accepté par Appwrite, mais aucune livraison n’est encore confirmée.';
+          setStatus(document.getElementById('messaging-status'),statusText,row.deliveryConfirmed?'success':(errors.length?'error':'info'));
         } finally { button.disabled=false; }
       } catch(e){setStatus(document.getElementById('messaging-status'),e.message,'error');}
     });
