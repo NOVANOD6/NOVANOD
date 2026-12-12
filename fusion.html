@@ -73,8 +73,89 @@
       flex: 0 0 auto;
       position: relative;
       overflow: hidden;
+      isolation: isolate;
       border-radius: 10px;
       background: #e92f49;
+      box-shadow: 0 0 0 1px rgba(255,240,198,.12);
+    }
+    .film { position: relative; z-index: 0; }
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .video-callout {
+      position: absolute;
+      left: 25.5%;
+      top: 9.2%;
+      min-width: 24%;
+      padding: 4px 10px 5px;
+      border: 2px solid var(--cream);
+      border-radius: 13px;
+      background: rgba(75,24,37,.92);
+      color: var(--cream);
+      font: 700 clamp(9px, 1.15vw, 12px)/1 Arial, sans-serif;
+      letter-spacing: -.02em;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,.25);
+      transform-origin: 75% 100%;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .video-callout::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      width: 8px;
+      height: 8px;
+      background: var(--cream);
+      border-radius: 0 0 8px 0;
+      transform: rotate(25deg);
+    }
+    .nod-hotspot {
+      position: absolute;
+      left: 34%;
+      top: 48%;
+      width: 22%;
+      height: 39%;
+      border: 0;
+      border-radius: 45%;
+      padding: 0;
+      background: transparent;
+      pointer-events: auto;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nod-hotspot:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 2px;
+    }
+    .nod-hotspot::after {
+      content: "";
+      position: absolute;
+      inset: -5%;
+      border: 2px solid transparent;
+      border-radius: 48%;
+      opacity: 0;
+      transform: scale(.78);
+    }
+    .film-wrap.nod-activated .nod-hotspot::after {
+      border-color: var(--cream);
+      animation: nod-pulse 900ms ease-out 2;
+    }
+    .film-wrap.nod-activated .video-callout {
+      animation: callout-pop 650ms cubic-bezier(.2,.8,.2,1);
+    }
+    @keyframes nod-pulse {
+      0% { opacity: .95; transform: scale(.78); }
+      100% { opacity: 0; transform: scale(1.35); }
+    }
+    @keyframes callout-pop {
+      0%,100% { transform: scale(1) rotate(0); }
+      35% { transform: scale(1.13) rotate(-3deg); }
+      70% { transform: scale(.97) rotate(2deg); }
     }
     .film {
       display: block;
@@ -87,6 +168,9 @@
       background: #e92f49;
     }
     .mystery-prompt {
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
       position: relative;
       display: inline-flex;
       align-items: center;
@@ -173,9 +257,32 @@
   <script>
     (() => {
       const video = document.querySelector(".film");
+      const scene = document.getElementById("nod-scene");
+      const hotspot = document.getElementById("nod-hotspot");
+      const callout = document.getElementById("nod-callout");
+      const prompt = document.getElementById("mystery-prompt");
+
       const start = () => video.play().catch(() => {});
       if (video.readyState >= 2) start();
       else video.addEventListener("canplay", start, { once: true });
+
+      // The NOD target is an independent transparent HTML hit-area above d.mp4.
+      // The original video remains untouched; only the overlay reacts to taps.
+      let resetAnimation;
+      const activateNod = () => {
+        scene.classList.remove("nod-activated");
+        void scene.offsetWidth;
+        scene.classList.add("nod-activated");
+        start();
+        window.clearTimeout(resetAnimation);
+        resetAnimation = window.setTimeout(() => {
+          scene.classList.remove("nod-activated");
+        }, 1900);
+      };
+      hotspot.addEventListener("click", activateNod);
+      callout.addEventListener("click", activateNod);
+      prompt.addEventListener("click", activateNod);
+
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) start();
       });
