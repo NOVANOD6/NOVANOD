@@ -49,7 +49,10 @@ body.scene-c #nod-video{
 /* Téléphones : portrait et paysage */
 @media (max-width:600px) and (orientation:portrait){
   html,body{width:100vw;height:100dvh}
-  body.scene-c #nod-video{width:100vw;height:100dvh}
+  body.scene-c #nod-video{
+    width:100vw;height:100dvh;
+    object-fit:cover;
+  }
 }
 @media (max-width:900px) and (orientation:landscape){
   html,body{width:100vw;height:100dvh}
