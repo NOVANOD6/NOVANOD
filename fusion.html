@@ -246,12 +246,16 @@
     <p class="eyebrow">EXIST AS YOU ARE</p>
     <p class="wordmark" aria-label="NOVANOD">NOVANOD</p>
     <h1 class="tagline">THE UTOPIA OF A CHILL<br>GUY WHO'S NAMED<br>NOD...</h1>
-    <div class="film-wrap">
-      <video class="film" autoplay muted loop playsinline preload="auto" aria-label="NOVANOD animated background">
+    <div class="film-wrap" id="nod-scene">
+      <video class="film" autoplay muted loop playsinline preload="auto" aria-label="NOVANOD animated scene">
         <source src="d.mp4" type="video/mp4">
       </video>
+      <div class="video-overlay" aria-label="Interactive NOVANOD scene">
+        <button class="video-callout" id="nod-callout" type="button" aria-label="Click on the mysterious NOD">click !!</button>
+        <button class="nod-hotspot" id="nod-hotspot" type="button" aria-label="Activer le mystérieux NOD"></button>
+      </div>
     </div>
-    <div class="mystery-prompt">Click on the mysterious NOD</div>
+    <button class="mystery-prompt" id="mystery-prompt" type="button">Click on the mysterious NOD</button>
     <p class="copyright">©2028 NOVANOD™, all rights reserved</p>
   </main>
   <script>
