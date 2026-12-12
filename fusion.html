@@ -96,26 +96,34 @@ body.scene-c #scene-c-ui{display:block}
   border-top:0 solid transparent;border-bottom:30px solid transparent;
   border-left:28px solid #FFFBD0;transform:translate(1px,-1px);
 }
+/* Boutons calqués sur .btn-3d.btn-red de index.html et calés sur le visuel 350 × 626. */
 .scene-c-action{
   position:absolute;left:6.47%;width:77.1%;height:33.3%;
   display:flex;align-items:center;justify-content:center;
-  padding:0 3px;border:2px solid #FFFBD0;border-radius:7px;
-  background:#EF304D;color:#FFFBD0;
-  box-shadow:0 4px 0 #3B1420;
+  padding:0 3px;border:2px solid #3B1420;border-radius:8px;
+  background:#E64A38;color:#FFFFFF;
+  box-shadow:0 3px 0 #3B1420;
   font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
   font-size:clamp(9px,3.4cqw,13px);line-height:1.05;text-align:center;
   white-space:nowrap;cursor:pointer;pointer-events:auto;
   -webkit-tap-highlight-color:transparent;
+  transition:transform .08s cubic-bezier(.2,0,0,1),box-shadow .08s cubic-bezier(.2,0,0,1);
 }
 .scene-c-action:first-child{top:9.8%}
 .scene-c-action:nth-child(2){top:50.5%}
-.scene-c-action:active{transform:translateY(3px);box-shadow:none}
+.scene-c-action:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
 .scene-c-room{
   position:absolute;left:7.14%;top:77.8%;width:51.7%;height:9.9%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:#FFFBD0;border:2px solid #E64A38;border-radius:5px;
+  background:#FFFBD0;border:2px solid #3B1420;border-radius:5px;
+  box-shadow:0 3px 0 #3B1420;
   color:#D94432;font-family:'Plus Jakarta Sans',sans-serif;
   line-height:1.05;text-align:center;pointer-events:auto;
+}
+.scene-c-room:before{
+  content:"";position:absolute;left:26.5%;top:-19px;width:46%;height:18px;
+  background:#FFFBD0;border:2px solid #3B1420;border-bottom:0;
+  border-radius:5px 5px 0 0;
 }
 .scene-c-room-label{font-size:clamp(7px,2.4cqw,11px);font-weight:700;color:#3B1420}
 .scene-c-room-title{font-size:clamp(11px,4.1cqw,19px);font-weight:800;white-space:nowrap}
