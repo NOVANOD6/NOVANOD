@@ -784,13 +784,8 @@
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="status-toast"></div>
 
-  <!-- Appwrite SDK : chargé ici (fin de page) pour ne plus bloquer l'affichage initial -->
+  <!-- Script de navigation local : cette page de prévisualisation ne contacte aucun service externe. -->
 <script>
-    const APPWRITE_ENDPOINT = 'https://fra.cloud.appwrite.io/v1';
-    const APPWRITE_PROJECT_ID = '6ad4bd7b0036d37d3561';
-    const REDIRECT_URL = window.location.origin + window.location.pathname;
-
-    // Mode aperçu indépendant : aucun client Appwrite n'est initialisé.
     let client = null;
     let account = null;
 
