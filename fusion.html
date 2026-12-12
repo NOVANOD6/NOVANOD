@@ -77,6 +77,58 @@ body.scene-c #nod-video{
     max-width:100vw;max-height:100dvh;
   }
 }
+
+/* Interface de la scène C : positions reprises du visuel final (350 × 626). */
+#scene-c-ui{position:fixed;inset:0;z-index:4;display:none;pointer-events:none;overflow:hidden}
+body.scene-c #scene-c-ui{display:block}
+#scene-c-ui[hidden]{display:none!important}
+#scene-c-layout{position:absolute;left:0;top:0;pointer-events:none}
+.scene-c-panel{
+  position:absolute;left:7.14%;top:49.84%;width:57.43%;height:21.57%;
+  background:#E64A38;border:2px solid #FFFBD0;border-radius:8px;
+  box-shadow:0 3px 0 #3B1420;pointer-events:none;
+}
+.scene-c-panel:after{
+  content:"";position:absolute;right:-2px;top:-2px;width:0;height:0;
+  border-top:0 solid transparent;border-bottom:30px solid transparent;
+  border-left:28px solid #FFFBD0;transform:translate(1px,-1px);
+}
+.scene-c-action{
+  position:absolute;left:6.47%;width:77.1%;height:31%;
+  display:flex;align-items:center;justify-content:center;
+  padding:0 3px;border:2px solid #3B1420;border-radius:5px;
+  background:#E64A38;color:#fff;
+  box-shadow:0 3px 0 #3B1420;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
+  font-size:clamp(8px,3.1cqw,14px);line-height:1.05;text-align:center;
+  white-space:nowrap;cursor:pointer;pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;
+}
+.scene-c-action:first-child{top:9.8%}
+.scene-c-action:nth-child(2){top:50.5%}
+.scene-c-action:active{transform:translateY(3px);box-shadow:none}
+.scene-c-room{
+  position:absolute;left:7.14%;top:77.8%;width:51.7%;height:9.9%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#FFFBD0;border:2px solid #E64A38;border-radius:5px;
+  color:#D94432;font-family:'Plus Jakarta Sans',sans-serif;
+  line-height:1.05;text-align:center;pointer-events:auto;
+}
+.scene-c-room-label{font-size:clamp(7px,2.4cqw,11px);font-weight:700;color:#3B1420}
+.scene-c-room-title{font-size:clamp(11px,4.1cqw,19px);font-weight:800;white-space:nowrap}
+.scene-c-room-date{font-size:clamp(8px,2.7cqw,12px);font-weight:600;color:#3B1420;margin-top:2px}
+.scene-c-room-arrow{
+  position:absolute;left:65.4%;top:80.2%;width:24.3%;height:5.9%;
+  pointer-events:auto;cursor:pointer;
+}
+.scene-c-room-arrow svg{display:block;width:100%;height:100%;overflow:visible}
+@media (max-width:600px) and (orientation:portrait){
+  #scene-c-layout{container-type:inline-size}
+}
+@media (min-width:601px), (orientation:landscape){
+  #scene-c-layout{container-type:inline-size}
+}
+
 </style>
 </head>
 <body>
@@ -84,6 +136,24 @@ body.scene-c #nod-video{
   <source id="nod-source" src="d.mp4" type="video/mp4">
 </video>
 <button id="nod-hotspot" type="button" aria-label="Continuer"></button>
+<div id="scene-c-ui" aria-label="Navigation de la scène C" hidden>
+  <div id="scene-c-layout">
+    <div class="scene-c-panel" aria-hidden="true">
+      <button class="scene-c-action" type="button">LORE (THE STORY)</button>
+      <button class="scene-c-action" type="button">NOD STORE</button>
+    </div>
+    <div class="scene-c-room" aria-label="NOD’S ROOM">
+      <span class="scene-c-room-label">POP UP</span>
+      <span class="scene-c-room-title">NOD’S ROOM</span>
+      <span class="scene-c-room-date">29/12/26</span>
+    </div>
+    <button class="scene-c-room-arrow" type="button" aria-label="NOD’S ROOM">
+      <svg viewBox="0 0 100 42" role="img" aria-hidden="true">
+        <path d="M2 21 L38 2 L38 11 L98 11 L98 31 L38 31 L38 40 Z" fill="#FFFBD0" stroke="#3B1420" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+</div>
 <script>
 (function(){
   const video=document.getElementById('nod-video');
@@ -107,6 +177,24 @@ body.scene-c #nod-video{
     hotspot.style.top=(offsetY+renderedH*zone.top)+'px';
     hotspot.style.width=(renderedW*zone.width)+'px';
     hotspot.style.height=(renderedH*zone.height)+'px';
+  }
+
+  const sceneCLayout=document.getElementById('scene-c-layout');
+  const sceneCUI=document.getElementById('scene-c-ui');
+
+  function placeSceneCUI(){
+    if(!secondScene || !video.videoWidth || !video.videoHeight)return;
+    const w=document.documentElement.clientWidth;
+    const h=document.documentElement.clientHeight;
+    const fit=getComputedStyle(video).objectFit;
+    const scale=fit==='cover'?Math.max(w/video.videoWidth,h/video.videoHeight):Math.min(w/video.videoWidth,h/video.videoHeight);
+    const renderedW=video.videoWidth*scale;
+    const renderedH=video.videoHeight*scale;
+    sceneCLayout.style.left=((w-renderedW)/2)+'px';
+    sceneCLayout.style.top=((h-renderedH)/2)+'px';
+    sceneCLayout.style.width=renderedW+'px';
+    sceneCLayout.style.height=renderedH+'px';
+    sceneCUI.hidden=false;
   }
 
   function syncSceneCBackground(){
@@ -148,7 +236,10 @@ body.scene-c #nod-video{
     video.loop=true;
     video.pause();
     video.load();
-    video.addEventListener('loadeddata',syncSceneCBackground,{once:true});
+    video.addEventListener('loadeddata',function(){
+      syncSceneCBackground();
+      placeSceneCUI();
+    },{once:true});
     const start=video.play();
     if(start&&typeof start.catch==='function')start.catch(function(){});
   }
@@ -156,6 +247,8 @@ body.scene-c #nod-video{
   hotspot.addEventListener('click',openSecondScene);
   video.addEventListener('loadedmetadata',placeHotspot);
   window.addEventListener('resize',placeHotspot,{passive:true});
+  window.addEventListener('resize',placeSceneCUI,{passive:true});
+  window.addEventListener('orientationchange',placeSceneCUI,{passive:true});
   window.addEventListener('orientationchange',placeHotspot,{passive:true});
   if(video.readyState>=1)placeHotspot();
 })();
