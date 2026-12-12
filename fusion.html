@@ -8,13 +8,13 @@
   <title>NOVANOD — Exist as you are</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=UnifrakturCook:wght@700&family=Italianno&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
       --wine: #4b1825;
-      --wine-deep: #2b090f;
-      --rose: #e43e59;
+      --rose: #e34a60;
+      --cream: #fff0c6;
       --footer: #a94b5d;
     }
     * { box-sizing: border-box; }
@@ -35,25 +35,36 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: clamp(28px, 6.8vh, 54px) 18px max(30px, env(safe-area-inset-bottom));
+      padding: clamp(25px, 6.4vh, 44px) 16px max(22px, env(safe-area-inset-bottom));
     }
     .eyebrow {
       margin: 0;
       color: #e34a60;
-      font: 400 clamp(9px, 1.05vw, 12px)/1.4 Arial, sans-serif;
+      font: 400 clamp(9px, 1.05vw, 12px)/1.35 Arial, sans-serif;
       letter-spacing: .015em;
       text-align: center;
     }
+    .wordmark {
+      margin: 4px 0 0;
+      color: #f7d9a0;
+      font-family: "UnifrakturCook", "Cinzel Decorative", Georgia, serif;
+      font-size: clamp(25px, 4.2vw, 38px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.035em;
+      text-align: center;
+      text-shadow: 1px 1px 0 #a52a37, -1px 0 0 #fff0c6;
+    }
     .tagline {
       width: min(92vw, 470px);
-      margin: clamp(38px, 8.2vh, 76px) 0 clamp(20px, 3.2vh, 30px);
+      margin: clamp(34px, 6.2vh, 50px) 0 clamp(18px, 3.4vh, 26px);
       color: #e44760;
       text-align: center;
-      font-family: "UnifrakturCook", "Cinzel Decorative", Georgia, serif;
-      font-size: clamp(22px, 3vw, 34px);
-      font-weight: 700;
-      line-height: 1.04;
-      letter-spacing: .015em;
+      font-family: "Italianno", "Cinzel Decorative", Georgia, serif;
+      font-size: clamp(29px, 4.2vw, 43px);
+      font-weight: 400;
+      line-height: .83;
+      letter-spacing: .01em;
       text-wrap: balance;
     }
     .film-wrap {
@@ -62,6 +73,7 @@
       flex: 0 0 auto;
       position: relative;
       overflow: hidden;
+      border-radius: 10px;
       background: #e92f49;
     }
     .film {
@@ -74,25 +86,71 @@
       opacity: 1;
       background: #e92f49;
     }
+    .mystery-prompt {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      max-width: min(88vw, 350px);
+      margin: clamp(22px, 4.1vh, 28px) 0 0;
+      padding: 8px 18px 9px;
+      border: 3px solid var(--cream);
+      border-radius: 12px 12px 0 12px;
+      background: transparent;
+      color: var(--cream);
+      font: 600 clamp(13px, 1.55vw, 17px)/1.2 Arial, sans-serif;
+      text-align: center;
+      letter-spacing: -.02em;
+    }
+    .mystery-prompt::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      bottom: -13px;
+      width: 0;
+      height: 0;
+      border-top: 14px solid var(--cream);
+      border-left: 14px solid transparent;
+    }
+    .mystery-prompt::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -8px;
+      width: 0;
+      height: 0;
+      border-top: 10px solid var(--wine);
+      border-left: 10px solid transparent;
+      z-index: 1;
+    }
     .copyright {
       margin: auto 0 0;
-      padding-top: clamp(34px, 7vh, 66px);
+      padding-top: clamp(30px, 6.5vh, 48px);
       color: var(--footer);
       font: 400 10px/1.5 Arial, sans-serif;
       text-align: center;
       letter-spacing: .01em;
     }
     @media (max-width: 600px) {
-      .scene { padding-top: 7.1vh; padding-left: 12px; padding-right: 12px; }
+      .scene { padding-top: 6.2vh; padding-left: 12px; padding-right: 12px; }
+      .wordmark { font-size: clamp(27px, 8vw, 35px); }
       .tagline {
-        width: min(92vw, 390px);
-        margin-top: 10.5vh;
-        margin-bottom: 4.5vh;
-        font-size: clamp(24px, 7vw, 30px);
-        line-height: 1.02;
+        width: min(94vw, 390px);
+        margin-top: 6.4vh;
+        margin-bottom: 3.8vh;
+        font-size: clamp(31px, 9vw, 39px);
+        line-height: .82;
       }
       .film-wrap { width: min(87vw, 390px); }
-      .copyright { font-size: 9px; padding-top: 7vh; }
+      .mystery-prompt { margin-top: 4vh; }
+      .copyright { font-size: 9px; padding-top: 6vh; }
+    }
+    @media (max-height: 650px) and (min-width: 601px) {
+      .scene { padding-top: 22px; }
+      .tagline { margin-top: 26px; margin-bottom: 16px; }
+      .film-wrap { width: min(30vw, 300px); }
+      .mystery-prompt { margin-top: 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .film { animation: none; }
@@ -102,12 +160,14 @@
 <body>
   <main class="scene">
     <p class="eyebrow">EXIST AS YOU ARE</p>
-    <h1 class="tagline">THE UTOPIA OF A CHILL GUY<br>WHO'S NAMED NOD...</h1>
+    <p class="wordmark" aria-label="NOVANOD">NOVANOD</p>
+    <h1 class="tagline">THE UTOPIA OF A CHILL<br>GUY WHO'S NAMED<br>NOD...</h1>
     <div class="film-wrap">
       <video class="film" autoplay muted loop playsinline preload="auto" aria-label="NOVANOD animated background">
         <source src="d.mp4" type="video/mp4">
       </video>
     </div>
+    <div class="mystery-prompt">Click on the mysterious NOD</div>
     <p class="copyright">©2028 NOVANOD™, all rights reserved</p>
   </main>
   <script>
