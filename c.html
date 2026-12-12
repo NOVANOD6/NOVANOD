@@ -6,13 +6,24 @@
 <title>NOVANOD</title>
 <style>
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+html,body{
+  width:100%;height:100%;min-width:0;min-height:0;
+  margin:0;overflow:hidden;background:#4D1A27;
+}
+body{position:fixed;inset:0}
+#nod-video{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;object-fit:contain;object-position:center;
+  background:#4D1A27;
+}
+@media (orientation:portrait), (orientation:landscape){
+  html,body{height:100dvh}
+}
 </style>
 </head>
 <body>
-<video autoplay muted loop playsinline preload="auto">
-<source src="c.mp4" type="video/mp4">
+<video id="nod-video" autoplay muted loop playsinline preload="auto">
+  <source src="c.mp4" type="video/mp4">
 </video>
 </body>
 </html>
