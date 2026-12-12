@@ -277,6 +277,10 @@
         scene.classList.remove("nod-activated");
         void scene.offsetWidth;
         scene.classList.add("nod-activated");
+        // Replay the original d.mp4 motion on every NOD interaction.
+        if (video.readyState >= 1) {
+          try { video.currentTime = 0; } catch (_) {}
+        }
         start();
         window.clearTimeout(resetAnimation);
         resetAnimation = window.setTimeout(() => {
