@@ -1,170 +1,21 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#3B1420">
-  <title>NOVANOD — Exist as you are</title>
-  <meta name="description" content="NOVANOD — The utopia of a chill guy who's named NOD.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: dark;
-      --wine: #3B1420;
-      --cream: #FFFBD0;
-      --red: #D94432;
-      --display: "Fredoka", sans-serif;
-      --body: "Plus Jakarta Sans", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html, body { width:100%; min-height:100%; margin:0; }
-    body {
-      min-height:100svh;
-      overflow:hidden;
-      position:relative;
-      isolation:isolate;
-      background:var(--wine);
-      color:var(--cream);
-      font-family:var(--body);
-    }
-    .background-video {
-      position:fixed;
-      inset:0;
-      width:100%;
-      height:100%;
-      z-index:-2;
-      object-fit:cover;
-      object-position:center;
-      background:var(--wine);
-    }
-    .readability-layer {
-      position:fixed;
-      inset:0;
-      z-index:-1;
-      pointer-events:none;
-      background:linear-gradient(180deg, rgba(59,20,32,.62) 0%, rgba(59,20,32,.12) 34%, rgba(59,20,32,.08) 72%, rgba(59,20,32,.38) 100%);
-    }
-    .page {
-      min-height:100svh;
-      width:100%;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      text-align:center;
-      padding:clamp(22px,5vh,58px) 18px clamp(18px,4vh,40px);
-      pointer-events:none;
-    }
-    .intro {
-      width:min(94vw,760px);
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:clamp(8px,1.7vh,18px);
-      animation:appear 1.1s ease both;
-    }
-    .eyebrow {
-      margin:0;
-      color:var(--cream);
-      font-size:clamp(9px,1.1vw,13px);
-      font-weight:700;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-      text-shadow:0 2px 12px rgba(0,0,0,.35);
-    }
-    h1 {
-      margin:0;
-      color:var(--cream);
-      font-family:var(--display);
-      font-size:clamp(30px,5.3vw,62px);
-      line-height:.98;
-      font-weight:800;
-      letter-spacing:.015em;
-      text-shadow:0 3px 0 rgba(112,31,28,.45), 0 5px 18px rgba(0,0,0,.25);
-    }
-    .tagline {
-      max-width:680px;
-      margin:clamp(16px,3.3vh,34px) 0 0;
-      color:var(--red);
-      font-family:var(--display);
-      font-size:clamp(17px,2.6vw,31px);
-      font-weight:600;
-      line-height:1.13;
-      letter-spacing:.015em;
-      text-transform:uppercase;
-      text-shadow:0 1px 9px rgba(59,20,32,.65);
-      text-wrap:balance;
-    }
-    .tagline span { display:block; }
-    .copyright { margin-top:auto; padding-top:20px; color:rgba(217,68,50,.78); font-size:clamp(9px,1vw,12px); font-weight:600; text-shadow:0 1px 6px rgba(0,0,0,.35); }
-    .copyright {
-      margin-top:auto;
-      padding-top:20px;
-      color:rgba(217,68,50,.78);
-      font-size:clamp(9px,1vw,12px);
-      font-weight:600;
-      text-shadow:0 1px 6px rgba(0,0,0,.35);
-    }
-    @keyframes appear {
-      from { opacity:0; transform:translateY(10px); }
-      to { opacity:1; transform:translateY(0); }
-    }
-    @media (orientation:portrait) {
-      .background-video { object-fit:cover; }
-      .page { padding-top:max(28px, env(safe-area-inset-top)); }
-      .intro { width:min(92vw,560px); }
-      .tagline { max-width:92%; }
-    }
-    @media (orientation:landscape) and (max-height:520px) {
-      .background-video { object-fit:contain; }
-      .page { padding-top:12px; padding-bottom:10px; }
-      .intro { gap:5px; }
-      .tagline { margin-top:8px; font-size:clamp(14px,3.4vh,22px); }
-      h1 { font-size:clamp(25px,7vh,42px); }
-    }
-    @media (min-width:700px) and (orientation:landscape) {
-      .background-video { object-fit:contain; }
-      .intro { width:min(78vw,900px); }
-    }
-    @media (min-width:1200px) {
-      .page { padding-top:clamp(30px,5vh,68px); }
-      .intro { width:min(70vw,980px); }
-      .tagline { margin-top:clamp(22px,4vh,42px); }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      .intro { animation:none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOVANOD</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+#nod-hotspot{position:fixed;left:50%;top:50%;width:18%;height:24%;transform:translate(-50%,-50%);border:0;padding:0;margin:0;background:transparent;opacity:0;cursor:pointer;z-index:2}
+#nod-hotspot:focus{outline:none}
+</style>
 </head>
 <body>
-  <video class="background-video" autoplay muted loop playsinline preload="auto" aria-label="Vidéo de fond NOVANOD">
-    <source src="d.mp4" type="video/mp4">
-  </video>
-  <div class="readability-layer" aria-hidden="true"></div>
-
-  <main class="page">
-    <header class="intro">
-      <p class="eyebrow">EXIST AS YOU ARE</p>
-      <h1>NOVANOD</h1>
-      <p class="tagline">
-        <span>THE UTOPIA OF A CHILL</span>
-        <span>GUY WHO'S NAMED</span>
-        <span>NOD...</span>
-      </p>
-    </header>
-    <footer class="copyright">©2028 NOVANOD™, all rights reserved</footer>
-  </main>
-
-  <script>
-    const video = document.querySelector(".background-video");
-    video.addEventListener("error", () => {
-      document.documentElement.dataset.videoError = "true";
-    });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) video.pause();
-      else video.play().catch(() => {});
-    });
-  </script>
+<video autoplay muted loop playsinline preload="auto">
+<source src="d.mp4" type="video/mp4">
+</video>
+<a id="nod-hotspot" href="c.html" aria-label="Continuer"></a>
 </body>
 </html>
