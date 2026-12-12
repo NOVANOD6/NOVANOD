@@ -7,68 +7,83 @@
 <style>
 *{box-sizing:border-box}
 html,body{
- width:100%;height:100%;min-width:0;min-height:0;
- margin:0;overflow:hidden;background:#4D1A27;
+  width:100%;height:100%;min-width:0;min-height:0;
+  margin:0;overflow:hidden;background:#4D1A27;
 }
 body{position:fixed;inset:0}
 #nod-video{
- position:absolute;inset:0;width:100%;height:100%;
- display:block;object-fit:contain;object-position:center;
- background:#4D1A27;
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;object-fit:contain;object-position:center;
+  background:#4D1A27;
 }
 #nod-hotspot{
- position:fixed;left:0;top:0;width:0;height:0;
- display:block;margin:0;padding:0;border:0;border-radius:0;
- background:transparent!important;color:transparent!important;
- opacity:0!important;visibility:visible!important;
- box-shadow:none!important;outline:0!important;
- -webkit-appearance:none;appearance:none;
- -webkit-tap-highlight-color:transparent;
- touch-action:manipulation;cursor:pointer;z-index:5;
- clip-path:polygon(48% 0%,72% 2%,85% 8%,89% 18%,84% 29%,94% 39%,91% 51%,82% 59%,84% 70%,76% 82%,68% 96%,48% 100%,31% 94%,23% 83%,28% 70%,19% 59%,23% 46%,13% 35%,18% 23%,29% 14%,34% 5%);
- -webkit-clip-path:polygon(48% 0%,72% 2%,85% 8%,89% 18%,84% 29%,94% 39%,91% 51%,82% 59%,84% 70%,76% 82%,68% 96%,48% 100%,31% 94%,23% 83%,28% 70%,19% 59%,23% 46%,13% 35%,18% 23%,29% 14%,34% 5%);
+  position:fixed;left:0;top:0;width:0;height:0;
+  display:block;margin:0;padding:0;border:0;border-radius:0;
+  background:transparent!important;color:transparent!important;
+  opacity:0!important;visibility:visible!important;
+  box-shadow:none!important;outline:0!important;
+  -webkit-appearance:none;appearance:none;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;cursor:pointer;z-index:5;
 }
 #nod-hotspot:focus,#nod-hotspot:focus-visible,#nod-hotspot:active{
- outline:0!important;border:0!important;box-shadow:none!important;
- background:transparent!important;
+  outline:0!important;border:0!important;box-shadow:none!important;
+  background:transparent!important;
 }
-/* Le cadrage reste identique en portrait, paysage, tablette et ordinateur. */
-@media (orientation:portrait){
- html,body{width:100%;height:100dvh}
-}
-@media (orientation:landscape){
- html,body{width:100%;height:100dvh}
+#nod-hotspot[hidden]{display:none!important}
+@media (orientation:portrait), (orientation:landscape){
+  html,body{height:100dvh}
 }
 </style>
 </head>
 <body>
 <video id="nod-video" autoplay muted loop playsinline preload="auto">
- <source src="d.mp4" type="video/mp4">
+  <source id="nod-source" src="d.mp4" type="video/mp4">
 </video>
-<a id="nod-hotspot" href="c.html" aria-label="Continuer"></a>
+<button id="nod-hotspot" type="button" aria-label="Continuer"></button>
 <script>
 (function(){
- const video=document.getElementById('nod-video');
- const hotspot=document.getElementById('nod-hotspot');
- // Coordonnées de la zone dans l'image vidéo, pas dans la fenêtre.
- const zone={left:0.775,top:0.475,width:0.21,height:0.28};
- function placeHotspot(){
-   const vw=video.videoWidth, vh=video.videoHeight;
-   if(!vw||!vh)return;
-   const w=window.innerWidth, h=window.innerHeight;
-   const scale=Math.min(w/vw,h/vh);
-   const renderedW=vw*scale, renderedH=vh*scale;
-   const offsetX=(w-renderedW)/2, offsetY=(h-renderedH)/2;
-   hotspot.style.left=(offsetX+renderedW*zone.left)+'px';
-   hotspot.style.top=(offsetY+renderedH*zone.top)+'px';
-   hotspot.style.width=(renderedW*zone.width)+'px';
-   hotspot.style.height=(renderedH*zone.height)+'px';
- }
- video.addEventListener('loadedmetadata',placeHotspot);
- video.addEventListener('resize',placeHotspot);
- window.addEventListener('resize',placeHotspot,{passive:true});
- window.addEventListener('orientationchange',placeHotspot,{passive:true});
- if(video.readyState>=1)placeHotspot();
+  const video=document.getElementById('nod-video');
+  const source=document.getElementById('nod-source');
+  const hotspot=document.getElementById('nod-hotspot');
+  let secondScene=false;
+
+  // Zone interactive calculée dans l'image affichée, sans déformer la vidéo.
+  const zone={left:0.775,top:0.475,width:0.21,height:0.28};
+
+  function placeHotspot(){
+    if(secondScene)return;
+    const vw=video.videoWidth, vh=video.videoHeight;
+    if(!vw||!vh)return;
+    const w=document.documentElement.clientWidth;
+    const h=document.documentElement.clientHeight;
+    const scale=Math.min(w/vw,h/vh);
+    const renderedW=vw*scale, renderedH=vh*scale;
+    const offsetX=(w-renderedW)/2, offsetY=(h-renderedH)/2;
+    hotspot.style.left=(offsetX+renderedW*zone.left)+'px';
+    hotspot.style.top=(offsetY+renderedH*zone.top)+'px';
+    hotspot.style.width=(renderedW*zone.width)+'px';
+    hotspot.style.height=(renderedH*zone.height)+'px';
+  }
+
+  function openSecondScene(){
+    if(secondScene)return;
+    secondScene=true;
+    hotspot.hidden=true;
+    // Une seule balise vidéo : la première scène est remplacée, jamais superposée.
+    source.src='c.mp4';
+    video.loop=true;
+    video.pause();
+    video.load();
+    const start=video.play();
+    if(start&&typeof start.catch==='function')start.catch(function(){});
+  }
+
+  hotspot.addEventListener('click',openSecondScene);
+  video.addEventListener('loadedmetadata',placeHotspot);
+  window.addEventListener('resize',placeHotspot,{passive:true});
+  window.addEventListener('orientationchange',placeHotspot,{passive:true});
+  if(video.readyState>=1)placeHotspot();
 })();
 </script>
 </body>
