@@ -125,7 +125,8 @@ body.scene-c #nod-video{
       }
       const rgb=samples.map(channel=>{
         channel.sort((a,b)=>a-b);
-        return channel[Math.floor(channel.length/2)];
+        // Le fond doit être légèrement plus sombre que la couleur moyenne du bord vidéo.
+        return Math.round(channel[Math.floor(channel.length/2)]*0.90);
       });
       const hex='#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
       document.body.style.setProperty('--scene-c-bg',hex);
