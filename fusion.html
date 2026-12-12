@@ -81,45 +81,6 @@
       overflow-y: auto;
     }
 
-    /* --- LOGO ROND PLACÉ TOUT EN HAUT SANS BORDURE --- */
-    .top-brand-logo-container {
-      position: fixed;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 10;
-      /* Fond uni "badge" : la vidéo tourne en continu derrière TOUS les
-         écrans (pas seulement l'accueil) et son propre texte "WELCOME TO
-         NOVANOD" peut donc passer à cet endroit sur n'importe quel écran.
-         Ce fond masque proprement la vidéo sous le logo, sur tous les écrans. */
-      background-color: var(--cream-bg);
-      border-radius: 50%;
-      box-shadow: none;
-      padding: 4px;
-    }
-
-    .top-brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease;
-    }
-
-    .top-brand-logo:hover {
-      transform: scale(1.06);
-    }
-
-    .top-brand-logo:active {
-      transform: translateY(2px) scale(0.95);
-    }
-
     /* --- FONDS PHOTO NOVANOD : accueil en images, sans vidéo globale --- */
     .home-background{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:#210910;}
     .home-background::before,.home-background::after,.home-background .home-photo-third{content:"";position:absolute;inset:0;background-position:center;background-size:cover;background-repeat:no-repeat;}
@@ -718,10 +679,6 @@
 <body>
 
   <!-- LOGO ROND TOUT EN HAUT CENTRÉ AVEC ?v=5 POUR FORCER LA MISE À JOUR -->
-  <div class="top-brand-logo-container">
-    <img src="logo.png?v=5" alt="Logo NOVANOD" class="top-brand-logo" onclick="navigateTo('screen-profile')">
-  </div>
-
   <!-- Fond photo de l’accueil : aucune vidéo globale -->
 
 
