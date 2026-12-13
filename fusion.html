@@ -170,6 +170,33 @@ body.scene-c #scene-c-ui{display:block}
   object-fit:contain;object-position:center;
   background:var(--image-edge-color,#4D1A27);
 }
+/* Bouton RETOUR sur le visuel LORE : dimensions calculées sur l'image réellement affichée. */
+#lore-image-page .lore-back-button{
+  position:absolute;z-index:5;display:block;
+  left:50%;top:0;transform:translate(-50%,-50%);
+  width:clamp(112px,24vw,220px);
+  padding:clamp(8px,1.5vh,13px) clamp(16px,3vw,26px);
+  border:2px solid #F9F4E8;border-radius:9px;
+  background:#36121A;color:#F9F4E8;
+  box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(10px,1.8vw,14px);font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+  cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#lore-image-page .lore-back-button:active{
+  transform:translate(-50%,calc(-50% + 4px));
+  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
+}
+@media (orientation:landscape){
+  #lore-image-page .lore-back-button{
+    width:clamp(100px,18vw,190px);
+    font-size:clamp(9px,1.5vw,13px);
+    padding:clamp(6px,1.2vh,10px) clamp(14px,2vw,22px);
+  }
+}
+
 /* Deux boutons visibles au premier plan sur l'image tik.png. */
 #reserve-image-page .reserve-image-actions{
   position:fixed!important;left:50%!important;bottom:clamp(65px,12vh,105px)!important;
@@ -325,6 +352,7 @@ body.scene-c #scene-c-ui{display:block}
 
 <div id="lore-image-page" class="image-page" aria-label="Lore The Story">
   <img src="https://novanod6.github.io/NOVANOD/imep.png" alt="Lore — The Story">
+  <button type="button" class="lore-back-button" aria-label="Retour à la page précédente">RETOUR</button>
 </div>
 <div id="reserve-image-page" class="image-page" aria-label="Réservation">
   <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Réservation">
@@ -703,11 +731,28 @@ body.scene-c #scene-c-ui{display:block}
   applyImageEdgeColor(lorePage);
   applyImageEdgeColor(reservePage);
   let activeImagePage=null;
+  const loreBackButton=lorePage.querySelector('.lore-back-button');
+  function placeLoreBackButton(){
+    const image=lorePage.querySelector('img');
+    if(!image.naturalWidth||!image.naturalHeight)return;
+    const rect=image.getBoundingClientRect();
+    // Le bouton reste à l'intérieur de l'image, juste sous la zone de paragraphes.
+    loreBackButton.style.left=(rect.left+rect.width/2)+'px';
+    loreBackButton.style.top=(rect.top+rect.height*.91)+'px';
+  }
+  loreBackButton.addEventListener('click',function(){
+    closeImagePage();
+    if(location.hash==='#lore')history.back();
+  });
+  lorePage.querySelector('img').addEventListener('load',placeLoreBackButton);
+  window.addEventListener('resize',placeLoreBackButton,{passive:true});
+  window.addEventListener('orientationchange',placeLoreBackButton,{passive:true});
   function showImagePage(page){
     lorePage.classList.remove('is-open');
     reservePage.classList.remove('is-open');
     activeImagePage=page;
     page.classList.add('is-open');
+    if(page===lorePage)requestAnimationFrame(placeLoreBackButton);
     history.pushState({novanodImagePage:true},'','#'+(page===lorePage?'lore':'reserve'));
   }
   function closeImagePage(){
