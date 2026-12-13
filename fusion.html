@@ -164,6 +164,38 @@ body.scene-c #scene-c-ui{display:block}
   object-fit:contain;object-position:center;
   background:var(--image-edge-color,#4D1A27);
 }
+/* Les deux seuls éléments ajoutés sur tik.png : boutons sous les paragraphes. */
+.reserve-image-actions{
+  position:absolute;left:50%;bottom:clamp(22px,8.5vh,76px);
+  transform:translateX(-50%);
+  width:min(86vw,320px);
+  display:flex;flex-direction:column;align-items:center;gap:18px;
+  z-index:2;
+}
+.reserve-image-actions button{
+  box-sizing:border-box;max-width:100%;
+  padding:10px 20px;
+  border:2px solid #F9F4E8;border-radius:9px;
+  color:#F9F4E8;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:11.5px;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8;
+  cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;
+}
+.reserve-map-button{background:#E53646}
+.reserve-back-button{background:#36121A}
+.reserve-image-actions button:active,
+.reserve-image-actions button.is-pressed{
+  transform:translateY(4.5px);
+  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
+}
+@media (max-height:500px){
+  .reserve-image-actions{bottom:12px;gap:12px}
+  .reserve-image-actions button{padding:7px 16px;font-size:10px}
+}
 
 </style>
 </head>
@@ -199,6 +231,10 @@ body.scene-c #scene-c-ui{display:block}
 </div>
 <div id="reserve-image-page" class="image-page" aria-label="Réservation">
   <img src="tik.png" alt="Réservation">
+  <div class="reserve-image-actions" aria-label="Actions de réservation">
+    <button type="button" class="reserve-map-button">DISCOVER POP UP MAP</button>
+    <button type="button" class="reserve-back-button">RETOUR</button>
+  </div>
 </div>
 
 <iframe id="nod-room-frame" title="NODS ROOM" srcdoc="<!DOCTYPE html>
@@ -575,6 +611,17 @@ body.scene-c #scene-c-ui{display:block}
     activeImagePage.classList.remove('is-open');
     activeImagePage=null;
   }
+  reservePage.querySelector('.reserve-back-button').addEventListener('click',function(){
+    closeImagePage();
+    if(location.hash==='#reserve')history.back();
+  });
+  reservePage.querySelector('.reserve-image-actions button').addEventListener('pointerdown',function(){this.classList.add('is-pressed')});
+  reservePage.querySelectorAll('.reserve-image-actions button').forEach(button=>{
+    const release=()=>button.classList.remove('is-pressed');
+    button.addEventListener('pointerup',release);
+    button.addEventListener('pointerleave',release);
+    button.addEventListener('pointercancel',release);
+  });
   document.querySelectorAll('.scene-c-action').forEach(button=>{
     if(button.textContent.trim()==='LORE (THE STORY)'){
       button.addEventListener('click',()=>showImagePage(lorePage));
