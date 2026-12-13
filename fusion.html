@@ -256,6 +256,28 @@ body.scene-c #scene-c-ui{display:block}
   }
 }
 
+
+/* Correctif prioritaire : les deux actions restent sur une seule ligne
+   sur tout écran en orientation horizontale (téléphone, tablette et PC). */
+@media (orientation:landscape){
+  #reserve-image-page .reserve-image-actions{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:nowrap!important;
+    align-items:center!important;
+    justify-content:center!important;
+    left:50%!important;
+    width:min(94vw,900px)!important;
+    gap:clamp(8px,2vw,24px)!important;
+  }
+  #reserve-image-page .reserve-image-actions button{
+    flex:0 1 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:48%!important;
+    white-space:nowrap!important;
+  }
+}
 </style>
 </head>
 <body>
