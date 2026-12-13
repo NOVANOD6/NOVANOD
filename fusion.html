@@ -123,7 +123,7 @@ body.scene-c #scene-c-ui{
 }
 #scene-c-layout{position:absolute;left:0;top:0;pointer-events:none}
 .scene-c-panel{
-  position:absolute;left:7.14%;top:48.7%;width:54.86%;height:26%;
+  position:absolute;left:7.14%;top:calc(48.7% - 7.5cqw - 4px);width:54.86%;height:26%;
   background:transparent;border:0;border-radius:0;box-shadow:none;
   pointer-events:none;isolation:isolate;
 }
@@ -222,7 +222,7 @@ body.scene-c #scene-c-ui{
 }
 /* Bouton RETOUR sur le visuel LORE : dimensions calculées sur l'image réellement affichée. */
 #lore-image-page .lore-back-button{
-  position:absolute;z-index:5;display:block;
+  position:fixed!important;z-index:50;display:block;
   left:50%;top:0;transform:translate(-50%,-50%);
   width:clamp(110px,30vw,190px);
   min-height:clamp(38px,6vh,52px);
@@ -235,13 +235,13 @@ body.scene-c #scene-c-ui{
   letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
   cursor:pointer;touch-action:manipulation;pointer-events:auto!important;
   -webkit-tap-highlight-color:transparent;
+  transition:transform .08s ease-out,box-shadow .08s ease-out,filter .08s ease-out;
 }
 #lore-image-page .lore-back-button:active,
 #lore-image-page .lore-back-button.is-pressed{
-  transform:translate(-50%,calc(-50% + 6px));
-  box-shadow:0 0 0 #1E0A0C,0 1px 0 #F9F4E8;
-  filter:brightness(.88);
-  transition:transform .08s ease-out,box-shadow .08s ease-out,filter .08s ease-out;
+  transform:translate(-50%,calc(-50% + 5px));
+  box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F9F4E8;
+  filter:brightness(.82);
 }
 @media (orientation:landscape){
   #lore-image-page .lore-back-button{
@@ -886,7 +886,7 @@ body.scene-c #scene-c-ui{
     const image=lorePage.querySelector('img');
     if(!image.naturalWidth||!image.naturalHeight)return;
     const rect=image.getBoundingClientRect();
-    // Le bouton reste à l'intérieur de l'image, juste sous la zone de paragraphes.
+    // Position fixe dans la fenêtre pour garder le bouton aligné en portrait, paysage et PC.
     loreBackButton.style.left=(rect.left+rect.width/2)+'px';
     const landscape=window.matchMedia('(orientation:landscape)').matches;
     const heightFactor=landscape?.25:.5;
@@ -898,13 +898,10 @@ body.scene-c #scene-c-ui{
     if(event.button!==undefined&&event.button!==0)return;
     clearTimeout(lorePressTimer);
     loreBackButton.classList.add('is-pressed');
-    if(loreBackButton.setPointerCapture&&event.pointerId!==undefined){
-      try{loreBackButton.setPointerCapture(event.pointerId)}catch(_){}
-    }
   });
   const releaseLorePress=()=>{
     clearTimeout(lorePressTimer);
-    lorePressTimer=setTimeout(()=>loreBackButton.classList.remove('is-pressed'),180);
+    lorePressTimer=setTimeout(()=>loreBackButton.classList.remove('is-pressed'),260);
   };
   loreBackButton.addEventListener('pointerup',releaseLorePress);
   loreBackButton.addEventListener('pointercancel',releaseLorePress);
@@ -914,11 +911,9 @@ body.scene-c #scene-c-ui{
     if(loreClosing)return;
     loreClosing=true;
     loreBackButton.classList.add('is-pressed');
-    setTimeout(()=>{
-      closeImagePage();
-      if(location.hash==='#lore')history.back();
-      loreClosing=false;
-    },140);
+    closeImagePage();
+    if(location.hash==='#lore')history.back();
+    setTimeout(()=>{loreBackButton.classList.remove('is-pressed');loreClosing=false;},260);
   });
   lorePage.querySelector('img').addEventListener('load',placeLoreBackButton);
   window.addEventListener('resize',placeLoreBackButton,{passive:true});
