@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POP UP NOD'S ROOM — NOVANOD™</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polices Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-plum: #4D1A27;
+            --bg-plum-deep: #38111B;
+            --shadow-dark: #1E0A0C;
+            --cream-border: #F9F4E8;
+            --pink-card: #FCEBEB;
+            --red-main: #E43B46;
+            --coral-copy: #DF665B;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-plum);
+            color: var(--cream-border);
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Badge supérieur "POP UP / NOD'S ROOM" */
+        .top-badge {
+            background-color: var(--pink-card);
+            border: 2px solid var(--cream-border);
+            border-radius: 8px;
+            box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream-border);
+        }
+
+        /* Boutons corail-rouge compacts avec relief sombre et liseré crème inférieur */
+        .retro-btn-red {
+            background-color: var(--red-main);
+            border: 2px solid var(--cream-border);
+            border-radius: 8px;
+            color: var(--cream-border);
+            box-shadow: 0 4.5px 0 var(--shadow-dark), 0 6.5px 0 var(--cream-border);
+            transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.08s ease;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .retro-btn-red:active,
+        .retro-btn-red.is-pressed {
+            transform: translateY(4.5px);
+            box-shadow: 0 1px 0 var(--shadow-dark), 0 2.5px 0 var(--cream-border);
+        }
+
+        /* Bouton RETOUR prune foncé avec relief sombre et liseré crème inférieur */
+        .retro-btn-retour {
+            background-color: var(--bg-plum-deep);
+            border: 2px solid var(--cream-border);
+            border-radius: 8px;
+            color: var(--cream-border);
+            box-shadow: 0 4.5px 0 var(--shadow-dark), 0 6.5px 0 var(--cream-border);
+            transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.08s ease;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .retro-btn-retour:active,
+        .retro-btn-retour.is-pressed {
+            transform: translateY(4.5px);
+            box-shadow: 0 1px 0 var(--shadow-dark), 0 2.5px 0 var(--cream-border);
+        }
+
+        .copy-en {
+            color: var(--cream-border);
+        }
+
+        .copy-fr {
+            color: var(--coral-copy);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between min-h-screen py-8 px-4">
+
+    <!-- BADGE SUPÉRIEUR -->
+    <header class="w-full flex flex-col items-center mt-2">
+        <div class="top-badge px-5 py-2 flex flex-col items-center justify-center text-center min-w-[168px]">
+            <span class="text-[8.5px] font-bold tracking-[0.14em] text-[#1E0A0C] uppercase leading-none">
+                POP UP
+            </span>
+            <h1 class="text-[17px] font-bold tracking-tight text-[#E43B46] uppercase leading-tight mt-0.5">
+                NOD’S ROOM
+            </h1>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL : TEXTES BILINGUES & BOUTONS VISUELS -->
+    <main class="w-full max-w-[320px] flex flex-col items-center text-center my-auto py-6 gap-7">
+
+        <!-- Texte anglais -->
+        <section aria-label="English description" class="copy-en text-[13.5px] leading-[1.35] font-normal px-2 max-w-[248px]">
+            <p>
+                Discover <strong class="font-bold text-[#F9F4E8]">NOVANOD</strong>, a utopia where everyone exists as they are. Lock in <strong class="font-bold text-[#F9F4E8]">December 29</strong> and dive straight into <strong class="font-bold text-[#F9F4E8]">NOD's room.</strong>
+            </p>
+        </section>
+
+        <!-- Texte français -->
+        <section aria-label="Description en français" class="copy-fr text-[13.5px] leading-[1.35] font-normal px-2 max-w-[252px]">
+            <p>
+                Vient découvrir <strong class="font-bold text-[#DF665B]">NOVANOD</strong>, une utopie où chacun existe tel qu'il est. Bloque le <strong class="font-bold text-[#DF665B]">29 décembre</strong> et plonge directement dans la <strong class="font-bold text-[#DF665B]">chambre de NOD.</strong>
+            </p>
+        </section>
+
+        <!-- BOUTONS VISUELS AVEC ANIMATION DE PRESSION -->
+        <section aria-label="Actions" class="w-full flex flex-col items-center gap-4 pt-2">
+            <!-- Rangée 1 : RESERVE + DISCOVER POP UP MAP -->
+            <div class="w-full flex items-center justify-center gap-3">
+                <button
+                    type="button"
+                    class="retro-btn-red px-4 py-2 text-[9.5px] font-bold tracking-wider uppercase shrink-0">
+                    RESERVE
+                </button>
+
+                <button
+                    type="button"
+                    class="retro-btn-red px-4 py-2 text-[9.5px] font-bold tracking-wider uppercase">
+                    DISCOVER POP UP MAP
+                </button>
+            </div>
+
+            <!-- Rangée 2 : RETOUR centré en dessous -->
+            <button
+                type="button"
+                class="retro-btn-retour px-5 py-2 text-[9.5px] font-bold tracking-wider uppercase">
+                RETOUR
+            </button>
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="text-center mb-1">
+        <p class="text-[9.5px] text-[#7D3A4A] font-medium tracking-wide">
+            ©2026 NOVANOD™, all rights reserved
+        </p>
+    </footer>
+
+    <script>
+        // Animation tactile pure de pression sans modale ni action de navigation
+        document.querySelectorAll('.retro-btn-red, .retro-btn-retour').forEach((btn) => {
+            btn.addEventListener('pointerdown', () => {
+                btn.classList.add('is-pressed');
+            });
+
+            const releasePress = () => {
+                btn.classList.remove('is-pressed');
+            };
+
+            btn.addEventListener('pointerup', releasePress);
+            btn.addEventListener('pointerleave', releasePress);
+            btn.addEventListener('pointercancel', releasePress);
+        });
+    </script>
+</body>
+</html>
