@@ -150,20 +150,20 @@ body.scene-c #scene-c-ui{display:block}
 }
 
 
-/* Page NOD'S ROOM intégrée dans fusion.html */
-#nod-room-page{display:none;position:relative;z-index:10;min-height:100vh;width:100%;background:#4D1A27;color:#F9F4E8;font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+/* Styles de la page source, isolés de la scène vidéo. */
+#nod-room-page{display:none;position:relative;z-index:10;min-height:100vh;width:100%;background-color:#4D1A27;color:#F9F4E8;font-family:'Space Grotesk',sans-serif;overflow-x:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
+#nod-room-page *{box-sizing:border-box}
 html.room-open{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
 body.room-open{position:relative;inset:auto;width:100%;height:auto;min-height:100vh;overflow-x:hidden;overflow-y:auto;background:#4D1A27}
 body.room-open #nod-video,body.room-open #nod-hotspot,body.room-open #scene-c-ui{display:none!important}
 body.room-open #nod-room-page{display:flex}
-#nod-room-page .top-badge{background:#FCEBEB;border:2px solid #F9F4E8;border-radius:8px;box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8}
+#nod-room-page .top-badge{background-color:#FCEBEB;border:2px solid #F9F4E8;border-radius:8px;box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8}
+#nod-room-page .retro-btn-red{background-color:#E43B46}
+#nod-room-page .retro-btn-retour{background-color:#38111B}
 #nod-room-page .retro-btn-red,#nod-room-page .retro-btn-retour{border:2px solid #F9F4E8;border-radius:8px;color:#F9F4E8;box-shadow:0 4.5px 0 #1E0A0C,0 6.5px 0 #F9F4E8;transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;cursor:pointer;touch-action:manipulation}
-#nod-room-page .retro-btn-red{background:#E43B46}
-#nod-room-page .retro-btn-retour{background:#38111B}
 #nod-room-page .retro-btn-red:active,#nod-room-page .retro-btn-red.is-pressed,#nod-room-page .retro-btn-retour:active,#nod-room-page .retro-btn-retour.is-pressed{transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8}
 #nod-room-page .copy-en{color:#F9F4E8}
 #nod-room-page .copy-fr{color:#DF665B}
-
 </style>
 </head>
 <body>
@@ -193,30 +193,86 @@ body.room-open #nod-room-page{display:flex}
 </div>
 
 <section id="nod-room-page" class="flex flex-col items-center justify-between min-h-screen py-8 px-4" aria-label="POP UP NOD'S ROOM">
-  <header class="w-full flex flex-col items-center mt-2">
-    <div class="top-badge px-5 py-2 flex flex-col items-center justify-center text-center min-w-[168px]">
-      <span class="text-[8.5px] font-bold tracking-[0.14em] text-[#1E0A0C] uppercase leading-none">POP UP</span>
-      <h1 class="text-[17px] font-bold tracking-tight text-[#E43B46] uppercase leading-tight mt-0.5">NOD’S ROOM</h1>
-    </div>
-  </header>
-  <main class="w-full max-w-[320px] flex flex-col items-center text-center my-auto py-6 gap-7">
-    <section aria-label="English description" class="copy-en text-[13.5px] leading-[1.35] font-normal px-2 max-w-[248px]">
-      <p>Discover <strong class="font-bold text-[#F9F4E8]">NOVANOD</strong>, a utopia where everyone exists as they are. Lock in <strong class="font-bold text-[#F9F4E8]">December 29</strong> and dive straight into <strong class="font-bold text-[#F9F4E8]">NOD's room.</strong></p>
-    </section>
-    <section aria-label="Description en français" class="copy-fr text-[13.5px] leading-[1.35] font-normal px-2 max-w-[252px]">
-      <p>Vient découvrir <strong class="font-bold text-[#DF665B]">NOVANOD</strong>, une utopie où chacun existe tel qu'il est. Bloque le <strong class="font-bold text-[#DF665B]">29 décembre</strong> et plonge directement dans la <strong class="font-bold text-[#DF665B]">chambre de NOD.</strong></p>
-    </section>
-    <section aria-label="Actions" class="w-full flex flex-col items-center gap-4 pt-2">
-      <div class="w-full flex items-center justify-center gap-3">
-        <button type="button" class="retro-btn-red px-4 py-2 text-[9.5px] font-bold tracking-wider uppercase shrink-0">RESERVE</button>
-        <button type="button" class="retro-btn-red px-4 py-2 text-[9.5px] font-bold tracking-wider uppercase">DISCOVER POP UP MAP</button>
-      </div>
-      <button id="nod-room-back" type="button" class="retro-btn-retour px-5 py-2 text-[9.5px] font-bold tracking-wider uppercase">RETOUR</button>
-    </section>
-  </main>
-  <footer class="text-center mb-1">
-    <p class="text-[9.5px] text-[#7D3A4A] font-medium tracking-wide">©2026 NOVANOD™, all rights reserved</p>
-  </footer>
+
+    <!-- BADGE SUPÉRIEUR -->
+    <header class="w-full flex flex-col items-center mt-2">
+        <div class="top-badge px-5 py-2 flex flex-col items-center justify-center text-center min-w-[168px]">
+            <span class="text-[8.5px] font-bold tracking-[0.14em] text-[#1E0A0C] uppercase leading-none">
+                POP UP
+            </span>
+            <h1 class="text-[17px] font-bold tracking-tight text-[#E43B46] uppercase leading-tight mt-0.5">
+                NOD’S ROOM
+            </h1>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL : TEXTES BILINGUES & BOUTONS VISUELS -->
+    <main class="w-full max-w-[320px] flex flex-col items-center text-center my-auto py-6 gap-7">
+
+        <!-- Texte anglais -->
+        <section aria-label="English description" class="copy-en text-[13.5px] leading-[1.35] font-normal px-2 max-w-[248px]">
+            <p>
+                Discover <strong class="font-bold text-[#F9F4E8]">NOVANOD</strong>, a utopia where everyone exists as they are. Lock in <strong class="font-bold text-[#F9F4E8]">December 29</strong> and dive straight into <strong class="font-bold text-[#F9F4E8]">NOD's room.</strong>
+            </p>
+        </section>
+
+        <!-- Texte français -->
+        <section aria-label="Description en français" class="copy-fr text-[13.5px] leading-[1.35] font-normal px-2 max-w-[252px]">
+            <p>
+                Vient découvrir <strong class="font-bold text-[#DF665B]">NOVANOD</strong>, une utopie où chacun existe tel qu'il est. Bloque le <strong class="font-bold text-[#DF665B]">29 décembre</strong> et plonge directement dans la <strong class="font-bold text-[#DF665B]">chambre de NOD.</strong>
+            </p>
+        </section>
+
+        <!-- BOUTONS VISUELS AVEC ANIMATION DE PRESSION -->
+        <section aria-label="Actions" class="w-full flex flex-col items-center gap-4 pt-2">
+            <!-- Rangée 1 : RESERVE + DISCOVER POP UP MAP -->
+            <div class="w-full flex items-center justify-center gap-3">
+                <button
+                    type="button"
+                    class="retro-btn-red px-4 py-2 text-[9.5px] font-bold tracking-wider uppercase shrink-0">
+                    RESERVE
+                </button>
+
+                <button
+                    type="button"
+                    class="retro-btn-red px-4 py-2 text-[9.5px] font-bold tracking-wider uppercase">
+                    DISCOVER POP UP MAP
+                </button>
+            </div>
+
+            <!-- Rangée 2 : RETOUR centré en dessous -->
+            <button
+                type="button"
+                id="nod-room-back" class="retro-btn-retour px-5 py-2 text-[9.5px] font-bold tracking-wider uppercase">
+                RETOUR
+            </button>
+        </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="text-center mb-1">
+        <p class="text-[9.5px] text-[#7D3A4A] font-medium tracking-wide">
+            ©2026 NOVANOD™, all rights reserved
+        </p>
+    </footer>
+
+    <script>
+        // Animation tactile pure de pression sans modale ni action de navigation
+        document.querySelectorAll('.retro-btn-red, .retro-btn-retour').forEach((btn) => {
+            btn.addEventListener('pointerdown', () => {
+                btn.classList.add('is-pressed');
+            });
+
+            const releasePress = () => {
+                btn.classList.remove('is-pressed');
+            };
+
+            btn.addEventListener('pointerup', releasePress);
+            btn.addEventListener('pointerleave', releasePress);
+            btn.addEventListener('pointercancel', releasePress);
+        });
+    </script>
 </section>
 
 <script>
