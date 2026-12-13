@@ -392,7 +392,7 @@ body.scene-c #scene-c-ui{
   }
 }
 
-/* Bouton RETOUR NOVANOD : reprise du code fourni, sans réinitialiser la page hôte. */
+/* Bouton RETOUR NOVANOD : style source + adaptation téléphone, tablette et PC. */
 .novanod-retour-btn{
   box-sizing:border-box;
   background-color:#3C121D!important;
@@ -410,11 +410,16 @@ body.scene-c #scene-c-ui{
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
+  min-height:0!important;
+  width:auto!important;
+  max-width:calc(100vw - 24px)!important;
+  white-space:nowrap!important;
   cursor:pointer!important;
   touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
   transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease!important;
 }
+/* Pression : conserver le point d'ancrage centré du bouton LORE. */
 #lore-image-page .novanod-retour-btn:active,
 #lore-image-page .novanod-retour-btn.is-pressed{
   transform:translate(-50%,calc(-50% + 4.5px))!important;
@@ -425,7 +430,50 @@ body.scene-c #scene-c-ui{
   transform:translateY(4.5px)!important;
   box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
 }
-
+/* Téléphones portrait */
+@media (max-width:600px) and (orientation:portrait){
+  .novanod-retour-btn{
+    padding:9px clamp(17px,5vw,24px)!important;
+    font-size:clamp(10px,2.8vw,11px)!important;
+    border-radius:9px!important;
+  }
+}
+/* Téléphones paysage */
+@media (max-width:900px) and (orientation:landscape){
+  .novanod-retour-btn{
+    padding:8px clamp(16px,3vw,22px)!important;
+    font-size:clamp(9px,1.7vw,11px)!important;
+    border-radius:8.5px!important;
+    box-shadow:0 4px 0 #1E0A0C,0 5.5px 0 #F9F4E8!important;
+  }
+  #lore-image-page .novanod-retour-btn:active,
+  #lore-image-page .novanod-retour-btn.is-pressed{
+    transform:translate(-50%,calc(-50% + 4px))!important;
+    box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F9F4E8!important;
+  }
+}
+/* Tablettes portrait */
+@media (min-width:601px) and (max-width:1024px) and (orientation:portrait){
+  .novanod-retour-btn{
+    padding:10px 25px!important;
+    font-size:12px!important;
+    border-radius:10px!important;
+  }
+}
+/* Tablettes paysage */
+@media (min-width:901px) and (max-width:1366px) and (orientation:landscape){
+  .novanod-retour-btn{
+    padding:9px 24px!important;
+    font-size:11px!important;
+  }
+}
+/* PC */
+@media (min-width:1367px){
+  .novanod-retour-btn{
+    padding:10px 26px!important;
+    font-size:12px!important;
+  }
+}
 </style>
 </head>
 <body>
