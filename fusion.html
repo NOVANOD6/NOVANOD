@@ -87,7 +87,7 @@ body.scene-c #scene-c-ui{display:block}
 #scene-c-ui[hidden]{display:none!important}
 #scene-c-layout{position:absolute;left:0;top:0;pointer-events:none}
 .scene-c-panel{
-  position:absolute;left:7.14%;top:49.84%;width:54.86%;height:25.05%;
+  position:absolute;left:7.14%;top:49.84%;width:54.86%;height:20.13%;
   background:transparent;border:0;border-radius:0;box-shadow:none;
   pointer-events:none;isolation:isolate;
 }
@@ -103,6 +103,11 @@ body.scene-c #scene-c-ui{display:block}
   padding:3.4286cqw 3.1429cqw 0;
   display:flex;flex-direction:column;gap:2.8571cqw;
   pointer-events:none;
+}
+/* EPISODES est placé au-dessus de la bulle, sans entrer dans son cadre. */
+.scene-c-episodes{
+  position:absolute!important;left:0!important;top:-10.5cqw!important;
+  width:89.583%!important;z-index:2!important;
 }
 .scene-c-action{
   position:relative;z-index:1;display:block;width:100%;
@@ -303,8 +308,8 @@ body.scene-c #scene-c-ui{display:block}
         <line x1="190" y1="2" x2="190" y2="8.5" stroke="#F9F4E8" stroke-width="2" stroke-linecap="round"/>
         <path d="M 15 2 H 190 L 172 22 V 98 A 13 13 0 0 1 159 111 H 15 A 13 13 0 0 1 2 98 V 15 A 13 13 0 0 1 15 2 Z" fill="#E43B46" stroke="#F9F4E8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       </svg>
+      <button class="scene-c-action scene-c-episodes" type="button">EPISODES</button>
       <div class="scene-c-bubble-content">
-        <button class="scene-c-action" type="button">EPISODES</button>
         <button class="scene-c-action" type="button">LORE (THE STORY)</button>
         <button class="scene-c-action" type="button">NOD STORE</button>
       </div>
