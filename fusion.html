@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script src="https://cdn.tailwindcss.com"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NOVANOD</title>
@@ -151,6 +152,7 @@ body.scene-c #scene-c-ui{display:block}
 
 /* Page NOD'S ROOM intégrée dans fusion.html */
 #nod-room-page{display:none;position:relative;z-index:10;min-height:100vh;width:100%;background:#4D1A27;color:#F9F4E8;font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+html.room-open{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
 body.room-open{position:relative;inset:auto;width:100%;height:auto;min-height:100vh;overflow-x:hidden;overflow-y:auto;background:#4D1A27}
 body.room-open #nod-video,body.room-open #nod-hotspot,body.room-open #scene-c-ui{display:none!important}
 body.room-open #nod-room-page{display:flex}
@@ -309,11 +311,13 @@ body.room-open #nod-room-page{display:flex}
 
   const roomPage=document.getElementById('nod-room-page');
   document.querySelector('.scene-c-room').addEventListener('click',function(){
+    document.documentElement.classList.add('room-open');
     document.body.classList.add('room-open');
     window.scrollTo(0,0);
   });
   document.getElementById('nod-room-back').addEventListener('click',function(){
     document.body.classList.remove('room-open');
+    document.documentElement.classList.remove('room-open');
     placeSceneCUI();
   });
   document.querySelectorAll('#nod-room-page .retro-btn-red, #nod-room-page .retro-btn-retour').forEach((btn)=>{
