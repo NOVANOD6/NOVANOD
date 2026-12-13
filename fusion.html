@@ -81,27 +81,51 @@ body.scene-c #nod-video{
   }
 }
 
-/* Écran LOADING._. fidèle au modèle fourni, avant la scène D. */
+/* Écran de chargement : image originale du dépôt + barre du code fourni. */
 #intro-loader{
   position:fixed;inset:0;z-index:100;display:flex;
-  align-items:center;justify-content:center;padding:20px;
-  background:#000;color:#E85642;opacity:1;visibility:visible;
+  align-items:center;justify-content:center;padding:16px;
+  background-color:#FAF7D2;
+  background-image:url("loarding.png");
+  background-repeat:no-repeat;background-position:center center;
+  background-size:contain;
+  color:#E45440;opacity:1;visibility:visible;
   transition:opacity 320ms ease,visibility 0s linear 320ms;
 }
 #intro-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-#loader-container{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.loading-label{
-  margin:0 0 clamp(20px,3vh,30px);color:#E85642;
-  font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;
-  font-size:clamp(30px,6vw,52px);font-weight:400;
-  letter-spacing:.08em;line-height:1;text-align:center;
+#loader-container{
+  width:226px;max-width:calc(100vw - 32px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin-top:clamp(100px,24vh,230px);
 }
-.bracket-loader-wrapper{width:100%;max-width:360px;cursor:pointer;transition:transform .15s ease}
-.bracket-loader-wrapper svg{transform:scaleY(.68);transform-origin:center}
+.loading-label{
+  margin:0 0:clamp(12px,2.2vh,20px);color:#E45440;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:clamp(18px,4.5vw,24px);font-weight:600;
+  letter-spacing:.08em;line-height:1;text-align:center;white-space:nowrap;
+}
+.bracket-loader-wrapper{
+  width:226px;height:22px;max-width:calc(100vw - 32px);
+  cursor:pointer;transition:transform .15s ease;flex:0 0 22px;
+}
+.bracket-loader-wrapper svg{
+  display:block;width:100%;height:auto;overflow:visible;
+  transform:scaleY(.725);transform-origin:top center;
+}
 .bracket-loader-wrapper:active{transform:scale(.992)}
 #loading-fill-rect{transition:none}
 #loading-fill-rect.is-animating{animation:fillProgress3s 3s linear forwards}
 @keyframes fillProgress3s{from{width:0}to{width:820px}}
+@media(max-width:600px) and (orientation:landscape){
+  #loader-container{margin-top:clamp(28px,12vh,90px)}
+  .loading-label{margin-bottom:8px}
+}
+@media(min-width:601px) and (orientation:portrait){
+  #loader-container{margin-top:clamp(120px,24vh,260px)}
+}
+@media(min-width:601px) and (orientation:landscape){
+  #loader-container{margin-top:clamp(36px,13vh,130px)}
+}
 @media(prefers-reduced-motion:reduce){
   #intro-loader{transition:none}
   #loading-fill-rect.is-animating{animation-duration:3s}
@@ -383,11 +407,11 @@ body.scene-c #scene-c-ui{
             <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z"/>
           </clipPath>
         </defs>
-        <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z" fill="#000000"/>
+        <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z" fill="#FFFDF2"/>
         <g clip-path="url(#bracket-inner-clip)">
-          <rect id="loading-fill-rect" x="0" y="0" width="0" height="110" fill="#431721"/>
+          <rect id="loading-fill-rect" x="0" y="0" width="0" height="110" fill="#471520"/>
         </g>
-        <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z" fill="none" stroke="#E85642" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="square"/>
+        <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z" fill="none" stroke="#E45440" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="square"/>
       </svg>
     </div>
   </main>
