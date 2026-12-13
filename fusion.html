@@ -135,7 +135,7 @@ body.scene-c #scene-c-ui{
    Les unités cqw gardent les mesures originales proportionnelles à la vidéo (350px de référence). */
 .scene-c-bubble-content{
   position:absolute;z-index:1;left:0;top:0;
-  width:89.583%;height:100%;box-sizing:border-box;
+  width:89.583%;height:86.5%;top:1.6%;box-sizing:border-box;
   padding:0 3.1429cqw;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5cqw;
   pointer-events:none;
@@ -238,8 +238,10 @@ body.scene-c #scene-c-ui{
 }
 #lore-image-page .lore-back-button:active,
 #lore-image-page .lore-back-button.is-pressed{
-  transform:translate(-50%,calc(-50% + 4px));
-  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
+  transform:translate(-50%,calc(-50% + 6px));
+  box-shadow:0 0 0 #1E0A0C,0 1px 0 #F9F4E8;
+  filter:brightness(.88);
+  transition:transform .08s ease-out,box-shadow .08s ease-out,filter .08s ease-out;
 }
 @media (orientation:landscape){
   #lore-image-page .lore-back-button{
@@ -890,16 +892,33 @@ body.scene-c #scene-c-ui{
     const heightFactor=landscape?.25:.5;
     loreBackButton.style.top=(rect.top+rect.height*.86-loreBackButton.getBoundingClientRect().height*heightFactor)+'px';
   }
-  loreBackButton.addEventListener('pointerdown',function(){loreBackButton.classList.add('is-pressed')});
-  const releaseLorePress=()=>loreBackButton.classList.remove('is-pressed');
+  let lorePressTimer=null;
+  let loreClosing=false;
+  loreBackButton.addEventListener('pointerdown',function(event){
+    if(event.button!==undefined&&event.button!==0)return;
+    clearTimeout(lorePressTimer);
+    loreBackButton.classList.add('is-pressed');
+    if(loreBackButton.setPointerCapture&&event.pointerId!==undefined){
+      try{loreBackButton.setPointerCapture(event.pointerId)}catch(_){}
+    }
+  });
+  const releaseLorePress=()=>{
+    clearTimeout(lorePressTimer);
+    lorePressTimer=setTimeout(()=>loreBackButton.classList.remove('is-pressed'),180);
+  };
   loreBackButton.addEventListener('pointerup',releaseLorePress);
-  loreBackButton.addEventListener('pointerleave',releaseLorePress);
   loreBackButton.addEventListener('pointercancel',releaseLorePress);
   loreBackButton.addEventListener('click',function(event){
     event.preventDefault();
     event.stopPropagation();
-    closeImagePage();
-    if(location.hash==='#lore')history.back();
+    if(loreClosing)return;
+    loreClosing=true;
+    loreBackButton.classList.add('is-pressed');
+    setTimeout(()=>{
+      closeImagePage();
+      if(location.hash==='#lore')history.back();
+      loreClosing=false;
+    },140);
   });
   lorePage.querySelector('img').addEventListener('load',placeLoreBackButton);
   window.addEventListener('resize',placeLoreBackButton,{passive:true});
