@@ -82,9 +82,20 @@ body.scene-c #nod-video{
 }
 
 /* Interface de la scène C : positions reprises du visuel final (350 × 626). */
-#scene-c-ui{position:fixed;inset:0;z-index:4;display:none;pointer-events:none;overflow:hidden}
-body.scene-c #scene-c-ui{display:block}
+#scene-c-ui{
+  position:fixed;inset:0;z-index:4;display:block;
+  pointer-events:none;overflow:hidden;
+  opacity:0;visibility:hidden;
+  transition:opacity 160ms ease,visibility 0s linear 160ms;
+}
+body.scene-c #scene-c-ui{
+  opacity:1;visibility:visible;
+  transition:opacity 160ms ease,visibility 0s;
+}
 #scene-c-ui[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){
+  #scene-c-ui{transition:none!important}
+}
 #scene-c-layout{position:absolute;left:0;top:0;pointer-events:none}
 .scene-c-panel{
   position:absolute;left:7.14%;top:49.84%;width:54.86%;height:20.13%;
@@ -159,10 +170,20 @@ body.scene-c #scene-c-ui{display:block}
 
 /* Pages LORE et RESERVE : visuel complet sur tous les formats. */
 .image-page{
-  display:none;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
   z-index:40;overflow:hidden;background:var(--image-edge-color,#4D1A27);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(5px);
+  transition:opacity 170ms ease,transform 170ms ease,visibility 0s linear 170ms;
 }
-.image-page.is-open{display:flex;align-items:center;justify-content:center}
+.image-page.is-open{
+  opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
+  transition:opacity 170ms ease,transform 170ms ease,visibility 0s;
+}
+@media (prefers-reduced-motion:reduce){
+  .image-page{transition:none!important;transform:none!important}
+}
 .image-page img{
   position:relative;z-index:0;
   display:block;width:100%;height:100%;
