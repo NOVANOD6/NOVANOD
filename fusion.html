@@ -763,7 +763,7 @@ body.scene-c #scene-c-ui{
     const rect=image.getBoundingClientRect();
     // Le bouton reste à l'intérieur de l'image, juste sous la zone de paragraphes.
     loreBackButton.style.left=(rect.left+rect.width/2)+'px';
-    loreBackButton.style.top=(rect.top+rect.height*.86)+'px';
+    loreBackButton.style.top=(rect.top+rect.height*.86-loreBackButton.getBoundingClientRect().height*2.5)+'px';
   }
   loreBackButton.addEventListener('click',function(){
     closeImagePage();
