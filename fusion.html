@@ -6,7 +6,7 @@
 <title>NOVANOD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html,body{
@@ -88,54 +88,45 @@ body.scene-c #scene-c-ui{display:block}
 #scene-c-layout{position:absolute;left:0;top:0;pointer-events:none}
 .scene-c-panel{
   position:absolute;left:7.14%;top:49.84%;width:51.7%;height:21.4%;
-  background:#ED2945;border:2px solid #FFFBD0;border-radius:6px;
-  box-shadow:0 4px 0 #3B1420;pointer-events:none;
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  pointer-events:none;isolation:isolate;
 }
-/* Pointe intégrée au coin supérieur droit : bord crème + intérieur rouge. */
-.scene-c-pointer{
-  position:absolute;z-index:2;right:-24px;top:-2px;
-  width:26px;height:29px;
-  background:#FFFBD0;
-  clip-path:polygon(0 0,100% 0,0 100%);
-  pointer-events:none;
+.scene-c-bubble-svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  overflow:visible;pointer-events:none;z-index:0;
 }
-.scene-c-pointer:after{
-  content:"";position:absolute;left:0;top:0;
-  width:20px;height:23px;background:#ED2945;
-  clip-path:polygon(0 0,100% 0,0 100%);
-}
-/* Boutons calqués sur .btn-3d.btn-red de index.html et calés sur le visuel 350 × 626. */
+/* Boutons pilules : styles repris exactement du code fourni, dimensions et placement conservés. */
 .scene-c-action{
-  position:absolute;left:7.2%;width:86%;height:33.3%;
+  position:absolute;z-index:1;left:7.2%;width:86%;height:33.3%;
   display:flex;align-items:center;justify-content:center;
-  padding:0 3px;border:2px solid #FFFBD0;border-radius:5px;
-  background:#ED2945;color:#FFFBD0;
-  box-shadow:0 4px 0 #3B1420;
-  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
-  font-size:clamp(9px,3.4cqw,13px);line-height:1.05;text-align:center;
+  padding:0 3px;border:2.5px solid #F9F4E8;border-radius:9999px;
+  background:#E83546;color:#F9F4E8;
+  box-shadow:0 6px 0 #1E0A0C,0 8.5px 0 #F9F4E8;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:clamp(9px,3.4cqw,13px);line-height:1.05;letter-spacing:.04em;text-align:center;
   white-space:nowrap;cursor:pointer;pointer-events:auto;
   -webkit-tap-highlight-color:transparent;
-  transition:transform .08s cubic-bezier(.2,0,0,1),box-shadow .08s cubic-bezier(.2,0,0,1);
+  transition:transform .1s cubic-bezier(.34,1.56,.64,1),box-shadow .1s ease;
 }
 .scene-c-action:first-child{top:9.8%}
 .scene-c-action:nth-child(2){top:50.5%}
-.scene-c-action:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
+.scene-c-action:hover{transform:translateY(-1.5px);box-shadow:0 7.5px 0 #1E0A0C,0 10px 0 #F9F4E8;filter:brightness(1.04)}
+.scene-c-action:active{transform:translateY(5px);box-shadow:0 1px 0 #1E0A0C,0 3.5px 0 #F9F4E8}
 .scene-c-room{
   position:absolute;left:7.14%;top:75.2%;width:51.7%;height:12.3%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:#F7DFE1;border:2px solid #FFFBD0;border-radius:5px;
-  box-shadow:0 3px 0 #3B1420;
-  color:#E64A38;font-family:'Plus Jakarta Sans',sans-serif;
+  background:#FCE8EB;border:2.5px solid #F9F4E8;border-radius:9999px;
+  box-shadow:0 7px 0 #1E0A0C,0 9.5px 0 #F9F4E8;
+  color:#E83546;font-family:'Space Grotesk',sans-serif;
   line-height:1.05;text-align:center;pointer-events:auto;
+  transition:transform .1s cubic-bezier(.34,1.56,.64,1),box-shadow .1s ease;
 }
-.scene-c-room:before{
-  content:"";position:absolute;left:26.5%;top:-19px;width:46%;height:18px;
-  background:#F7DFE1;border:2px solid #FFFBD0;border-bottom:0;
-  border-radius:5px 5px 0 0;
-}
-.scene-c-room-label{font-size:clamp(7px,2.4cqw,11px);font-weight:700;color:#3B1420}
-.scene-c-room-title{font-size:clamp(11px,4.1cqw,19px);font-weight:800;white-space:nowrap}
-.scene-c-room-date{font-size:clamp(8px,2.7cqw,12px);font-weight:600;color:#3B1420;margin-top:2px}
+.scene-c-room:before{content:none}
+.scene-c-room:hover{transform:translateY(-1.5px);box-shadow:0 8.5px 0 #1E0A0C,0 11px 0 #F9F4E8;filter:brightness(1.02)}
+.scene-c-room:active{transform:translateY(5.5px);box-shadow:0 1.5px 0 #1E0A0C,0 4px 0 #F9F4E8}
+.scene-c-room-label{font-size:clamp(7px,2.4cqw,11px);font-weight:700;color:#1E0A0C}
+.scene-c-room-title{font-size:clamp(11px,4.1cqw,19px);font-weight:700;white-space:nowrap;color:#E83546}
+.scene-c-room-date{font-size:clamp(8px,2.7cqw,12px);font-weight:700;color:#1E0A0C;margin-top:2px}
 @media (max-width:600px) and (orientation:portrait){
   #scene-c-layout{container-type:inline-size}
 }
@@ -152,8 +143,12 @@ body.scene-c #scene-c-ui{display:block}
 <button id="nod-hotspot" type="button" aria-label="Continuer"></button>
 <div id="scene-c-ui" aria-label="Navigation de la scène C" hidden>
   <div id="scene-c-layout">
-    <div class="scene-c-panel" aria-hidden="true">
-      <span class="scene-c-pointer"></span>
+    <div class="scene-c-panel">
+      <svg class="scene-c-bubble-svg" viewBox="0 0 266 158" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M24 9.5 H262 V9.5 L236 35.5 V126.5 A22 22 0 0 1 214 148.5 H24 A22 22 0 0 1 2 126.5 V31.5 A22 22 0 0 1 24 9.5 Z" fill="#1E0A0C" stroke="#F9F4E8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <line x1="262" y1="2" x2="262" y2="9.5" stroke="#F9F4E8" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M24 2 H262 L236 28 V119 A22 22 0 0 1 214 141 H24 A22 22 0 0 1 2 119 V24 A22 22 0 0 1 24 2 Z" fill="#E83546" stroke="#F9F4E8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
       <button class="scene-c-action" type="button">LORE (THE STORY)</button>
       <button class="scene-c-action" type="button">NOD STORE</button>
     </div>
