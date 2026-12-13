@@ -265,6 +265,7 @@ body.scene-c #scene-c-ui{display:block}
     if(start&&typeof start.catch==='function')start.catch(function(){});
   }
 
+  document.querySelector('.scene-c-room').addEventListener('click',function(){window.location.href='nods-room.html';});
   hotspot.addEventListener('click',openSecondScene);
   video.addEventListener('loadedmetadata',placeHotspot);
   window.addEventListener('resize',placeHotspot,{passive:true});
