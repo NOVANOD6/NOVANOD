@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<script src="https://cdn.tailwindcss.com"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NOVANOD</title>
@@ -149,21 +148,9 @@ body.scene-c #scene-c-ui{display:block}
   #scene-c-layout{container-type:inline-size}
 }
 
+/* Page source utilisée sans réécriture, dans son propre document. */
+#nod-room-frame{display:none;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;margin:0;padding:0;z-index:20;background:#4D1A27}
 
-/* Styles de la page source, isolés de la scène vidéo. */
-#nod-room-page{display:none;position:relative;z-index:10;min-height:100vh;width:100%;background-color:#4D1A27;color:#F9F4E8;font-family:'Space Grotesk',sans-serif;overflow-x:hidden;user-select:none;-webkit-tap-highlight-color:transparent}
-#nod-room-page *{box-sizing:border-box}
-html.room-open{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
-body.room-open{position:relative;inset:auto;width:100%;height:auto;min-height:100vh;overflow-x:hidden;overflow-y:auto;background:#4D1A27}
-body.room-open #nod-video,body.room-open #nod-hotspot,body.room-open #scene-c-ui{display:none!important}
-body.room-open #nod-room-page{display:flex}
-#nod-room-page .top-badge{background-color:#FCEBEB;border:2px solid #F9F4E8;border-radius:8px;box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8}
-#nod-room-page .retro-btn-red{background-color:#E43B46}
-#nod-room-page .retro-btn-retour{background-color:#38111B}
-#nod-room-page .retro-btn-red,#nod-room-page .retro-btn-retour{border:2px solid #F9F4E8;border-radius:8px;color:#F9F4E8;box-shadow:0 4.5px 0 #1E0A0C,0 6.5px 0 #F9F4E8;transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;cursor:pointer;touch-action:manipulation}
-#nod-room-page .retro-btn-red:active,#nod-room-page .retro-btn-red.is-pressed,#nod-room-page .retro-btn-retour:active,#nod-room-page .retro-btn-retour.is-pressed{transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8}
-#nod-room-page .copy-en{color:#F9F4E8}
-#nod-room-page .copy-fr{color:#DF665B}
 </style>
 </head>
 <body>
@@ -192,29 +179,9 @@ body.room-open #nod-room-page{display:flex}
   </div>
 </div>
 
-<section id="nod-room-page" class="flex flex-col items-center justify-between min-h-screen py-8 px-4" aria-label="POP UP NOD'S ROOM">
+<iframe id="nod-room-frame" title="NODS ROOM" src="NOVANOD%20-%20POP%20UP%20NOD%27S%20ROOM.html"></iframe>
 
-    <!-- BADGE SUPÉRIEUR -->
-    <header class="w-full flex flex-col items-center mt-2">
-        <div class="top-badge px-5 py-2 flex flex-col items-center justify-center text-center min-w-[168px]">
-            <span class="text-[8.5px] font-bold tracking-[0.14em] text-[#1E0A0C] uppercase leading-none">
-                POP UP
-            </span>
-            <h1 class="text-[17px] font-bold tracking-tight text-[#E43B46] uppercase leading-tight mt-0.5">
-                NOD’S ROOM
-            </h1>
-        </div>
-    </header>
 
-    <!-- CONTENU PRINCIPAL : TEXTES BILINGUES & BOUTONS VISUELS -->
-    <main class="w-full max-w-[320px] flex flex-col items-center text-center my-auto py-6 gap-7">
-
-        <!-- Texte anglais -->
-        <section aria-label="English description" class="copy-en text-[13.5px] leading-[1.35] font-normal px-2 max-w-[248px]">
-            <p>
-                Discover <strong class="font-bold text-[#F9F4E8]">NOVANOD</strong>, a utopia where everyone exists as they are. Lock in <strong class="font-bold text-[#F9F4E8]">December 29</strong> and dive straight into <strong class="font-bold text-[#F9F4E8]">NOD's room.</strong>
-            </p>
-        </section>
 
         <!-- Texte français -->
         <section aria-label="Description en français" class="copy-fr text-[13.5px] leading-[1.35] font-normal px-2 max-w-[252px]">
@@ -365,23 +332,22 @@ body.room-open #nod-room-page{display:flex}
     if(start&&typeof start.catch==='function')start.catch(function(){});
   }
 
-  const roomPage=document.getElementById('nod-room-page');
+  const roomFrame=document.getElementById('nod-room-frame');
+  roomFrame.addEventListener('load',function(){
+    try{
+      const roomDocument=roomFrame.contentDocument;
+      const backButton=Array.from(roomDocument.querySelectorAll('button')).find(button=>button.textContent.trim()==='RETOUR');
+      if(backButton)backButton.addEventListener('click',function(){
+        roomFrame.style.display='none';
+        video.play().catch(function(){});
+        placeSceneCUI();
+      });
+    }catch(error){}
+  });
   document.querySelector('.scene-c-room').addEventListener('click',function(){
-    document.documentElement.classList.add('room-open');
-    document.body.classList.add('room-open');
-    window.scrollTo(0,0);
-  });
-  document.getElementById('nod-room-back').addEventListener('click',function(){
-    document.body.classList.remove('room-open');
-    document.documentElement.classList.remove('room-open');
-    placeSceneCUI();
-  });
-  document.querySelectorAll('#nod-room-page .retro-btn-red, #nod-room-page .retro-btn-retour').forEach((btn)=>{
-    btn.addEventListener('pointerdown',()=>btn.classList.add('is-pressed'));
-    const releasePress=()=>btn.classList.remove('is-pressed');
-    btn.addEventListener('pointerup',releasePress);
-    btn.addEventListener('pointerleave',releasePress);
-    btn.addEventListener('pointercancel',releasePress);
+    video.pause();
+    roomFrame.style.display='block';
+    roomFrame.contentWindow.scrollTo(0,0);
   });
   hotspot.addEventListener('click',openSecondScene);
   video.addEventListener('loadedmetadata',placeHotspot);
