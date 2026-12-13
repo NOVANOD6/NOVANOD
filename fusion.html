@@ -391,6 +391,41 @@ body.scene-c #scene-c-ui{
     box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F9F4E8!important;
   }
 }
+
+/* Bouton RETOUR NOVANOD : reprise du code fourni, sans réinitialiser la page hôte. */
+.novanod-retour-btn{
+  box-sizing:border-box;
+  background-color:#3C121D!important;
+  color:#F9F4E8!important;
+  border:2px solid #F9F4E8!important;
+  border-radius:9.5px!important;
+  box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8!important;
+  padding:10px 24px!important;
+  font-family:'Space Grotesk',sans-serif!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:.06em!important;
+  text-transform:uppercase!important;
+  line-height:1!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  cursor:pointer!important;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease!important;
+}
+#lore-image-page .novanod-retour-btn:active,
+#lore-image-page .novanod-retour-btn.is-pressed{
+  transform:translate(-50%,calc(-50% + 4.5px))!important;
+  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
+}
+#reserve-image-page .novanod-retour-btn:active,
+#reserve-image-page .novanod-retour-btn.is-pressed{
+  transform:translateY(4.5px)!important;
+  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
+}
+
 </style>
 </head>
 <body>
@@ -442,13 +477,13 @@ body.scene-c #scene-c-ui{
 
 <div id="lore-image-page" class="image-page" aria-label="Lore The Story">
   <img src="https://novanod6.github.io/NOVANOD/imep.png" alt="Lore — The Story">
-  <button type="button" class="retro-btn-retour lore-back-button" aria-label="Retour à la page précédente">RETOUR</button>
+  <button type="button" class="retro-btn-retour lore-back-button novanod-retour-btn" aria-label="Retour à la page précédente">RETOUR</button>
 </div>
 <div id="reserve-image-page" class="image-page" aria-label="Réservation">
   <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Réservation">
   <div class="reserve-image-actions" aria-label="Actions de réservation">
     <button type="button" class="reserve-map-button">DISCOVER POP UP MAP</button>
-    <button type="button" class="reserve-back-button">RETOUR</button>
+    <button type="button" class="reserve-back-button novanod-retour-btn">RETOUR</button>
   </div>
 </div>
 
