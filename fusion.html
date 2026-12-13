@@ -227,26 +227,21 @@ body.scene-c #scene-c-ui{
   width:clamp(110px,30vw,190px);
   min-height:clamp(38px,6vh,52px);
   padding:clamp(8px,1.4vh,12px) clamp(14px,3vw,24px);
-  border:2px solid #F9F4E8;border-radius:10px;
+  border:2px solid #F9F4E8;border-radius:8px;
   background:#36121A;color:#F9F4E8;
-  box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8;
+  box-shadow:0 4.5px 0 #1E0A0C,0 6.5px 0 #F9F4E8;
   font-family:'Space Grotesk',sans-serif;
   font-size:clamp(11px,2.8vw,15px);font-weight:700;
   letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;
   line-height:1.5;text-align:center;
   cursor:pointer;touch-action:manipulation;pointer-events:auto!important;
   -webkit-tap-highlight-color:transparent;
-  transition:transform .1s cubic-bezier(.34,1.56,.64,1),box-shadow .1s ease;
-}
-#lore-image-page .lore-back-button:hover{
-  transform:translate(-50%,calc(-50% - 1.5px));
-  box-shadow:0 6.5px 0 #1E0A0C,0 8.5px 0 #F9F4E8;
-  filter:brightness(1.04);
+  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;
 }
 #lore-image-page .lore-back-button:active,
 #lore-image-page .lore-back-button.is-pressed{
-  transform:translate(-50%,calc(-50% + 4px));
-  box-shadow:0 1px 0 #1E0A0C,0 3px 0 #F9F4E8;
+  transform:translate(-50%,calc(-50% + 4.5px));
+  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
 }
 
 /* Deux boutons visibles au premier plan sur l'image tik.png. */
@@ -894,7 +889,12 @@ body.scene-c #scene-c-ui{
     loreBackButton.style.left=(imageLeft+renderedW/2-pageRect.left)+'px';
     loreBackButton.style.top=(imageTop+renderedH*.86-pageRect.top)+'px';
   }
-  // Même déclenchement simple au clic que le bouton « LORE (THE STORY) ».
+  // Même animation tactile que les boutons RETOUR du site, avec clic de fermeture.
+  const releaseLorePress=()=>loreBackButton.classList.remove('is-pressed');
+  loreBackButton.addEventListener('pointerdown',()=>loreBackButton.classList.add('is-pressed'));
+  loreBackButton.addEventListener('pointerup',releaseLorePress);
+  loreBackButton.addEventListener('pointerleave',releaseLorePress);
+  loreBackButton.addEventListener('pointercancel',releaseLorePress);
   loreBackButton.addEventListener('click',function(){
     closeImagePage();
     if(location.hash==='#lore')history.back();
