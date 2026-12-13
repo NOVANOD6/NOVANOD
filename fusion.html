@@ -222,7 +222,7 @@ body.scene-c #scene-c-ui{
   background:var(--image-edge-color,#4D1A27);
 }
 /* Bouton RETOUR sur le visuel LORE : dimensions calculées sur l'image réellement affichée. */
-#lore-image-page .lore-back-button{
+#lore-image-page .retro-btn-retour{
   position:absolute!important;z-index:50;display:block;
   left:50%;top:0;transform:translate(-50%,-50%);
   width:auto;min-height:0;
@@ -238,8 +238,8 @@ body.scene-c #scene-c-ui{
   -webkit-tap-highlight-color:transparent;
   transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;
 }
-#lore-image-page .lore-back-button:active,
-#lore-image-page .lore-back-button.is-pressed{
+#lore-image-page .retro-btn-retour:active,
+#lore-image-page .retro-btn-retour.is-pressed{
   transform:translate(-50%,calc(-50% + 4.5px));
   box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
 }
@@ -418,7 +418,7 @@ body.scene-c #scene-c-ui{
 
 <div id="lore-image-page" class="image-page" aria-label="Lore The Story">
   <img src="https://novanod6.github.io/NOVANOD/imep.png" alt="Lore — The Story">
-  <button type="button" class="lore-back-button" aria-label="Retour à la page précédente">RETOUR</button>
+  <button type="button" class="retro-btn-retour lore-back-button" aria-label="Retour à la page précédente">RETOUR</button>
 </div>
 <div id="reserve-image-page" class="image-page" aria-label="Réservation">
   <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Réservation">
