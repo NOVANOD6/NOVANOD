@@ -115,10 +115,14 @@ body.scene-c #scene-c-ui{
   display:flex;flex-direction:column;gap:2.8571cqw;
   pointer-events:none;
 }
-/* EPISODES est placé au-dessus de la bulle, sans entrer dans son cadre. */
+/* EPISODES est maintenant placé à l'intérieur du cadre rouge. */
 .scene-c-episodes{
-  position:absolute!important;left:0!important;top:-10.5cqw!important;
+  position:absolute!important;left:0!important;top:0!important;
   width:89.583%!important;z-index:2!important;
+}
+.scene-c-bubble-content{
+  padding-top:13.8cqw;
+  gap:1.8cqw;
 }
 .scene-c-action{
   position:relative;z-index:1;display:block;width:100%;
@@ -759,7 +763,7 @@ body.scene-c #scene-c-ui{
     const rect=image.getBoundingClientRect();
     // Le bouton reste à l'intérieur de l'image, juste sous la zone de paragraphes.
     loreBackButton.style.left=(rect.left+rect.width/2)+'px';
-    loreBackButton.style.top=(rect.top+rect.height*.91)+'px';
+    loreBackButton.style.top=(rect.top+rect.height*.86)+'px';
   }
   loreBackButton.addEventListener('click',function(){
     closeImagePage();
