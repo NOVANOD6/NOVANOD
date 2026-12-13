@@ -115,14 +115,14 @@ body.scene-c #scene-c-ui{
   display:flex;flex-direction:column;gap:2.8571cqw;
   pointer-events:none;
 }
-/* EPISODES est maintenant placé à l'intérieur du cadre rouge. */
-.scene-c-episodes{
-  position:absolute!important;left:0!important;top:0!important;
-  width:89.583%!important;z-index:2!important;
-}
+/* Les trois boutons sont empilés ensemble à l'intérieur du même cadre rouge. */
 .scene-c-bubble-content{
-  padding-top:13.8cqw;
-  gap:1.8cqw;
+  padding-top:2cqw;
+  gap:1cqw;
+}
+.scene-c-episodes{
+  position:relative!important;left:auto!important;top:auto!important;
+  width:100%!important;z-index:1!important;
 }
 .scene-c-action{
   position:relative;z-index:1;display:block;width:100%;
@@ -360,8 +360,8 @@ body.scene-c #scene-c-ui{
         <line x1="190" y1="2" x2="190" y2="8.5" stroke="#F9F4E8" stroke-width="2" stroke-linecap="round"/>
         <path d="M 15 2 H 190 L 172 22 V 98 A 13 13 0 0 1 159 111 H 15 A 13 13 0 0 1 2 98 V 15 A 13 13 0 0 1 15 2 Z" fill="#E43B46" stroke="#F9F4E8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       </svg>
-      <button class="scene-c-action scene-c-episodes" type="button">EPISODES</button>
       <div class="scene-c-bubble-content">
+        <button class="scene-c-action scene-c-episodes" type="button">EPISODES</button>
         <button class="scene-c-action" type="button">LORE (THE STORY)</button>
         <button class="scene-c-action" type="button">NOD STORE</button>
       </div>
