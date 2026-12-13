@@ -892,26 +892,11 @@ body.scene-c #scene-c-ui{
     // Ne pas soustraire une fraction de sa hauteur : cela décale la zone tactile.
     loreBackButton.style.top=(rect.top+rect.height*.86-pageRect.top)+'px';
   }
-  let loreBackActivated=false;
-  function activateLoreBack(event){
-    if(event){
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    // Activation immédiate au premier relâchement, sans attendre un second tap.
-    if(loreBackActivated || activeImagePage!==lorePage)return;
-    loreBackActivated=true;
+  // Même déclenchement simple au clic que le bouton « LORE (THE STORY) ».
+  loreBackButton.addEventListener('click',function(){
     closeImagePage();
     if(location.hash==='#lore')history.back();
-  }
-  loreBackButton.addEventListener('pointerdown',function(){
-    this.classList.add('is-pressed');
   });
-  loreBackButton.addEventListener('pointerup',activateLoreBack);
-  loreBackButton.addEventListener('click',activateLoreBack);
-  const releaseLorePress=()=>loreBackButton.classList.remove('is-pressed');
-  loreBackButton.addEventListener('pointerleave',releaseLorePress);
-  loreBackButton.addEventListener('pointercancel',releaseLorePress);
   lorePage.querySelector('img').addEventListener('load',placeLoreBackButton);
   window.addEventListener('resize',placeLoreBackButton,{passive:true});
   window.addEventListener('orientationchange',placeLoreBackButton,{passive:true});
@@ -919,7 +904,6 @@ body.scene-c #scene-c-ui{
     lorePage.classList.remove('is-open');
     reservePage.classList.remove('is-open');
     activeImagePage=page;
-    if(page===lorePage)loreBackActivated=false;
     page.classList.add('is-open');
     if(page===lorePage)requestAnimationFrame(placeLoreBackButton);
     history.pushState({novanodImagePage:true},'','#'+(page===lorePage?'lore':'reserve'));
