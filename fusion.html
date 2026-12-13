@@ -888,19 +888,28 @@ body.scene-c #scene-c-ui{
     const pageRect=lorePage.getBoundingClientRect();
     // Coordonnées relatives à la page : fiables aussi en paysage sur téléphone et PC.
     loreBackButton.style.left=(rect.left+rect.width/2-pageRect.left)+'px';
-    const landscape=window.matchMedia('(orientation:landscape)').matches;
-    const heightFactor=landscape?.25:.5;
-    loreBackButton.style.top=(rect.top+rect.height*.86-pageRect.top-loreBackButton.getBoundingClientRect().height*heightFactor)+'px';
+    // Le point top est le centre réel du bouton (transform: translateY(-50%)).
+    // Ne pas soustraire une fraction de sa hauteur : cela décale la zone tactile.
+    loreBackButton.style.top=(rect.top+rect.height*.86-pageRect.top)+'px';
   }
-  loreBackButton.addEventListener('pointerdown',function(){this.classList.add('is-pressed')});
-  loreBackButton.addEventListener('click',function(event){
-    event.preventDefault();
-    event.stopPropagation();
+  let loreBackActivated=false;
+  function activateLoreBack(event){
+    if(event){
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    // Activation immédiate au premier relâchement, sans attendre un second tap.
+    if(loreBackActivated || activeImagePage!==lorePage)return;
+    loreBackActivated=true;
     closeImagePage();
     if(location.hash==='#lore')history.back();
+  }
+  loreBackButton.addEventListener('pointerdown',function(){
+    this.classList.add('is-pressed');
   });
+  loreBackButton.addEventListener('pointerup',activateLoreBack);
+  loreBackButton.addEventListener('click',activateLoreBack);
   const releaseLorePress=()=>loreBackButton.classList.remove('is-pressed');
-  loreBackButton.addEventListener('pointerup',releaseLorePress);
   loreBackButton.addEventListener('pointerleave',releaseLorePress);
   loreBackButton.addEventListener('pointercancel',releaseLorePress);
   lorePage.querySelector('img').addEventListener('load',placeLoreBackButton);
@@ -910,6 +919,7 @@ body.scene-c #scene-c-ui{
     lorePage.classList.remove('is-open');
     reservePage.classList.remove('is-open');
     activeImagePage=page;
+    if(page===lorePage)loreBackActivated=false;
     page.classList.add('is-open');
     if(page===lorePage)requestAnimationFrame(placeLoreBackButton);
     history.pushState({novanodImagePage:true},'','#'+(page===lorePage?'lore':'reserve'));
