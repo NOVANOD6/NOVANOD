@@ -267,15 +267,25 @@ body.scene-c #scene-c-ui{display:block}
     align-items:center!important;
     justify-content:center!important;
     left:50%!important;
-    width:min(94vw,900px)!important;
-    gap:clamp(8px,2vw,24px)!important;
+    width:min(76vw,620px)!important;
+    gap:clamp(6px,1.2vw,14px)!important;
   }
   #reserve-image-page .reserve-image-actions button{
     flex:0 1 auto!important;
     width:auto!important;
     min-width:0!important;
     max-width:48%!important;
-    white-space:nowrap!important;
+    padding:clamp(6px,1vh,9px) clamp(10px,1.5vw,17px)!important;
+    font-size:clamp(8px,.85vw,11px)!important;
+    letter-spacing:.035em!important;
+    border-width:1.5px!important;
+    border-radius:7px!important;
+    box-shadow:0 3px 0 #1E0A0C,0 4.5px 0 #F9F4E8!important;
+  }
+  #reserve-image-page .reserve-image-actions button:active,
+  #reserve-image-page .reserve-image-actions button.is-pressed{
+    transform:translateY(3px)!important;
+    box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F9F4E8!important;
   }
 }
 </style>
