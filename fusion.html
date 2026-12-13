@@ -159,18 +159,19 @@ body.scene-c #scene-c-ui{display:block}
 }
 .image-page.is-open{display:flex;align-items:center;justify-content:center}
 .image-page img{
+  position:relative;z-index:0;
   display:block;width:100%;height:100%;
   max-width:100vw;max-height:100dvh;
   object-fit:contain;object-position:center;
   background:var(--image-edge-color,#4D1A27);
 }
-/* Les deux seuls éléments ajoutés sur tik.png : boutons sous les paragraphes. */
-.reserve-image-actions{
-  position:absolute;left:50%;bottom:clamp(22px,8.5vh,76px);
-  transform:translateX(-50%);
-  width:min(86vw,320px);
-  display:flex;flex-direction:column;align-items:center;gap:18px;
-  z-index:2;
+/* Deux boutons visibles au premier plan sur l'image tik.png. */
+#reserve-image-page .reserve-image-actions{
+  position:fixed!important;left:50%!important;bottom:clamp(22px,8.5vh,76px)!important;
+  transform:translateX(-50%)!important;
+  width:min(86vw,320px)!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;gap:18px!important;
+  z-index:100!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;
 }
 .reserve-image-actions button{
   box-sizing:border-box;max-width:100%;
@@ -615,6 +616,11 @@ body.scene-c #scene-c-ui{display:block}
     closeImagePage();
     if(location.hash==='#reserve')history.back();
   });
+  // Garantit que le calque des deux boutons reste au-dessus de l'image sur mobile et desktop.
+  const reserveActions=reservePage.querySelector('.reserve-image-actions');
+  reserveActions.style.display='flex';
+  reserveActions.style.zIndex='100';
+  reserveActions.style.pointerEvents='auto';
   reservePage.querySelector('.reserve-image-actions button').addEventListener('pointerdown',function(){this.classList.add('is-pressed')});
   reservePage.querySelectorAll('.reserve-image-actions button').forEach(button=>{
     const release=()=>button.classList.remove('is-pressed');
