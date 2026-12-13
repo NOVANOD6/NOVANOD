@@ -81,27 +81,29 @@ body.scene-c #nod-video{
   }
 }
 
-/* Écran de chargement d'entrée avant la scène D. */
+/* Écran LOADING._. fidèle au modèle fourni, avant la scène D. */
 #intro-loader{
   position:fixed;inset:0;z-index:100;display:flex;
-  align-items:center;justify-content:center;
-  background:#4D1A27;opacity:1;visibility:visible;
+  align-items:center;justify-content:center;padding:20px;
+  background:#000;color:#E85642;opacity:1;visibility:visible;
   transition:opacity 320ms ease,visibility 0s linear 320ms;
 }
 #intro-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-.intro-loader-track{
-  width:min(58vw,260px);height:7px;overflow:hidden;
-  border:1px solid #F9F4E8;border-radius:99px;background:#36121A;
-  box-shadow:0 2px 0 #1E0A0C;
+#loader-container{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.loading-label{
+  margin:0 0 clamp(20px,3vh,30px);color:#E85642;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:clamp(30px,6vw,52px);font-weight:400;
+  letter-spacing:.08em;line-height:1;text-align:center;
 }
-.intro-loader-fill{
-  width:0;height:100%;border-radius:inherit;background:#E43B46;
-  animation:intro-progress 1500ms cubic-bezier(.4,0,.2,1) forwards;
-}
-@keyframes intro-progress{from{width:0}to{width:100%}}
+.bracket-loader-wrapper{width:100%;max-width:720px;cursor:pointer;transition:transform .15s ease}
+.bracket-loader-wrapper:active{transform:scale(.992)}
+#loading-fill-rect{transition:none}
+#loading-fill-rect.is-animating{animation:fillProgress3s 3s linear forwards}
+@keyframes fillProgress3s{from{width:0}to{width:820px}}
 @media(prefers-reduced-motion:reduce){
   #intro-loader{transition:none}
-  .intro-loader-fill{animation-duration:500ms}
+  #loading-fill-rect.is-animating{animation-duration:3s}
 }
 
 /* Interface de la scène C : positions reprises du visuel final (350 × 626). */
@@ -374,7 +376,25 @@ body.scene-c #scene-c-ui{
 <video id="nod-video" autoplay muted loop playsinline preload="auto">
   <source id="nod-source" src="d.mp4" type="video/mp4">
 </video>
-<div id="intro-loader" aria-label="Chargement" role="status"><div class="intro-loader-track"><div class="intro-loader-fill"></div></div></div>
+<div id="intro-loader" role="status">
+  <main id="loader-container" title="Cliquer pour relancer l'animation de chargement (3s)" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="LOADING._.">
+    <h1 class="loading-label">LOADING._.</h1>
+    <div id="bracket-bar" class="bracket-loader-wrapper">
+      <svg viewBox="0 0 820 110" style="display:block;width:100%;height:auto;overflow:visible" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="bracket-inner-clip">
+            <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z"/>
+          </clipPath>
+        </defs>
+        <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z" fill="#000000"/>
+        <g clip-path="url(#bracket-inner-clip)">
+          <rect id="loading-fill-rect" x="0" y="0" width="0" height="110" fill="#431721"/>
+        </g>
+        <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z" fill="none" stroke="#E85642" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="square"/>
+      </svg>
+    </div>
+  </main>
+</div>
 <button id="nod-hotspot" type="button" aria-label="Continuer"></button>
 <div id="scene-c-ui" aria-label="Navigation de la scène C" hidden>
   <div id="scene-c-layout">
@@ -654,20 +674,46 @@ body.scene-c #scene-c-ui{
   const hotspot=document.getElementById('nod-hotspot');
   let secondScene=false;
 
-  // La barre se remplit pendant le préchargement de la vidéo D.
+  // Barre LOADING._. de 3 secondes, synchronisée avec la disponibilité de D.
   const introLoader=document.getElementById('intro-loader');
+  const fillRect=document.getElementById('loading-fill-rect');
+  const barWrapper=document.getElementById('bracket-bar');
+  const loaderContainer=document.getElementById('loader-container');
   let introProgressDone=false;
   let introVideoReady=false;
+  let loaderStartTime=null;
+  let loaderRafId=null;
   function hideIntroLoaderWhenReady(){
     if(introProgressDone&&introVideoReady){
       introLoader.classList.add('is-hidden');
       introLoader.setAttribute('aria-hidden','true');
     }
   }
-  introLoader.querySelector('.intro-loader-fill').addEventListener('animationend',function(){
-    introProgressDone=true;
-    hideIntroLoaderWhenReady();
-  });
+  function trackLoaderProgress(timestamp){
+    if(loaderStartTime===null)loaderStartTime=timestamp;
+    const elapsed=timestamp-loaderStartTime;
+    const pct=Math.min(100,Math.round(elapsed/3000*100));
+    loaderContainer.setAttribute('aria-valuenow',String(pct));
+    if(elapsed<3000)loaderRafId=requestAnimationFrame(trackLoaderProgress);
+    else{
+      loaderContainer.setAttribute('aria-valuenow','100');
+      introProgressDone=true;
+      hideIntroLoaderWhenReady();
+    }
+  }
+  function restartLoading(){
+    if(loaderRafId)cancelAnimationFrame(loaderRafId);
+    fillRect.classList.remove('is-animating');
+    fillRect.setAttribute('width','0');
+    void fillRect.getBoundingClientRect().width;
+    fillRect.classList.add('is-animating');
+    loaderStartTime=null;
+    introProgressDone=false;
+    loaderContainer.setAttribute('aria-valuenow','0');
+    loaderRafId=requestAnimationFrame(trackLoaderProgress);
+  }
+  window.addEventListener('load',restartLoading,{once:true});
+  barWrapper.addEventListener('click',restartLoading);
   video.addEventListener('canplay',function(){
     introVideoReady=true;
     hideIntroLoaderWhenReady();
