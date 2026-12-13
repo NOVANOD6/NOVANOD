@@ -167,7 +167,7 @@ body.scene-c #scene-c-ui{display:block}
 }
 /* Deux boutons visibles au premier plan sur l'image tik.png. */
 #reserve-image-page .reserve-image-actions{
-  position:fixed!important;left:50%!important;bottom:clamp(88px,16vh,132px)!important;
+  position:fixed!important;left:50%!important;bottom:clamp(65px,12vh,105px)!important;
   transform:translateX(-50%)!important;
   width:min(88vw,340px)!important;
   display:flex!important;flex-direction:column!important;align-items:center!important;
@@ -196,19 +196,27 @@ body.scene-c #scene-c-ui{display:block}
 }
 @media (max-height:500px){
   #reserve-image-page .reserve-image-actions{
-    bottom:clamp(38px,12vh,64px)!important;
-    width:min(92vw,360px)!important;
-    gap:clamp(7px,2vh,12px)!important;
+    bottom:clamp(30px,8vh,48px)!important;
+    width:min(94vw,620px)!important;
+    gap:clamp(8px,2vw,16px)!important;
   }
   #reserve-image-page .reserve-image-actions button{
     padding:7px clamp(12px,3vw,18px);
     font-size:clamp(9px,1.8vw,11px);
   }
 }
+/* En paysage, y compris sur téléphone : boutons côte à côte. */
+@media (orientation:landscape) and (max-height:500px){
+  #reserve-image-page .reserve-image-actions{
+    flex-direction:row!important;justify-content:center!important;
+    bottom:clamp(30px,8vh,48px)!important;
+    width:min(94vw,620px)!important;
+  }
+}
 /* Adaptation distincte des boutons selon l'orientation et la taille d'écran. */
 @media (min-width:601px) and (max-width:1024px) and (orientation:portrait){
   #reserve-image-page .reserve-image-actions{
-    bottom:clamp(88px,14vh,126px)!important;
+    bottom:clamp(65px,11vh,105px)!important;
     width:min(76vw,380px)!important;
     gap:clamp(10px,1.8vh,16px)!important;
   }
@@ -220,8 +228,9 @@ body.scene-c #scene-c-ui{display:block}
 @media (orientation:landscape) and (min-width:601px) and (min-height:501px){
   #reserve-image-page .reserve-image-actions{
     bottom:clamp(44px,9vh,82px)!important;
-    width:min(48vw,360px)!important;
-    gap:clamp(7px,1.5vh,12px)!important;
+    width:min(90vw,620px)!important;
+    flex-direction:row!important;justify-content:center!important;
+    gap:clamp(10px,2vw,22px)!important;
   }
   #reserve-image-page .reserve-image-actions button{
     font-size:clamp(10px,1.15vw,13px);
@@ -231,7 +240,9 @@ body.scene-c #scene-c-ui{display:block}
 @media (min-width:1025px) and (orientation:landscape){
   #reserve-image-page .reserve-image-actions{
     bottom:clamp(54px,8vh,88px)!important;
-    width:min(34vw,360px)!important;
+    width:min(72vw,700px)!important;
+    flex-direction:row!important;justify-content:center!important;
+    gap:clamp(16px,2vw,28px)!important;
   }
   #reserve-image-page .reserve-image-actions button{
     font-size:clamp(12px,.9vw,14px);
