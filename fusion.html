@@ -151,6 +151,20 @@ body.scene-c #scene-c-ui{display:block}
 /* Page source utilisée sans réécriture, dans son propre document. */
 #nod-room-frame{display:none;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;margin:0;padding:0;z-index:20;background:#4D1A27}
 
+
+/* Pages LORE et RESERVE : visuel complet sur tous les formats. */
+.image-page{
+  display:none;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
+  z-index:40;overflow:hidden;background:#4D1A27;
+}
+.image-page.is-open{display:flex;align-items:center;justify-content:center}
+.image-page img{
+  display:block;width:100%;height:100%;
+  max-width:100vw;max-height:100dvh;
+  object-fit:contain;object-position:center;
+  background:#4D1A27;
+}
+
 </style>
 </head>
 <body>
@@ -177,6 +191,14 @@ body.scene-c #scene-c-ui{display:block}
       <span class="scene-c-room-date">29/12/26</span>
     </div>
   </div>
+</div>
+
+
+<div id="lore-image-page" class="image-page" aria-label="Lore The Story">
+  <img src="imep.png" alt="Lore — The Story">
+</div>
+<div id="reserve-image-page" class="image-page" aria-label="Réservation">
+  <img src="tik.png" alt="Réservation">
 </div>
 
 <iframe id="nod-room-frame" title="NODS ROOM" src="NOVANOD%20-%20POP%20UP%20NOD%27S%20ROOM.html"></iframe>
@@ -332,10 +354,43 @@ body.scene-c #scene-c-ui{display:block}
     if(start&&typeof start.catch==='function')start.catch(function(){});
   }
 
+  const lorePage=document.getElementById('lore-image-page');
+  const reservePage=document.getElementById('reserve-image-page');
+  let activeImagePage=null;
+  function showImagePage(page){
+    lorePage.classList.remove('is-open');
+    reservePage.classList.remove('is-open');
+    activeImagePage=page;
+    page.classList.add('is-open');
+    history.pushState({novanodImagePage:true},'','#'+(page===lorePage?'lore':'reserve'));
+  }
+  function closeImagePage(){
+    if(!activeImagePage)return;
+    activeImagePage.classList.remove('is-open');
+    activeImagePage=null;
+  }
+  document.querySelectorAll('.scene-c-action').forEach(button=>{
+    if(button.textContent.trim()==='LORE (THE STORY)'){
+      button.addEventListener('click',()=>showImagePage(lorePage));
+    }
+  });
+  window.addEventListener('popstate',closeImagePage);
+  window.addEventListener('keydown',event=>{
+    if(event.key==='Escape')closeImagePage();
+  });
+
   const roomFrame=document.getElementById('nod-room-frame');
   roomFrame.addEventListener('load',function(){
     try{
       const roomDocument=roomFrame.contentDocument;
+      const reserveButton=Array.from(roomDocument.querySelectorAll('button')).find(button=>button.textContent.trim().toUpperCase()==='RESERVE');
+      if(reserveButton){
+        reserveButton.addEventListener('click',function(event){
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          showImagePage(reservePage);
+        },true);
+      }
       const backButton=Array.from(roomDocument.querySelectorAll('button')).find(button=>button.textContent.trim()==='RETOUR');
       if(backButton)backButton.addEventListener('click',function(){
         roomFrame.style.display='none';
