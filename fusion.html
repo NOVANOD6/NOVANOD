@@ -222,7 +222,7 @@ body.scene-c #scene-c-ui{
 }
 /* Bouton RETOUR sur le visuel LORE : dimensions calculées sur l'image réellement affichée. */
 #lore-image-page .lore-back-button{
-  position:fixed!important;z-index:50;display:block;
+  position:absolute!important;z-index:50;display:block;
   left:50%;top:0;transform:translate(-50%,-50%);
   width:clamp(110px,30vw,190px);
   min-height:clamp(38px,6vh,52px);
@@ -239,9 +239,8 @@ body.scene-c #scene-c-ui{
 }
 #lore-image-page .lore-back-button:active,
 #lore-image-page .lore-back-button.is-pressed{
-  transform:translate(-50%,calc(-50% + 5px));
-  box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F9F4E8;
-  filter:brightness(.82);
+  transform:translate(-50%,calc(-50% + 4.5px));
+  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
 }
 @media (orientation:landscape){
   #lore-image-page .lore-back-button{
@@ -886,35 +885,24 @@ body.scene-c #scene-c-ui{
     const image=lorePage.querySelector('img');
     if(!image.naturalWidth||!image.naturalHeight)return;
     const rect=image.getBoundingClientRect();
-    // Position fixe dans la fenêtre pour garder le bouton aligné en portrait, paysage et PC.
-    loreBackButton.style.left=(rect.left+rect.width/2)+'px';
+    const pageRect=lorePage.getBoundingClientRect();
+    // Coordonnées relatives à la page : fiables aussi en paysage sur téléphone et PC.
+    loreBackButton.style.left=(rect.left+rect.width/2-pageRect.left)+'px';
     const landscape=window.matchMedia('(orientation:landscape)').matches;
     const heightFactor=landscape?.25:.5;
-    loreBackButton.style.top=(rect.top+rect.height*.86-loreBackButton.getBoundingClientRect().height*heightFactor)+'px';
+    loreBackButton.style.top=(rect.top+rect.height*.86-pageRect.top-loreBackButton.getBoundingClientRect().height*heightFactor)+'px';
   }
-  let lorePressTimer=null;
-  let loreClosing=false;
-  loreBackButton.addEventListener('pointerdown',function(event){
-    if(event.button!==undefined&&event.button!==0)return;
-    clearTimeout(lorePressTimer);
-    loreBackButton.classList.add('is-pressed');
-  });
-  const releaseLorePress=()=>{
-    clearTimeout(lorePressTimer);
-    lorePressTimer=setTimeout(()=>loreBackButton.classList.remove('is-pressed'),260);
-  };
-  loreBackButton.addEventListener('pointerup',releaseLorePress);
-  loreBackButton.addEventListener('pointercancel',releaseLorePress);
+  loreBackButton.addEventListener('pointerdown',function(){this.classList.add('is-pressed')});
   loreBackButton.addEventListener('click',function(event){
     event.preventDefault();
     event.stopPropagation();
-    if(loreClosing)return;
-    loreClosing=true;
-    loreBackButton.classList.add('is-pressed');
     closeImagePage();
     if(location.hash==='#lore')history.back();
-    setTimeout(()=>{loreBackButton.classList.remove('is-pressed');loreClosing=false;},260);
   });
+  const releaseLorePress=()=>loreBackButton.classList.remove('is-pressed');
+  loreBackButton.addEventListener('pointerup',releaseLorePress);
+  loreBackButton.addEventListener('pointerleave',releaseLorePress);
+  loreBackButton.addEventListener('pointercancel',releaseLorePress);
   lorePage.querySelector('img').addEventListener('load',placeLoreBackButton);
   window.addEventListener('resize',placeLoreBackButton,{passive:true});
   window.addEventListener('orientationchange',placeLoreBackButton,{passive:true});
