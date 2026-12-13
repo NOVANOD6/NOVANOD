@@ -123,7 +123,7 @@ body.scene-c #scene-c-ui{
 }
 #scene-c-layout{position:absolute;left:0;top:0;pointer-events:none}
 .scene-c-panel{
-  position:absolute;left:7.14%;top:49.3%;width:54.86%;height:23%;
+  position:absolute;left:7.14%;top:49.3%;width:54.86%;height:26%;
   background:transparent;border:0;border-radius:0;box-shadow:none;
   pointer-events:none;isolation:isolate;
 }
@@ -135,15 +135,15 @@ body.scene-c #scene-c-ui{
    Les unités cqw gardent les mesures originales proportionnelles à la vidéo (350px de référence). */
 .scene-c-bubble-content{
   position:absolute;z-index:1;left:0;top:0;
-  width:89.583%;box-sizing:border-box;
-  padding:3.4286cqw 3.1429cqw 0;
-  display:flex;flex-direction:column;gap:2.8571cqw;
+  width:89.583%;height:100%;box-sizing:border-box;
+  padding:0 3.1429cqw;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5cqw;
   pointer-events:none;
 }
 /* Les trois boutons sont empilés ensemble à l'intérieur du même cadre rouge. */
 .scene-c-bubble-content{
-  padding-top:2.8cqw;
-  gap:2.5cqw;
+  padding-top:0;
+  gap:3.5cqw;
 }
 .scene-c-episodes{
   position:relative!important;left:auto!important;top:auto!important;
@@ -224,15 +224,16 @@ body.scene-c #scene-c-ui{
 #lore-image-page .lore-back-button{
   position:absolute;z-index:5;display:block;
   left:50%;top:0;transform:translate(-50%,-50%);
-  width:clamp(76px,17vw,170px);
-  padding:clamp(5px,.9vh,10px) clamp(9px,2vw,20px);
+  width:clamp(110px,30vw,190px);
+  min-height:clamp(38px,6vh,52px);
+  padding:clamp(8px,1.4vh,12px) clamp(14px,3vw,24px);
   border:2px solid #F9F4E8;border-radius:9px;
   background:#36121A;color:#F9F4E8;
   box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8;
   font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(8px,1.2vw,13px);font-weight:700;
+  font-size:clamp(11px,2.8vw,15px);font-weight:700;
   letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
-  cursor:pointer;touch-action:manipulation;
+  cursor:pointer;touch-action:manipulation;pointer-events:auto!important;
   -webkit-tap-highlight-color:transparent;
 }
 #lore-image-page .lore-back-button:active{
@@ -883,9 +884,11 @@ body.scene-c #scene-c-ui{
     const rect=image.getBoundingClientRect();
     // Le bouton reste à l'intérieur de l'image, juste sous la zone de paragraphes.
     loreBackButton.style.left=(rect.left+rect.width/2)+'px';
-    loreBackButton.style.top=(rect.top+rect.height*.86-loreBackButton.getBoundingClientRect().height*1.5)+'px';
+    loreBackButton.style.top=(rect.top+rect.height*.86-loreBackButton.getBoundingClientRect().height*.5)+'px';
   }
-  loreBackButton.addEventListener('click',function(){
+  loreBackButton.addEventListener('click',function(event){
+    event.preventDefault();
+    event.stopPropagation();
     closeImagePage();
     if(location.hash==='#lore')history.back();
   });
