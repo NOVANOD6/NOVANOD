@@ -123,7 +123,7 @@ body.scene-c #scene-c-ui{
 }
 #scene-c-layout{position:absolute;left:0;top:0;pointer-events:none}
 .scene-c-panel{
-  position:absolute;left:7.14%;top:49.3%;width:54.86%;height:26%;
+  position:absolute;left:7.14%;top:48.7%;width:54.86%;height:26%;
   background:transparent;border:0;border-radius:0;box-shadow:none;
   pointer-events:none;isolation:isolate;
 }
@@ -236,15 +236,17 @@ body.scene-c #scene-c-ui{
   cursor:pointer;touch-action:manipulation;pointer-events:auto!important;
   -webkit-tap-highlight-color:transparent;
 }
-#lore-image-page .lore-back-button:active{
+#lore-image-page .lore-back-button:active,
+#lore-image-page .lore-back-button.is-pressed{
   transform:translate(-50%,calc(-50% + 4px));
   box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
 }
 @media (orientation:landscape){
   #lore-image-page .lore-back-button{
     width:clamp(72px,14vw,150px);
+    min-height:clamp(30px,5vh,42px);
     font-size:clamp(8px,1.05vw,12px);
-    padding:clamp(4px,.8vh,8px) clamp(8px,1.6vw,16px);
+    padding:clamp(3px,.6vh,6px) clamp(8px,1.6vw,16px);
   }
 }
 
@@ -884,8 +886,15 @@ body.scene-c #scene-c-ui{
     const rect=image.getBoundingClientRect();
     // Le bouton reste à l'intérieur de l'image, juste sous la zone de paragraphes.
     loreBackButton.style.left=(rect.left+rect.width/2)+'px';
-    loreBackButton.style.top=(rect.top+rect.height*.86-loreBackButton.getBoundingClientRect().height*.5)+'px';
+    const landscape=window.matchMedia('(orientation:landscape)').matches;
+    const heightFactor=landscape?.25:.5;
+    loreBackButton.style.top=(rect.top+rect.height*.86-loreBackButton.getBoundingClientRect().height*heightFactor)+'px';
   }
+  loreBackButton.addEventListener('pointerdown',function(){loreBackButton.classList.add('is-pressed')});
+  const releaseLorePress=()=>loreBackButton.classList.remove('is-pressed');
+  loreBackButton.addEventListener('pointerup',releaseLorePress);
+  loreBackButton.addEventListener('pointerleave',releaseLorePress);
+  loreBackButton.addEventListener('pointercancel',releaseLorePress);
   loreBackButton.addEventListener('click',function(event){
     event.preventDefault();
     event.stopPropagation();
