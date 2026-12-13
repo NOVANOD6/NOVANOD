@@ -95,23 +95,25 @@ body.scene-c #scene-c-ui{display:block}
   position:absolute;inset:0;width:100%;height:100%;
   overflow:visible;pointer-events:none;z-index:0;
 }
-/* Même géométrie que .bubble-content du code fourni : 236px de 266px, padding 15px, gap 13px. */
+/* Reprise des dimensions et styles du fichier NOVANOD - UI Buttons (2).html.
+   Les unités cqw gardent les mesures originales proportionnelles à la vidéo (350px de référence). */
 .scene-c-bubble-content{
   position:absolute;z-index:1;left:0;top:0;
-  width:89.583%;box-sizing:border-box;padding:9.524% 5.73% 0 5.73%;
-  display:flex;flex-direction:column;gap:7.937%;
+  width:89.583%;box-sizing:border-box;
+  padding:3.4286cqw 3.1429cqw 0;
+  display:flex;flex-direction:column;gap:2.8571cqw;
   pointer-events:none;
 }
 .scene-c-action{
   position:relative;z-index:1;display:block;width:100%;
-  box-sizing:border-box;padding:6px 8px;
+  box-sizing:border-box;padding:1.7143cqw 2.2857cqw;
   border:2px solid #F9F4E8;border-radius:10px;
   background-color:#E43B46;color:#F9F4E8;
   box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8;
   transition:transform .1s cubic-bezier(.34,1.56,.64,1),box-shadow .1s ease;
-  font-family:'Space Grotesk',sans-serif;font-size:9.5px;font-weight:700;
+  font-family:'Space Grotesk',sans-serif;font-size:2.7143cqw;font-weight:700;
   letter-spacing:.05em;text-transform:uppercase;text-align:center;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;
 }
 .scene-c-action:hover{
@@ -124,20 +126,21 @@ body.scene-c #scene-c-ui{display:block}
   box-shadow:0 1px 0 #1E0A0C,0 3px 0 #F9F4E8;
 }
 .scene-c-room{
-  position:absolute;left:7.14%;top:75.2%;width:51.7%;height:12.3%;
+  position:absolute;left:7.14%;top:75.2%;width:49.143%;height:auto;
+  padding:2.2857cqw 3.4286cqw;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:#FCE8EB;border:2.5px solid #F9F4E8;border-radius:9999px;
-  box-shadow:0 7px 0 #1E0A0C,0 9.5px 0 #F9F4E8;
-  color:#E83546;font-family:'Space Grotesk',sans-serif;
-  line-height:1.05;text-align:center;pointer-events:auto;
+  box-sizing:border-box;background:#FCEBEB;border:2px solid #F9F4E8;
+  border-radius:11px;
+  box-shadow:0 5.5px 0 #1E0A0C,0 7.5px 0 #F9F4E8;
+  color:#E43B46;font-family:'Space Grotesk',sans-serif;
+  line-height:normal;text-align:center;pointer-events:auto;cursor:pointer;
   transition:transform .1s cubic-bezier(.34,1.56,.64,1),box-shadow .1s ease;
 }
-.scene-c-room:before{content:none}
-.scene-c-room:hover{transform:translateY(-1.5px);box-shadow:0 8.5px 0 #1E0A0C,0 11px 0 #F9F4E8;filter:brightness(1.02)}
-.scene-c-room:active{transform:translateY(5.5px);box-shadow:0 1.5px 0 #1E0A0C,0 4px 0 #F9F4E8}
-.scene-c-room-label{font-size:clamp(7px,2.4cqw,11px);font-weight:700;color:#1E0A0C}
-.scene-c-room-title{font-size:clamp(11px,4.1cqw,19px);font-weight:700;white-space:nowrap;color:#E83546}
-.scene-c-room-date{font-size:clamp(8px,2.7cqw,12px);font-weight:700;color:#1E0A0C;margin-top:2px}
+.scene-c-room:hover{transform:translateY(-1.5px);box-shadow:0 7px 0 #1E0A0C,0 9px 0 #F9F4E8;filter:brightness(1.02)}
+.scene-c-room:active{transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 3px 0 #F9F4E8}
+.scene-c-room-label{font-size:2.5714cqw;font-weight:700;letter-spacing:.05em;color:#1E0A0C;line-height:1.5}
+.scene-c-room-title{font-size:4cqw;font-weight:700;letter-spacing:-.025em;white-space:nowrap;color:#E43B46;line-height:1.5;margin:.1429cqw 0}
+.scene-c-room-date{font-size:2.5714cqw;font-weight:700;letter-spacing:.05em;color:#1E0A0C;line-height:1.5}
 @media (max-width:600px) and (orientation:portrait){
   #scene-c-layout{container-type:inline-size}
 }
