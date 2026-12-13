@@ -81,6 +81,29 @@ body.scene-c #nod-video{
   }
 }
 
+/* Écran de chargement d'entrée avant la scène D. */
+#intro-loader{
+  position:fixed;inset:0;z-index:100;display:flex;
+  align-items:center;justify-content:center;
+  background:#4D1A27;opacity:1;visibility:visible;
+  transition:opacity 320ms ease,visibility 0s linear 320ms;
+}
+#intro-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.intro-loader-track{
+  width:min(58vw,260px);height:7px;overflow:hidden;
+  border:1px solid #F9F4E8;border-radius:99px;background:#36121A;
+  box-shadow:0 2px 0 #1E0A0C;
+}
+.intro-loader-fill{
+  width:0;height:100%;border-radius:inherit;background:#E43B46;
+  animation:intro-progress 1500ms cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes intro-progress{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){
+  #intro-loader{transition:none}
+  .intro-loader-fill{animation-duration:500ms}
+}
+
 /* Interface de la scène C : positions reprises du visuel final (350 × 626). */
 #scene-c-ui{
   position:fixed;inset:0;z-index:4;display:block;
@@ -98,7 +121,7 @@ body.scene-c #scene-c-ui{
 }
 #scene-c-layout{position:absolute;left:0;top:0;pointer-events:none}
 .scene-c-panel{
-  position:absolute;left:7.14%;top:49.84%;width:54.86%;height:20.13%;
+  position:absolute;left:7.14%;top:49.84%;width:54.86%;height:22.5%;
   background:transparent;border:0;border-radius:0;box-shadow:none;
   pointer-events:none;isolation:isolate;
 }
@@ -118,7 +141,7 @@ body.scene-c #scene-c-ui{
 /* Les trois boutons sont empilés ensemble à l'intérieur du même cadre rouge. */
 .scene-c-bubble-content{
   padding-top:2cqw;
-  gap:1cqw;
+  gap:2cqw;
 }
 .scene-c-episodes{
   position:relative!important;left:auto!important;top:auto!important;
@@ -351,6 +374,7 @@ body.scene-c #scene-c-ui{
 <video id="nod-video" autoplay muted loop playsinline preload="auto">
   <source id="nod-source" src="d.mp4" type="video/mp4">
 </video>
+<div id="intro-loader" aria-label="Chargement" role="status"><div class="intro-loader-track"><div class="intro-loader-fill"></div></div></div>
 <button id="nod-hotspot" type="button" aria-label="Continuer"></button>
 <div id="scene-c-ui" aria-label="Navigation de la scène C" hidden>
   <div id="scene-c-layout">
@@ -630,6 +654,25 @@ body.scene-c #scene-c-ui{
   const hotspot=document.getElementById('nod-hotspot');
   let secondScene=false;
 
+  // La barre se remplit pendant le préchargement de la vidéo D.
+  const introLoader=document.getElementById('intro-loader');
+  let introProgressDone=false;
+  let introVideoReady=false;
+  function hideIntroLoaderWhenReady(){
+    if(introProgressDone&&introVideoReady){
+      introLoader.classList.add('is-hidden');
+      introLoader.setAttribute('aria-hidden','true');
+    }
+  }
+  introLoader.querySelector('.intro-loader-fill').addEventListener('animationend',function(){
+    introProgressDone=true;
+    hideIntroLoaderWhenReady();
+  });
+  video.addEventListener('canplay',function(){
+    introVideoReady=true;
+    hideIntroLoaderWhenReady();
+  },{once:true});
+
   // Zone interactive calculée dans l'image affichée, sans déformer la vidéo.
   const zone={left:0.775,top:0.475,width:0.21,height:0.28};
 
@@ -763,7 +806,7 @@ body.scene-c #scene-c-ui{
     const rect=image.getBoundingClientRect();
     // Le bouton reste à l'intérieur de l'image, juste sous la zone de paragraphes.
     loreBackButton.style.left=(rect.left+rect.width/2)+'px';
-    loreBackButton.style.top=(rect.top+rect.height*.86-loreBackButton.getBoundingClientRect().height*2.5)+'px';
+    loreBackButton.style.top=(rect.top+rect.height*.86-loreBackButton.getBoundingClientRect().height*1.5)+'px';
   }
   loreBackButton.addEventListener('click',function(){
     closeImagePage();
