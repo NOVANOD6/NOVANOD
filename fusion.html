@@ -98,24 +98,31 @@ body.scene-c #scene-c-ui{display:block}
 /* Même géométrie que .bubble-content du code fourni : 236px de 266px, padding 15px, gap 13px. */
 .scene-c-bubble-content{
   position:absolute;z-index:1;left:5.64%;top:10.13%;
-  width:88.72%;box-sizing:border-box;padding:0 6.36% 0 0;
-  display:flex;flex-direction:column;gap:8.23%;
+  width:88.72%;box-sizing:border-box;padding:12px 5.73% 0 5.73%;
+  display:flex;flex-direction:column;gap:10px;
   pointer-events:none;
 }
 .scene-c-action{
   position:relative;z-index:1;display:block;width:100%;
-  box-sizing:border-box;padding:10px 16px;
-  border:2.5px solid #F9F4E8;border-radius:9999px;
-  background:#E83546;color:#F9F4E8;
-  box-shadow:0 6px 0 #1E0A0C,0 8.5px 0 #F9F4E8;
-  font-family:'Space Grotesk',sans-serif;font-weight:700;
-  font-size:clamp(9px,3.4cqw,11.5px);line-height:1.5;letter-spacing:.05em;text-align:center;
-  text-transform:uppercase;white-space:nowrap;cursor:pointer;pointer-events:auto;
-  -webkit-tap-highlight-color:transparent;
+  box-sizing:border-box;padding:6px 8px;
+  border:2px solid #F9F4E8;border-radius:10px;
+  background-color:#E43B46;color:#F9F4E8;
+  box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8;
   transition:transform .1s cubic-bezier(.34,1.56,.64,1),box-shadow .1s ease;
+  font-family:'Space Grotesk',sans-serif;font-size:9.5px;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;text-align:center;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;
 }
-.scene-c-action:hover{transform:translateY(-1.5px);box-shadow:0 7.5px 0 #1E0A0C,0 10px 0 #F9F4E8;filter:brightness(1.04)}
-.scene-c-action:active{transform:translateY(5px);box-shadow:0 1px 0 #1E0A0C,0 3.5px 0 #F9F4E8}
+.scene-c-action:hover{
+  transform:translateY(-1.5px);
+  box-shadow:0 6.5px 0 #1E0A0C,0 8.5px 0 #F9F4E8;
+  filter:brightness(1.04);
+}
+.scene-c-action:active{
+  transform:translateY(4px);
+  box-shadow:0 1px 0 #1E0A0C,0 3px 0 #F9F4E8;
+}
 .scene-c-room{
   position:absolute;left:7.14%;top:75.2%;width:51.7%;height:12.3%;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
