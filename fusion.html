@@ -155,14 +155,14 @@ body.scene-c #scene-c-ui{display:block}
 /* Pages LORE et RESERVE : visuel complet sur tous les formats. */
 .image-page{
   display:none;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;
-  z-index:40;overflow:hidden;background:#4D1A27;
+  z-index:40;overflow:hidden;background:var(--image-edge-color,#4D1A27);
 }
 .image-page.is-open{display:flex;align-items:center;justify-content:center}
 .image-page img{
   display:block;width:100%;height:100%;
   max-width:100vw;max-height:100dvh;
   object-fit:contain;object-position:center;
-  background:#4D1A27;
+  background:var(--image-edge-color,#4D1A27);
 }
 
 </style>
@@ -529,6 +529,39 @@ body.scene-c #scene-c-ui{display:block}
 
   const lorePage=document.getElementById('lore-image-page');
   const reservePage=document.getElementById('reserve-image-page');
+  // Chaque visuel fournit sa propre couleur de remplissage à partir de ses pixels de bord.
+  function applyImageEdgeColor(page){
+    const img=page.querySelector('img');
+    const sample=()=>{
+      if(!img.naturalWidth||!img.naturalHeight)return;
+      try{
+        const canvas=document.createElement('canvas');
+        canvas.width=64;canvas.height=64;
+        const ctx=canvas.getContext('2d',{willReadFrequently:true});
+        ctx.drawImage(img,0,0,64,64);
+        const data=ctx.getImageData(0,0,64,64).data;
+        const channels=[[],[],[]];
+        for(let y=0;y<64;y++){
+          for(let x=0;x<64;x++){
+            if(x!==0&&x!==63&&y!==0&&y!==63)continue;
+            const i=(y*64+x)*4,alpha=data[i+3]/255;
+            for(let c=0;c<3;c++)channels[c].push(Math.round(data[i+c]*alpha+77*(1-alpha)));
+          }
+        }
+        const rgb=channels.map(values=>{
+          values.sort((a,b)=>a-b);
+          return values[Math.floor(values.length/2)].toString(16).padStart(2,'0');
+        });
+        page.style.setProperty('--image-edge-color','#'+rgb.join(''));
+      }catch(error){
+        page.style.setProperty('--image-edge-color','#4D1A27');
+      }
+    };
+    if(img.complete)sample();
+    else img.addEventListener('load',sample,{once:true});
+  }
+  applyImageEdgeColor(lorePage);
+  applyImageEdgeColor(reservePage);
   let activeImagePage=null;
   function showImagePage(page){
     lorePage.classList.remove('is-open');
