@@ -17,7 +17,7 @@ body{position:fixed;inset:0}
 #nod-video{
   position:absolute;inset:0;width:100%;height:100%;
   display:block;object-fit:contain;object-position:center;
-  background:#4D1A27;
+  background:var(--scene-d-bg,#4D1A27);
 }
 #nod-hotspot{
   position:fixed;left:0;top:0;width:0;height:0;
@@ -123,7 +123,7 @@ body.scene-c #scene-c-ui{
 }
 #scene-c-layout{position:absolute;left:0;top:0;pointer-events:none}
 .scene-c-panel{
-  position:absolute;left:7.14%;top:49.84%;width:54.86%;height:22.5%;
+  position:absolute;left:7.14%;top:49.3%;width:54.86%;height:23%;
   background:transparent;border:0;border-radius:0;box-shadow:none;
   pointer-events:none;isolation:isolate;
 }
@@ -142,8 +142,8 @@ body.scene-c #scene-c-ui{
 }
 /* Les trois boutons sont empilés ensemble à l'intérieur du même cadre rouge. */
 .scene-c-bubble-content{
-  padding-top:2cqw;
-  gap:2cqw;
+  padding-top:2.8cqw;
+  gap:2.5cqw;
 }
 .scene-c-episodes{
   position:relative!important;left:auto!important;top:auto!important;
@@ -224,13 +224,13 @@ body.scene-c #scene-c-ui{
 #lore-image-page .lore-back-button{
   position:absolute;z-index:5;display:block;
   left:50%;top:0;transform:translate(-50%,-50%);
-  width:clamp(112px,24vw,220px);
-  padding:clamp(8px,1.5vh,13px) clamp(16px,3vw,26px);
+  width:clamp(76px,17vw,170px);
+  padding:clamp(5px,.9vh,10px) clamp(9px,2vw,20px);
   border:2px solid #F9F4E8;border-radius:9px;
   background:#36121A;color:#F9F4E8;
   box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8;
   font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(10px,1.8vw,14px);font-weight:700;
+  font-size:clamp(8px,1.2vw,13px);font-weight:700;
   letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
   cursor:pointer;touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
@@ -241,9 +241,9 @@ body.scene-c #scene-c-ui{
 }
 @media (orientation:landscape){
   #lore-image-page .lore-back-button{
-    width:clamp(100px,18vw,190px);
-    font-size:clamp(9px,1.5vw,13px);
-    padding:clamp(6px,1.2vh,10px) clamp(14px,2vw,22px);
+    width:clamp(72px,14vw,150px);
+    font-size:clamp(8px,1.05vw,12px);
+    padding:clamp(4px,.8vh,8px) clamp(8px,1.6vw,16px);
   }
 }
 
@@ -754,6 +754,37 @@ body.scene-c #scene-c-ui{
     sceneCLayout.style.height=renderedH+'px';
     sceneCUI.hidden=false;
   }
+
+  // La couleur de remplissage de la scène D est prélevée sur les pixels de bord de sa vidéo.
+  function syncSceneDBackground(){
+    if(secondScene || video.readyState<2)return;
+    try{
+      const canvas=document.createElement('canvas');
+      canvas.width=32;canvas.height=32;
+      const context=canvas.getContext('2d',{willReadFrequently:true});
+      context.drawImage(video,0,0,32,32);
+      const pixels=context.getImageData(0,0,32,32).data;
+      const samples=[[],[],[]];
+      for(let y=0;y<32;y++){
+        for(let x=0;x<32;x++){
+          if(x!==0&&x!==31&&y!==0&&y!==31)continue;
+          const i=(y*32+x)*4;
+          for(let c=0;c<3;c++)samples[c].push(pixels[i+c]);
+        }
+      }
+      const rgb=samples.map(channel=>{
+        channel.sort((a,b)=>a-b);
+        return Math.round(channel[Math.floor(channel.length/2)]*0.90);
+      });
+      const hex='#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
+      document.documentElement.style.setProperty('--scene-d-bg',hex);
+      document.body.style.backgroundColor=hex;
+    }catch(error){
+      // Conserver le fond de secours si la lecture des pixels est impossible.
+    }
+  }
+  video.addEventListener('loadeddata',syncSceneDBackground,{once:true});
+  if(video.readyState>=2)syncSceneDBackground();
 
   function syncSceneCBackground(){
     if(!secondScene || video.readyState<2)return;
