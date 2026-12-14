@@ -247,6 +247,29 @@ body.scene-c #scene-c-ui{
   object-fit:contain;object-position:center center;
   background:var(--image-edge-color,#4D1A27);
 }
+/* Nouveau bouton RETOUR LORE : contrôle indépendant, toujours au premier plan. */
+#lore-image-page .lore-return-control{
+  position:fixed!important;left:50%!important;bottom:max(24px,env(safe-area-inset-bottom))!important;
+  top:auto!important;transform:translateX(-50%)!important;
+  z-index:10000!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+  min-width:150px;min-height:48px;padding:12px 26px!important;
+  box-sizing:border-box;border:2px solid #F9F4E8!important;border-radius:9px!important;
+  background:#36121A!important;color:#F9F4E8!important;
+  box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8!important;
+  font-family:'Space Grotesk',sans-serif!important;font-size:12px!important;
+  font-weight:700!important;letter-spacing:.06em!important;
+  line-height:1!important;text-transform:uppercase!important;
+  white-space:nowrap;cursor:pointer;pointer-events:auto!important;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform .1s ease,box-shadow .1s ease!important;
+}
+#lore-image-page .lore-return-control:active,
+#lore-image-page .lore-return-control.is-pressed{
+  transform:translate(-50%,4px)!important;
+  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
+}
+
 /* Bouton RETOUR sur le visuel LORE : dimensions calculées sur l'image réellement affichée. */
 #lore-image-page .retro-btn-retour{
   position:absolute!important;z-index:50;display:flex;align-items:center;justify-content:center;
@@ -530,7 +553,7 @@ body.scene-c #scene-c-ui{
 
 <div id="lore-image-page" class="image-page" aria-label="Lore The Story">
   <img src="https://novanod6.github.io/NOVANOD/imep.png" alt="Lore — The Story">
-  <button type="button" class="retro-btn-retour room-action-btn lore-back-button" aria-label="Retour à la page précédente">RETOUR</button>
+  <button type="button" class="lore-return-control" aria-label="Fermer LORE et revenir à la scène C">RETOUR</button>
 </div>
 <div id="reserve-image-page" class="image-page" aria-label="Réservation">
   <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Réservation">
@@ -927,47 +950,18 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
   applyImageEdgeColor(lorePage);
   applyImageEdgeColor(reservePage);
   let activeImagePage=null;
-  const loreBackButton=lorePage.querySelector('.lore-back-button');
-  function placeLoreBackButton(){
-    const image=lorePage.querySelector('img');
-    if(!image.naturalWidth||!image.naturalHeight)return;
-    const rect=image.getBoundingClientRect();
-    const pageRect=lorePage.getBoundingClientRect();
-    // Calculer le rectangle réel du visuel contenu (object-fit:contain),
-    // pas celui de la balise img qui occupe tout l'écran.
-    const scale=Math.min(rect.width/image.naturalWidth,rect.height/image.naturalHeight);
-    const renderedW=image.naturalWidth*scale;
-    const renderedH=image.naturalHeight*scale;
-    const imageLeft=rect.left+(rect.width-renderedW)/2;
-    const imageTop=rect.top+(rect.height-renderedH)/2;
-    loreBackButton.style.left=(imageLeft+renderedW/2-pageRect.left)+'px';
-    loreBackButton.style.top=(imageTop+renderedH*.86-pageRect.top)+'px';
-  }
-  // Pression tactile visible, identique au bouton RETOUR de référence.
-  let lorePressReleaseTimer;
-  const releaseLorePress=()=>{
-    clearTimeout(lorePressReleaseTimer);
-    lorePressReleaseTimer=setTimeout(()=>loreBackButton.classList.remove('is-pressed'),140);
-  };
-  loreBackButton.addEventListener('pointerdown',()=>{
-    clearTimeout(lorePressReleaseTimer);
-    loreBackButton.classList.add('is-pressed');
+  const loreBackButton=lorePage.querySelector('.lore-return-control');
+  // Fermeture directe de LORE : retour à la scène C, sans historique navigateur.
+  loreBackButton.addEventListener('pointerdown',()=>loreBackButton.classList.add('is-pressed'));
+  ['pointerup','pointerleave','pointercancel'].forEach(type=>{
+    loreBackButton.addEventListener(type,()=>loreBackButton.classList.remove('is-pressed'));
   });
-  loreBackButton.addEventListener('pointerup',releaseLorePress);
-  loreBackButton.addEventListener('pointerleave',releaseLorePress);
-  loreBackButton.addEventListener('pointercancel',()=>{
-    clearTimeout(lorePressReleaseTimer);
-    loreBackButton.classList.remove('is-pressed');
-  });
-  loreBackButton.addEventListener('click',function(){
+  loreBackButton.addEventListener('click',event=>{
+    event.preventDefault();
+    event.stopPropagation();
     closeImagePage();
-    if(location.hash==='#lore'){
-      history.replaceState(history.state,'',location.pathname+location.search);
-    }
+    if(location.hash==='#lore')history.replaceState(history.state,'',location.pathname+location.search);
   });
-  lorePage.querySelector('img').addEventListener('load',placeLoreBackButton);
-  window.addEventListener('resize',placeLoreBackButton,{passive:true});
-  window.addEventListener('orientationchange',placeLoreBackButton,{passive:true});
   function showImagePage(page){
     lorePage.classList.remove('is-open');
     reservePage.classList.remove('is-open');
