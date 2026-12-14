@@ -1313,6 +1313,18 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
   });
 
   const roomFrame=document.getElementById('nod-room-frame');
+  // Ouvre réellement la page NOD'S ROOM au clic : le bouton était visible
+  // mais aucun gestionnaire ne rendait l'iframe affichable.
+  const nodsRoomButton=document.querySelector('.scene-c-room.novanod-nodsroom-btn');
+  if(nodsRoomButton){
+    nodsRoomButton.addEventListener('click',function(){
+      if(!secondScene||!roomFrame)return;
+      video.pause();
+      roomFrame.style.display='block';
+      roomFrame.setAttribute('aria-hidden','false');
+      roomFrame.focus({preventScroll:true});
+    });
+  }
   window.addEventListener('message',event=>{if(event.source===roomFrame.contentWindow&&event.data==='novanod-go-back')goToPreviousPage();});
   roomFrame.addEventListener('load',function(){
     try{
