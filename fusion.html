@@ -148,7 +148,7 @@ body.scene-c #scene-c-ui{
 }
 #scene-c-layout{position:absolute;left:0;top:0;pointer-events:none}
 .scene-c-panel{
-  position:absolute;left:7.14%;top:calc(48.7% - 7.5cqw - 4px);width:54.86%;height:26%;
+  position:absolute;left:7.14%;top:48.7%;width:54.86%;height:26%;
   background:transparent;border:0;border-radius:0;box-shadow:none;
   pointer-events:none;isolation:isolate;
 }
@@ -250,7 +250,7 @@ body.scene-c #scene-c-ui{
   position:absolute!important;z-index:50;display:block;
   left:50%;top:0;transform:translate(-50%,-50%);
   width:auto;min-height:0;
-  padding:8px 20px;
+  padding:9px 23px;
   border:2px solid #F9F4E8;border-radius:8px;
   background:#36121A;color:#F9F4E8;
   box-shadow:0 4.5px 0 #1E0A0C,0 6.5px 0 #F9F4E8;
@@ -624,46 +624,50 @@ body.scene-c #scene-c-ui{
         .copy-fr {
             color: var(--coral-copy);
         }
-    </style>
+    
+html,body{width:100%;min-height:100%;margin:0;background:#4D1A27;overflow-x:hidden}
+body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
+.top-badge{min-width:220px!important;padding:12px 24px!important}
+.room-main{margin-top:auto!important;margin-bottom:auto!important;padding:10px 0!important;gap:20px!important}
+.copy-en{font-size:clamp(16px,2.2vw,19px)!important;line-height:1.5!important;max-width:360px!important}
+.room-action-btn{min-height:48px;padding:13px 20px!important;font-size:13px!important;line-height:1.2!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;touch-action:manipulation}
+.room-actions{gap:18px!important;padding-top:6px!important}.room-actions>div{width:100%;gap:12px!important}.room-actions>div>.room-action-btn{flex:1 1 0;min-width:0}
+@media (orientation:landscape) and (max-height:600px){body.room-page{padding-top:8px!important;gap:8px}.room-main{gap:10px!important;padding:4px 0!important}.copy-en{font-size:14px!important}.room-action-btn{min-height:40px;padding:8px 14px!important;font-size:11px!important}.top-badge{padding:7px 18px!important;min-width:190px!important}.top-badge h1{font-size:17px!important}}
+@media (min-width:1025px){.room-action-btn{min-height:54px;padding:15px 26px!important;font-size:15px!important}.copy-en{font-size:18px!important}.top-badge{min-width:250px!important;padding:14px 28px!important}.top-badge h1{font-size:24px!important}}
+<style>.room-tools{position:fixed;top:10px;left:10px;z-index:9999;display:flex;gap:8px}.room-tools button{width:38px;height:38px;border:1.5px solid #F9F4E8;border-radius:9px;background:#38111B;color:#F9F4E8;font-size:20px}</style></style>
 </head>
-<body class=&quot;flex flex-col items-center justify-between min-h-screen py-8 px-4&quot;>
+<body class=&quot;room-page flex flex-col items-center justify-start min-h-screen px-4&quot;>
+<nav class=&quot;room-tools&quot;><button id=&quot;room-reload&quot; type=&quot;button&quot;>↻</button><button id=&quot;room-back-arrow&quot; type=&quot;button&quot;>‹</button></nav>
 
     <!-- BADGE SUPÉRIEUR -->
     <header class=&quot;w-full flex flex-col items-center mt-2&quot;>
-        <div class=&quot;top-badge px-5 py-2 flex flex-col items-center justify-center text-center min-w-[168px]&quot;>
-            <span class=&quot;text-[8.5px] font-bold tracking-[0.14em] text-[#1E0A0C] uppercase leading-none&quot;>
+        <div class=&quot;top-badge px-6 py-3 flex flex-col items-center justify-center text-center min-w-[168px]&quot;>
+            <span class=&quot;text-[10px] font-bold tracking-[0.14em] text-[#1E0A0C] uppercase leading-none&quot;>
                 POP UP
             </span>
-            <h1 class=&quot;text-[17px] font-bold tracking-tight text-[#E43B46] uppercase leading-tight mt-0.5&quot;>
+            <h1 class=&quot;text-[21px] font-bold tracking-tight text-[#E43B46] uppercase leading-tight mt-0.5&quot;>
                 NOD’S ROOM
             </h1>
         </div>
     </header>
 
     <!-- CONTENU PRINCIPAL : TEXTES BILINGUES &amp; BOUTONS VISUELS -->
-    <main class=&quot;w-full max-w-[320px] flex flex-col items-center text-center my-auto py-6 gap-7&quot;>
+    <main class=&quot;room-main w-full max-w-[420px] flex flex-col items-center text-center my-auto py-5 gap-6&quot;>
 
         <!-- Texte anglais -->
-        <section aria-label=&quot;English description&quot; class=&quot;copy-en text-[13.5px] leading-[1.35] font-normal px-2 max-w-[248px]&quot;>
+        <section aria-label=&quot;English description&quot; class=&quot;copy-en text-[16px] leading-[1.5] font-normal px-2 max-w-[360px]&quot;>
             <p>
                 Discover <strong class=&quot;font-bold text-[#F9F4E8]&quot;>NOVANOD</strong>, a utopia where everyone exists as they are. Lock in <strong class=&quot;font-bold text-[#F9F4E8]&quot;>December 29</strong> and dive straight into <strong class=&quot;font-bold text-[#F9F4E8]&quot;>NOD's room.</strong>
             </p>
         </section>
 
-        <!-- Texte français -->
-        <section aria-label=&quot;Description en français&quot; class=&quot;copy-fr text-[13.5px] leading-[1.35] font-normal px-2 max-w-[252px]&quot;>
-            <p>
-                Vient découvrir <strong class=&quot;font-bold text-[#DF665B]&quot;>NOVANOD</strong>, une utopie où chacun existe tel qu'il est. Bloque le <strong class=&quot;font-bold text-[#DF665B]&quot;>29 décembre</strong> et plonge directement dans la <strong class=&quot;font-bold text-[#DF665B]&quot;>chambre de NOD.</strong>
-            </p>
-        </section>
-
         <!-- BOUTONS VISUELS AVEC ANIMATION DE PRESSION -->
-        <section aria-label=&quot;Actions&quot; class=&quot;w-full flex flex-col items-center gap-4 pt-2&quot;>
+        <section aria-label=&quot;Actions&quot; class=&quot;room-actions w-full flex flex-col items-center gap-5 pt-2&quot;>
             <!-- Rangée 1 : RESERVE + DISCOVER POP UP MAP -->
             <div class=&quot;w-full flex items-center justify-center gap-3&quot;>
                 <button
                     type=&quot;button&quot;
-                    class=&quot;retro-btn-red px-4 py-2 text-[9.5px] font-bold tracking-wider uppercase shrink-0&quot;>
+                    class=&quot;retro-btn-red room-action-btn px-5 py-3 text-[12px] font-bold tracking-wider uppercase shrink-0&quot;>
                     RESERVE
                 </button>
 
@@ -677,7 +681,7 @@ body.scene-c #scene-c-ui{
             <!-- Rangée 2 : RETOUR centré en dessous -->
             <button
                 type=&quot;button&quot;
-                class=&quot;retro-btn-retour px-5 py-2 text-[9.5px] font-bold tracking-wider uppercase&quot;>
+                class=&quot;retro-btn-retour room-action-btn px-6 py-3 text-[12px] font-bold tracking-wider uppercase&quot;>
                 RETOUR
             </button>
         </section>
@@ -692,6 +696,8 @@ body.scene-c #scene-c-ui{
     </footer>
 
     <script>
+        document.getElementById("room-reload").addEventListener("click",()=>location.reload());
+        document.getElementById("room-back-arrow").addEventListener("click",()=>document.getElementById("nod-room-back")?.click());
         // Animation tactile pure de pression sans modale ni action de navigation
         document.querySelectorAll('.retro-btn-red, .retro-btn-retour').forEach((btn) => {
             btn.addEventListener('pointerdown', () => {
@@ -878,7 +884,7 @@ body.scene-c #scene-c-ui{
       }
       const rgb=samples.map(channel=>{
         channel.sort((a,b)=>a-b);
-        return Math.round(channel[Math.floor(channel.length/2)]*0.90);
+        return Math.round(channel[Math.floor(channel.length/2)]);
       });
       const hex='#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
       document.documentElement.style.setProperty('--scene-d-bg',hex);
