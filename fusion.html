@@ -249,7 +249,7 @@ body.scene-c #scene-c-ui{
 }
 /* Nouveau bouton RETOUR LORE : contrôle indépendant, toujours au premier plan. */
 #lore-image-page .lore-return-control{
-  position:fixed!important;left:50%!important;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 48px)!important;
+  position:fixed!important;left:50%!important;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 72px)!important;
   top:auto!important;transform:translateX(-50%)!important;
   z-index:10000!important;display:inline-flex!important;
   align-items:center!important;justify-content:center!important;
@@ -263,6 +263,12 @@ body.scene-c #scene-c-ui{
   white-space:nowrap;cursor:pointer;pointer-events:auto!important;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
   transition:transform .1s ease,box-shadow .1s ease!important;
+}
+@media (orientation:landscape){
+  #lore-image-page .lore-return-control{
+    bottom:calc(max(24px,env(safe-area-inset-bottom)) + 36px)!important;
+    min-height:36px!important;padding:6px 26px!important;
+  }
 }
 #lore-image-page .lore-return-control:active,
 #lore-image-page .lore-return-control.is-pressed{
@@ -951,16 +957,27 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
   applyImageEdgeColor(reservePage);
   let activeImagePage=null;
   const loreBackButton=lorePage.querySelector('.lore-return-control');
-  // Fermeture directe de LORE : retour à la scène C, sans historique navigateur.
-  loreBackButton.addEventListener('pointerdown',()=>loreBackButton.classList.add('is-pressed'));
-  ['pointerup','pointerleave','pointercancel'].forEach(type=>{
-    loreBackButton.addEventListener(type,()=>loreBackButton.classList.remove('is-pressed'));
+  // Action et retour tactile restaurés comme dans la version précédente.
+  let lorePressReleaseTimer;
+  const releaseLorePress=()=>{
+    clearTimeout(lorePressReleaseTimer);
+    lorePressReleaseTimer=setTimeout(()=>loreBackButton.classList.remove('is-pressed'),140);
+  };
+  loreBackButton.addEventListener('pointerdown',()=>{
+    clearTimeout(lorePressReleaseTimer);
+    loreBackButton.classList.add('is-pressed');
   });
-  loreBackButton.addEventListener('click',event=>{
-    event.preventDefault();
-    event.stopPropagation();
+  loreBackButton.addEventListener('pointerup',releaseLorePress);
+  loreBackButton.addEventListener('pointerleave',releaseLorePress);
+  loreBackButton.addEventListener('pointercancel',()=>{
+    clearTimeout(lorePressReleaseTimer);
+    loreBackButton.classList.remove('is-pressed');
+  });
+  loreBackButton.addEventListener('click',function(){
     closeImagePage();
-    if(location.hash==='#lore')history.replaceState(history.state,'',location.pathname+location.search);
+    if(location.hash==='#lore'){
+      history.replaceState(history.state,'',location.pathname+location.search);
+    }
   });
   function showImagePage(page){
     lorePage.classList.remove('is-open');
