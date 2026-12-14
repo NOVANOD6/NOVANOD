@@ -256,16 +256,27 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
     pageErrors.length = 0;
     await page.screenshot({ path: `artifacts/fusion-${viewport.name}-scene-d.png` });
     await expect.poll(async () => page.locator('#nod-hotspot').evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(0);
-    const hotspotShape = await page.locator('#nod-hotspot').evaluate(el => ({
-      clip: getComputedStyle(el).clipPath,
-      box: el.getBoundingClientRect().toJSON(),
-      video: document.querySelector('#nod-video').getBoundingClientRect().toJSON(),
-    }));
+    const hotspotShape = await page.locator('#nod-hotspot').evaluate(el => {
+      const v = document.querySelector('#nod-video');
+      const scale = Math.min(innerWidth / v.videoWidth, innerHeight / v.videoHeight);
+      const rw = v.videoWidth * scale, rh = v.videoHeight * scale;
+      const ox = (innerWidth - rw) / 2, oy = (innerHeight - rh) / 2;
+      const box = el.getBoundingClientRect();
+      return {
+        clip: getComputedStyle(el).clipPath,
+        ratios: {
+          left: (box.left - ox) / rw,
+          top: (box.top - oy) / rh,
+          width: box.width / rw,
+          height: box.height / rh,
+        },
+      };
+    });
     expect(hotspotShape.clip, JSON.stringify(hotspotShape)).toContain('polygon');
-    expect(hotspotShape.box.left).toBeGreaterThan(hotspotShape.video.left);
-    expect(hotspotShape.box.right).toBeLessThan(hotspotShape.video.right);
-    expect(hotspotShape.box.top).toBeGreaterThan(hotspotShape.video.top);
-    expect(hotspotShape.box.bottom).toBeLessThan(hotspotShape.video.bottom);
+    expect(hotspotShape.ratios.left, JSON.stringify(hotspotShape)).toBeCloseTo(0.106, 2);
+    expect(hotspotShape.ratios.top, JSON.stringify(hotspotShape)).toBeCloseTo(0.599, 2);
+    expect(hotspotShape.ratios.width, JSON.stringify(hotspotShape)).toBeCloseTo(0.282, 2);
+    expect(hotspotShape.ratios.height, JSON.stringify(hotspotShape)).toBeCloseTo(0.071, 2);
     await page.locator('#nod-hotspot').click({ force: true });
     await expect(page.locator('#scene-c-ui')).toBeVisible({ timeout: 15000 });
     await page.waitForTimeout(250);
