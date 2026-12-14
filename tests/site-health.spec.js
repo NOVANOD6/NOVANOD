@@ -230,6 +230,8 @@ test('admin : outils de maintenance et liens des pages légales sont présents',
 });
 
 test('fusion : captures réelles et contrôle des placements scène C / NOD’S ROOM', async ({ page }) => {
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
   const viewports = [
     { name: 'phone-portrait', width: 390, height: 844 },
     { name: 'phone-landscape', width: 844, height: 390 },
@@ -250,6 +252,8 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
     // L'interaction du personnage n'est disponible qu'après l'écran de chargement
     // initial, qui recouvre volontairement la vidéo pendant sa préparation.
     await expect(page.locator('#intro-loader')).toHaveClass(/is-hidden/, { timeout: 15000 });
+    expect(pageErrors, `Erreur JavaScript sur ${viewport.name}: ${pageErrors.join(' | ')}`).toEqual([]);
+    pageErrors.length = 0;
     await page.screenshot({ path: `artifacts/fusion-${viewport.name}-scene-d.png` });
     await expect.poll(async () => page.locator('#nod-hotspot').evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(0);
     await page.locator('#nod-hotspot').click({ force: true });
@@ -272,6 +276,13 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
     expect(scene.scene.bottom, JSON.stringify(scene)).toBeLessThanOrEqual(viewport.height + 2);
     expect(scene.room.left, JSON.stringify(scene)).toBeGreaterThanOrEqual(scene.scene.left - 2);
     expect(scene.room.right, JSON.stringify(scene)).toBeLessThanOrEqual(scene.scene.right + 2);
+    // Dans c.mp4, la pointe de la flèche se trouve vers 70% de la largeur,
+    // à hauteur de 71% : le bouton doit rester juste à sa gauche et centré sur elle.
+    expect(scene.room.right, JSON.stringify(scene)).toBeLessThanOrEqual(scene.scene.left + scene.scene.width * 0.67);
+    const roomCenterY = (scene.room.top + scene.room.bottom) / 2;
+    const roomCenterRatioY = (roomCenterY - scene.scene.top) / scene.scene.height;
+    expect(roomCenterRatioY, JSON.stringify(scene)).toBeGreaterThanOrEqual(0.67);
+    expect(roomCenterRatioY, JSON.stringify(scene)).toBeLessThanOrEqual(0.75);
     await page.screenshot({ path: `artifacts/fusion-${viewport.name}-scene-c.png` });
     await page.locator('.scene-c-room').click({ force: true });
     const roomFrame = page.locator('#nod-room-frame');
