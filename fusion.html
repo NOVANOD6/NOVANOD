@@ -16,8 +16,9 @@
 }
 #scene-c-ui .scene-c-room.novanod-nodsroom-btn,
 #scene-c-ui .scene-c-room.novanod-nodsroom-btn *{
-  pointer-events:auto!important;
+  pointer-events:none!important;
 }
+#scene-c-ui .scene-c-room.novanod-nodsroom-btn{pointer-events:auto!important;}
 #scene-c-ui .scene-c-room.novanod-nodsroom-btn{
   isolation:isolate;
 }
@@ -1293,14 +1294,22 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
       });
     }catch(error){}
   });
-  document.querySelector('.scene-c-room').addEventListener('click',function(){
+  // Capture au niveau du conteneur : toute la surface du bouton (texte compris)
+  // ouvre la page, même si un élément décoratif interne reçoit le premier contact.
+  const sceneCUI=document.getElementById('scene-c-ui');
+  sceneCUI.addEventListener('click',function(event){
+    const roomButton=event.target.closest('.scene-c-room');
+    if(!roomButton||!sceneCUI.contains(roomButton))return;
+    event.preventDefault();
+    event.stopPropagation();
     video.pause();
     roomFrame.style.display='block';
+    roomFrame.style.visibility='visible';
     roomFrame.style.pointerEvents='auto';
-    roomFrame.style.zIndex='20';
+    roomFrame.style.zIndex='20000';
     history.pushState({novanodRoom:true},'','#room');
-    roomFrame.contentWindow.scrollTo(0,0);
-  });
+    requestAnimationFrame(()=>roomFrame.contentWindow.scrollTo(0,0));
+  },true);
   hotspot.addEventListener('click',openSecondScene);
   video.addEventListener('loadedmetadata',placeHotspot);
   window.addEventListener('resize',placeHotspot,{passive:true});
