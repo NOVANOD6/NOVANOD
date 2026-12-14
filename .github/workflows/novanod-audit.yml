@@ -103,6 +103,8 @@ jobs:
             artifacts/audit-summary.json
             artifacts/audit-evidence.json
             artifacts/playwright-results.json
+            artifacts/fusion-*.png
+            artifacts/test-results/**
             artifacts/lighthouse-*.json
             artifacts/lighthouse-*-final.*
             artifacts/NOVANOD-site-audit-bundle.tar.gz
