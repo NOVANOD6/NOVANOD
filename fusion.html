@@ -1357,20 +1357,24 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
       // Le parent traite ce message une seule fois via son écouteur window.message.
     }catch(error){}
   });
-  // Capture au niveau du conteneur : toute la surface du bouton (texte compris)
-  // ouvre la page, même si un élément décoratif interne reçoit le premier contact.
-  sceneCUI.addEventListener('click',function(event){
-    const roomButton=event.target.closest('.scene-c-room');
+  // Délégation au document : le bouton NOD'S ROOM peut être déplacé
+  // dans le layout responsive sans perdre son gestionnaire de clic.
+  document.addEventListener('click',function(event){
+    const target=event.target instanceof Element?event.target:null;
+    const roomButton=target&&target.closest('.scene-c-room.novanod-nodsroom-btn');
     if(!roomButton||!sceneCUI.contains(roomButton))return;
     event.preventDefault();
     event.stopPropagation();
+    event.stopImmediatePropagation();
+    if(!roomFrame)return;
     video.pause();
     roomFrame.style.display='block';
     roomFrame.style.visibility='visible';
     roomFrame.style.pointerEvents='auto';
     roomFrame.style.zIndex='20000';
-    history.pushState({novanodRoom:true},'','#room');
-    requestAnimationFrame(()=>roomFrame.contentWindow.scrollTo(0,0));
+    roomFrame.setAttribute('aria-hidden','false');
+    if(location.hash!=='#room')history.pushState({novanodRoom:true},'','#room');
+    requestAnimationFrame(()=>roomFrame.contentWindow&&roomFrame.contentWindow.scrollTo(0,0));
   },true);
   hotspot.addEventListener('click',openSecondScene);
   video.addEventListener('loadedmetadata',placeHotspot);
