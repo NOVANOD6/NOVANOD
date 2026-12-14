@@ -274,6 +274,14 @@ body.scene-c #scene-c-ui{
   transform:translate(-50%,4px)!important;
   box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
 }
+/* En portrait, le bouton RETOUR garde strictement le même appui que le paysage. */
+@media (orientation:portrait){
+  #lore-image-page .lore-return-control:active,
+  #lore-image-page .lore-return-control.is-pressed{
+    transform:translate(-50%,4px)!important;
+    box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
+  }
+}
 
 /* Bouton RETOUR sur le visuel LORE : dimensions calculées sur l'image réellement affichée. */
 #lore-image-page .retro-btn-retour{
