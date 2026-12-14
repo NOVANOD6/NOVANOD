@@ -474,9 +474,14 @@ body.scene-c #scene-c-ui{
     font-size:12px!important;
   }
 }
+
+#page-tools{position:fixed;top:12px;left:12px;z-index:200;display:flex;gap:8px;pointer-events:auto}
+#page-tools button{width:40px;height:40px;border:1.5px solid #F9F4E8;border-radius:9px;background:#38111B;color:#F9F4E8;font:700 20px Space Grotesk,sans-serif;box-shadow:0 3px 0 #1E0A0C,0 4px 0 #F9F4E8;cursor:pointer;touch-action:manipulation}
+#page-tools button:active{transform:translateY(3px);box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F9F4E8}
 </style>
 </head>
 <body>
+<nav id="page-tools" aria-label="Navigation"><button id="page-reload" type="button" aria-label="Recharger">↻</button><button id="page-back" type="button" aria-label="Page précédente">‹</button></nav>
 <video id="nod-video" autoplay muted loop playsinline preload="auto">
   <source id="nod-source" src="d.mp4" type="video/mp4">
 </video>
@@ -718,68 +723,23 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
 
 
 
-        <!-- Texte français -->
-        <section aria-label="Description en français" class="copy-fr text-[13.5px] leading-[1.35] font-normal px-2 max-w-[252px]">
-            <p>
-                Vient découvrir <strong class="font-bold text-[#DF665B]">NOVANOD</strong>, une utopie où chacun existe tel qu'il est. Bloque le <strong class="font-bold text-[#DF665B]">29 décembre</strong> et plonge directement dans la <strong class="font-bold text-[#DF665B]">chambre de NOD.</strong>
-            </p>
-        </section>
-
-        <!-- BOUTONS VISUELS AVEC ANIMATION DE PRESSION -->
-        <section aria-label="Actions" class="w-full flex flex-col items-center gap-4 pt-2">
-            <!-- Rangée 1 : RESERVE + DISCOVER POP UP MAP -->
-            <div class="w-full flex items-center justify-center gap-3">
-                <button
-                    type="button"
-                    class="retro-btn-red px-4 py-2 text-[9.5px] font-bold tracking-wider uppercase shrink-0">
-                    RESERVE
-                </button>
-
-                <button
-                    type="button"
-                    class="retro-btn-red px-4 py-2 text-[9.5px] font-bold tracking-wider uppercase">
-                    DISCOVER POP UP MAP
-                </button>
-            </div>
-
-            <!-- Rangée 2 : RETOUR centré en dessous -->
-            <button
-                type="button"
-                id="nod-room-back" class="retro-btn-retour px-5 py-2 text-[9.5px] font-bold tracking-wider uppercase">
-                RETOUR
-            </button>
-        </section>
-
-    </main>
-
-    <!-- PIED DE PAGE -->
-    <footer class="text-center mb-1">
-        <p class="text-[9.5px] text-[#7D3A4A] font-medium tracking-wide">
-            ©2026 NOVANOD™, all rights reserved
-        </p>
-    </footer>
-
-    <script>
-        // Animation tactile pure de pression sans modale ni action de navigation
-        document.querySelectorAll('.retro-btn-red, .retro-btn-retour').forEach((btn) => {
-            btn.addEventListener('pointerdown', () => {
-                btn.classList.add('is-pressed');
-            });
-
-            const releasePress = () => {
-                btn.classList.remove('is-pressed');
-            };
-
-            btn.addEventListener('pointerup', releasePress);
-            btn.addEventListener('pointerleave', releasePress);
-            btn.addEventListener('pointercancel', releasePress);
-        });
-    </script>
-</section>
-
 <script>
 (function(){
   const video=document.getElementById('nod-video');
+  const pageReload=document.getElementById('page-reload');
+  const pageBack=document.getElementById('page-back');
+  pageReload.addEventListener('click',()=>location.reload());
+  function navigateBack(){
+    if(activeImagePage){closeImagePage();if(location.hash==='#lore'||location.hash==='#reserve')history.back();return;}
+    if(roomFrame&&roomFrame.style.display==='block'){roomFrame.style.display='none';video.play().catch(()=>{});placeSceneCUI();return;}
+    if(secondScene){secondScene=false;document.body.classList.remove('scene-c');source.src='d.mp4';video.load();video.play().catch(()=>{});hotspot.hidden=false;return;}
+    if(history.length>1)history.back();
+  }
+  pageBack.addEventListener('click',navigateBack);
+  let edgeSwipe=null;
+  document.addEventListener('touchstart',e=>{const t=e.changedTouches[0];if(t.clientX<22)edgeSwipe={x:t.clientX,y:t.clientY};},{passive:true});
+  document.addEventListener('touchend',e=>{if(!edgeSwipe)return;const t=e.changedTouches[0];if(t.clientX-edgeSwipe.x>90&&Math.abs(t.clientY-edgeSwipe.y)<75)navigateBack();edgeSwipe=null;},{passive:true});
+
   const source=document.getElementById('nod-source');
   const hotspot=document.getElementById('nod-hotspot');
   let secondScene=false;
@@ -916,7 +876,7 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
       const rgb=samples.map(channel=>{
         channel.sort((a,b)=>a-b);
         // Le fond doit être légèrement plus sombre que la couleur moyenne du bord vidéo.
-        return Math.round(channel[Math.floor(channel.length/2)]*0.90);
+        return Math.round(channel[Math.floor(channel.length/2)]);
       });
       const hex='#'+rgb.map(v=>v.toString(16).padStart(2,'0')).join('');
       document.body.style.setProperty('--scene-c-bg',hex);
@@ -1087,6 +1047,7 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
   document.querySelector('.scene-c-room').addEventListener('click',function(){
     video.pause();
     roomFrame.style.display='block';
+    history.pushState({novanodRoom:true},'','#room');
     roomFrame.contentWindow.scrollTo(0,0);
   });
   hotspot.addEventListener('click',openSecondScene);
