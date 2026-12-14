@@ -956,7 +956,9 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
   });
   loreBackButton.addEventListener('click',function(){
     closeImagePage();
-    if(location.hash==='#lore')history.back();
+    if(location.hash==='#lore'){
+      history.replaceState(history.state,'',location.pathname+location.search);
+    }
   });
   lorePage.querySelector('img').addEventListener('load',placeLoreBackButton);
   window.addEventListener('resize',placeLoreBackButton,{passive:true});
