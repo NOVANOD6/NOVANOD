@@ -248,8 +248,9 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
       return v && v.videoWidth > 0 && v.videoHeight > 0;
     }, { timeout: 30000 });
     await page.screenshot({ path: `artifacts/fusion-${viewport.name}-scene-d.png` });
+    await expect.poll(async () => page.locator('#nod-hotspot').evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(0);
     await page.locator('#nod-hotspot').click({ force: true });
-    await expect(page.locator('#scene-c-ui')).not.toHaveAttribute('hidden', '');
+    await expect(page.locator('#scene-c-ui')).toBeVisible({ timeout: 15000 });
     await page.waitForTimeout(250);
     const scene = await page.locator('#scene-c-layout').evaluate(el => {
       const r = el.getBoundingClientRect();
