@@ -1315,12 +1315,8 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
           showImagePage(reservePage);
         },true);
       }
-      const backButton=Array.from(roomDocument.querySelectorAll('button')).find(button=>button.textContent.trim()==='RETOUR');
-      if(backButton)backButton.addEventListener('click',function(){
-        roomFrame.style.display='none';
-        video.play().catch(function(){});
-        placeSceneCUI();
-      });
+      // Le bouton RETOUR envoie novanod-go-back depuis le document iframe.
+      // Le parent traite ce message une seule fois via son écouteur window.message.
     }catch(error){}
   });
   // Capture au niveau du conteneur : toute la surface du bouton (texte compris)
