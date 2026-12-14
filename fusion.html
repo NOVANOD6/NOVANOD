@@ -239,6 +239,55 @@ body.scene-c #scene-c-ui{
   #scene-c-layout{container-type:inline-size}
 }
 
+/* Boutons verticaux remplacés par le code NOVANOD fourni ; emplacements et actions conservés. */
+.scene-c-room.novanod-nodsroom-btn{
+  position:absolute;left:7.14%;top:75.2%;
+  width:176px;padding:10px 14px;display:inline-flex;
+  flex-direction:column;align-items:center;justify-content:center;
+  box-sizing:border-box;text-align:center;cursor:pointer;touch-action:manipulation;
+  background-color:#F9F4E8;border:2px solid #F9F4E8;border-radius:9.5px;
+  box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8;
+  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;
+  font-family:'Space Grotesk',sans-serif;-webkit-tap-highlight-color:transparent;
+}
+.novanod-nodsroom-btn:active,.novanod-nodsroom-btn.is-pressed{
+  transform:translateY(4.5px);
+  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
+}
+.nodsroom-sub-top,.nodsroom-title-main,.nodsroom-date-bottom{display:block;pointer-events:none}
+.nodsroom-sub-top{font-size:9.5px;font-weight:700;letter-spacing:.08em;line-height:1.15;color:#2A0D14;text-transform:uppercase}
+.nodsroom-title-main{font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.15;color:#E63946;text-transform:uppercase;margin:2px 0}
+.nodsroom-date-bottom{font-size:9.5px;font-weight:700;letter-spacing:.08em;line-height:1.15;color:#2A0D14}
+@media(max-width:600px) and (orientation:portrait){
+  .scene-c-room.novanod-nodsroom-btn{width:176px;max-width:49.143%}
+}
+#lore-image-page .lore-return-control.novanod-retour-btn{
+  position:fixed!important;left:50%!important;
+  bottom:calc(max(24px,env(safe-area-inset-bottom)) + 72px)!important;top:auto!important;
+  transform:translateX(-50%)!important;z-index:10000!important;
+  min-width:150px;min-height:36px;padding:10px 26px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box;background-color:#3C121D!important;color:#F9F4E8!important;
+  border:2px solid #F9F4E8!important;border-radius:9.5px!important;
+  box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8!important;
+  font-family:'Space Grotesk',sans-serif!important;font-size:11px!important;
+  font-weight:700!important;letter-spacing:.06em!important;line-height:1!important;
+  text-transform:uppercase!important;white-space:nowrap;cursor:pointer;
+  touch-action:manipulation;pointer-events:auto!important;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease!important;
+}
+#lore-image-page .lore-return-control.novanod-retour-btn:active,
+#lore-image-page .lore-return-control.novanod-retour-btn.is-pressed{
+  transform:translate(-50%,4.5px)!important;
+  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
+}
+@media(orientation:landscape){
+  #lore-image-page .lore-return-control.novanod-retour-btn{
+    bottom:calc(max(24px,env(safe-area-inset-bottom)) + 9px)!important;
+  }
+}
+
 /* Page source utilisée sans réécriture, dans son propre document. */
 #nod-room-frame{display:none;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;margin:0;padding:0;z-index:20;background:#4D1A27}
 
@@ -574,10 +623,10 @@ body.scene-c #scene-c-ui{
         <button class="scene-c-action" type="button">NOD STORE</button>
       </div>
     </div>
-    <button type="button" class="scene-c-room btn-3d-cream tactile-target" aria-label="Open NOD’S ROOM">
-      <span class="scene-c-room-label">POP UP</span>
-      <span class="scene-c-room-title">NOD’S ROOM</span>
-      <span class="scene-c-room-date">29/12/26</span>
+    <button type="button" class="scene-c-room novanod-nodsroom-btn tactile-btn" aria-label="Open NOD’S ROOM">
+      <span class="nodsroom-sub-top">POP UP</span>
+      <span class="nodsroom-title-main">NOD’S ROOM</span>
+      <span class="nodsroom-date-bottom">29/12/26</span>
     </button>
   </div>
 </div>
@@ -585,7 +634,7 @@ body.scene-c #scene-c-ui{
 
 <div id="lore-image-page" class="image-page" aria-label="Lore The Story">
   <img src="https://novanod6.github.io/NOVANOD/imep.png" alt="Lore — The Story">
-  <button type="button" class="lore-return-control btn-3d-retour tactile-target" aria-label="Fermer LORE et revenir à la scène C">RETOUR</button>
+  <button type="button" class="lore-return-control novanod-retour-btn tactile-btn" aria-label="Fermer LORE et revenir à la scène C">RETOUR</button>
 </div>
 <div id="reserve-image-page" class="image-page" aria-label="Réservation">
   <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Réservation">
