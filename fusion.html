@@ -273,10 +273,15 @@ body.scene-c #scene-c-ui{
 }
 /* Ancrages uniquement : dimensions et style des boutons inchangés. */
 .scene-c-room.novanod-nodsroom-btn{
-  /* Aligné sur la flèche de c.mp4 : capsule à gauche, pointe de flèche vers elle. */
-  position:absolute;left:7.14%;top:70.5%;
-  width:58cqw;max-width:calc(58% - 8px);
-  min-height:58px;box-sizing:border-box;z-index:15;pointer-events:auto;
+  /* Même largeur utile que les trois boutons du panneau :
+     largeur du contenu moins ses deux paddings horizontaux. */
+  position:absolute;
+  left:calc(7.14cqw + 3.1429cqw);
+  top:70.5%;
+  width:calc(54.86cqw * .89583 - 6.2858cqw);
+  max-width:calc(100cqw - 20px);
+  min-height:clamp(42px,16.57cqw,58px);
+  box-sizing:border-box;z-index:15;pointer-events:auto;
   transform:translateY(-50%);touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
 }
@@ -288,7 +293,7 @@ body.scene-c #scene-c-ui{
 .novanod-nodsroom-btn .nodsroom-date-bottom{font-size:clamp(8px,2.72cqw,10px)}
 .novanod-nodsroom-btn .nodsroom-title-main{font-size:clamp(12px,4.29cqw,16px)}
 @media(orientation:landscape){
-  .scene-c-room.novanod-nodsroom-btn{width:clamp(142px,50.3cqw,220px)}
+  /* La largeur reste identique au bloc des trois boutons, sans rupture en paysage. */
   .novanod-nodsroom-btn .nodsroom-sub-top,
   .novanod-nodsroom-btn .nodsroom-date-bottom{font-size:clamp(8px,2.72cqw,10px)}
   .novanod-nodsroom-btn .nodsroom-title-main{font-size:clamp(12px,4.29cqw,16px)}
