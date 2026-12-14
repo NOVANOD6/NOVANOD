@@ -210,7 +210,7 @@ body.scene-c #scene-c-ui{
   -webkit-tap-highlight-color:transparent;
 }
 .scene-c-room:hover{transform:translateY(-1.5px);box-shadow:0 7px 0 #1E0A0C,0 9px 0 #F9F4E8;filter:brightness(1.02)}
-.scene-c-room:active{transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 3px 0 #F9F4E8}
+.scene-c-room:active,.scene-c-room.is-pressed{transform:translateY(4px);box-shadow:0 1px 0 #1E0A0C,0 3px 0 #F9F4E8}
 .scene-c-room:focus-visible{outline:2px solid #F9F4E8;outline-offset:4px}
 @media (max-width:600px) and (orientation:portrait){
   #scene-c-layout{container-type:inline-size}
@@ -988,6 +988,13 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
   reservePage.querySelector('.reserve-image-actions button').addEventListener('pointerdown',function(){this.classList.add('is-pressed')});
   reservePage.querySelectorAll('.reserve-image-actions button').forEach(button=>{
     const release=()=>button.classList.remove('is-pressed');
+    button.addEventListener('pointerup',release);
+    button.addEventListener('pointerleave',release);
+    button.addEventListener('pointercancel',release);
+  });
+  document.querySelectorAll('.scene-c-action').forEach(button=>{
+    const release=()=>button.classList.remove('is-pressed');
+    button.addEventListener('pointerdown',()=>button.classList.add('is-pressed'));
     button.addEventListener('pointerup',release);
     button.addEventListener('pointerleave',release);
     button.addEventListener('pointercancel',release);
