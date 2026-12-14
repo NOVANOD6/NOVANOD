@@ -95,4 +95,9 @@ for (const file of files) {
 }
 await fs.writeFile(output, JSON.stringify({ evidence, failures }, null, 2));
 console.log(`Preuves Lighthouse sélectionnées transférées : ${evidence.length}/${files.length} (maximum 6).`);
-if (failures.length) throw new Error(`Stockage de preuves Lighthouse incomplet : ${evidence.length}/${files.length}.`);
+const quotaOnly = failures.length > 0 && failures.every(item => /HTTP 402|limit_bandwidth_exceeded|Bandwidth limit/i.test(item.message));
+if (quotaOnly) {
+  console.warn('Quota de bande passante Appwrite atteint (HTTP 402) : les preuves restent disponibles dans les artefacts GitHub ; le contrôle du site continue.');
+} else if (failures.length) {
+  throw new Error(`Stockage de preuves Lighthouse incomplet : ${evidence.length}/${files.length}.`);
+}
