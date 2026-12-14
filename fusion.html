@@ -208,7 +208,10 @@ body.scene-c #scene-c-ui{
   transition:transform .1s cubic-bezier(.34,1.56,.64,1),box-shadow .1s ease;
 }
 .scene-c-room:hover{transform:translateY(-1.5px);box-shadow:0 7px 0 #1E0A0C,0 9px 0 #F9F4E8;filter:brightness(1.02)}
-.scene-c-room:active,.scene-c-room.is-pressed{transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 3px 0 #F9F4E8}
+/* Même appui que RETOUR : le bouton s'enfonce et son ombre se réduit. */
+.scene-c-room:active,.scene-c-room.is-pressed{transform:translateY(4px);box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8}
+/* Seule la surface visible du bouton NOD'S ROOM reçoit le clic. */
+.scene-c-room-label,.scene-c-room-title,.scene-c-room-date{pointer-events:none}
 .scene-c-room-label{font-size:2.5714cqw;font-weight:700;letter-spacing:.05em;color:#1E0A0C;line-height:1.5}
 .scene-c-room-title{font-size:4cqw;font-weight:700;letter-spacing:-.025em;white-space:nowrap;color:#E43B46;line-height:1.5;margin:.1429cqw 0}
 .scene-c-room-date{font-size:2.5714cqw;font-weight:700;letter-spacing:.05em;color:#1E0A0C;line-height:1.5}
