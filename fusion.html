@@ -162,7 +162,7 @@ body.scene-c #scene-c-ui{
 @media (prefers-reduced-motion:reduce){
   #scene-c-ui{transition:none!important}
 }
-#scene-c-layout{position:absolute;left:0;top:0;pointer-events:none}
+#scene-c-layout{position:absolute;left:0;top:0;pointer-events:none;container-type:inline-size}
 .scene-c-panel{
   position:absolute;left:7.14%;top:42.2%;width:54.86%;height:26%;
   background:transparent;border:0;border-radius:0;box-shadow:none;
@@ -242,20 +242,20 @@ body.scene-c #scene-c-ui{
 /* Ancrages uniquement : dimensions et style des boutons inchangés. */
 .scene-c-room.novanod-nodsroom-btn{
   position:absolute;left:7.14%;top:75.2%;
-  width:clamp(142px,50.3vw,220px);max-width:calc(100% - 16px);
+  width:clamp(142px,50.3cqw,220px);max-width:calc(100% - 16px);
   box-sizing:border-box;z-index:8;pointer-events:auto;
   transform:translateY(-25%);
 }
 .scene-c-room.novanod-nodsroom-btn:active,
 .scene-c-room.novanod-nodsroom-btn.is-pressed{transform:translateY(calc(-25% + 4.5px))}
 .novanod-nodsroom-btn .nodsroom-sub-top,
-.novanod-nodsroom-btn .nodsroom-date-bottom{font-size:clamp(8px,2.72vw,10px)}
-.novanod-nodsroom-btn .nodsroom-title-main{font-size:clamp(12px,4.29vw,16px)}
+.novanod-nodsroom-btn .nodsroom-date-bottom{font-size:clamp(8px,2.72cqw,10px)}
+.novanod-nodsroom-btn .nodsroom-title-main{font-size:clamp(12px,4.29cqw,16px)}
 @media(orientation:landscape){
-  .scene-c-room.novanod-nodsroom-btn{width:clamp(142px,25vw,220px)}
+  .scene-c-room.novanod-nodsroom-btn{width:clamp(142px,50.3cqw,220px)}
   .novanod-nodsroom-btn .nodsroom-sub-top,
-  .novanod-nodsroom-btn .nodsroom-date-bottom{font-size:clamp(8px,1.36vw,10px)}
-  .novanod-nodsroom-btn .nodsroom-title-main{font-size:clamp(12px,2.15vw,16px)}
+  .novanod-nodsroom-btn .nodsroom-date-bottom{font-size:clamp(8px,2.72cqw,10px)}
+  .novanod-nodsroom-btn .nodsroom-title-main{font-size:clamp(12px,4.29cqw,16px)}
 }
 #lore-image-page .lore-return-control.novanod-retour-btn{
   position:fixed!important;left:50%!important;translate:-50% 0;
