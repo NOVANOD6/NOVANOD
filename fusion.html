@@ -544,6 +544,34 @@ body.scene-c #scene-c-ui{
 
 
 @media (orientation:portrait){#lore-image-page .lore-back-button{padding:14px 34px!important;font-size:14px!important;min-height:62px;min-width:180px}}
+
+/* Correctifs finaux : boutons réellement cliquables et RETOUR plus grand, centré. */
+.scene-c-room.novanod-nodsroom-btn{
+  z-index:15!important;pointer-events:auto!important;cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+#lore-image-page .lore-return-control.novanod-retour-btn{
+  position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
+  bottom:calc(max(18px,env(safe-area-inset-bottom)) + 12px)!important;
+  translate:0 0!important;transform:translateX(-50%)!important;
+  width:clamp(210px,30vw,300px)!important;min-width:210px!important;
+  min-height:62px!important;padding:16px 38px!important;
+  font-size:16px!important;letter-spacing:.08em!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  z-index:10001!important;pointer-events:auto!important;
+}
+#lore-image-page .lore-return-control.novanod-retour-btn:active,
+#lore-image-page .lore-return-control.novanod-retour-btn.is-pressed{
+  transform:translate(-50%,4.5px)!important;
+  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
+}
+@media(max-width:600px){
+  #lore-image-page .lore-return-control.novanod-retour-btn{
+    width:min(76vw,280px)!important;min-width:210px!important;
+    min-height:60px!important;padding:15px 30px!important;font-size:15px!important;
+  }
+}
+
 </style>
 </head>
 <body>
