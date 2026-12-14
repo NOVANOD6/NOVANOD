@@ -268,6 +268,8 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
         scene: { left: r.left, top: r.top, right: r.right, bottom: r.bottom },
         room: { left: room.left, top: room.top, right: room.right, bottom: room.bottom, width: room.width, height: room.height },
         panel: { left: panel.left, top: panel.top, right: panel.right, bottom: panel.bottom },
+        actionWidth: el.querySelector('.scene-c-action').getBoundingClientRect().width,
+        hotspot: document.querySelector('#nod-hotspot').getBoundingClientRect().toJSON(),
       };
     });
     expect(scene.scene.left, JSON.stringify(scene)).toBeGreaterThanOrEqual(-2);
@@ -276,6 +278,8 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
     expect(scene.scene.bottom, JSON.stringify(scene)).toBeLessThanOrEqual(viewport.height + 2);
     expect(scene.room.left, JSON.stringify(scene)).toBeGreaterThanOrEqual(scene.scene.left - 2);
     expect(scene.room.right, JSON.stringify(scene)).toBeLessThanOrEqual(scene.scene.right + 2);
+    // NOD'S ROOM doit avoir exactement la largeur utile des trois boutons du bloc.
+    expect(Math.abs(scene.room.width - scene.actionWidth), JSON.stringify(scene)).toBeLessThanOrEqual(1.5);
     // Dans c.mp4, la pointe de la flèche se trouve vers 70% de la largeur,
     // à hauteur de 71% : le bouton doit rester juste à sa gauche et centré sur elle.
     expect(scene.room.right, JSON.stringify(scene)).toBeLessThanOrEqual(scene.scene.left + scene.scene.width * 0.67);
