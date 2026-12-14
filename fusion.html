@@ -475,13 +475,12 @@ body.scene-c #scene-c-ui{
   }
 }
 
-#page-tools{position:fixed;top:12px;left:12px;z-index:200;display:flex;gap:8px;pointer-events:auto}
-#page-tools button{width:40px;height:40px;border:1.5px solid #F9F4E8;border-radius:9px;background:#38111B;color:#F9F4E8;font:700 20px Space Grotesk,sans-serif;box-shadow:0 3px 0 #1E0A0C,0 4px 0 #F9F4E8;cursor:pointer;touch-action:manipulation}
-#page-tools button:active{transform:translateY(3px);box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F9F4E8}
+
+@media (orientation:portrait){#lore-image-page .lore-back-button{padding:14px 34px!important;font-size:14px!important;min-height:62px;min-width:180px}}
 </style>
 </head>
 <body>
-<nav id="page-tools" aria-label="Navigation"><button id="page-reload" type="button" aria-label="Recharger">↻</button><button id="page-back" type="button" aria-label="Page précédente">‹</button></nav>
+
 <video id="nod-video" autoplay muted loop playsinline preload="auto">
   <source id="nod-source" src="d.mp4" type="video/mp4">
 </video>
@@ -634,15 +633,15 @@ html,body{width:100%;min-height:100%;margin:0;background:#4D1A27;overflow-x:hidd
 body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
 .top-badge{min-width:220px!important;padding:12px 24px!important}
 .room-main{margin-top:auto!important;margin-bottom:auto!important;padding:10px 0!important;gap:20px!important}
-.copy-en{font-size:clamp(16px,2.2vw,19px)!important;line-height:1.5!important;max-width:360px!important}
+.copy-en{font-size:clamp(19px,2.8vw,22px)!important;line-height:1.5!important;max-width:390px!important}
 .room-action-btn{min-height:48px;padding:13px 20px!important;font-size:13px!important;line-height:1.2!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;touch-action:manipulation}
-.room-actions{gap:18px!important;padding-top:6px!important}.room-actions>div{width:100%;gap:12px!important}.room-actions>div>.room-action-btn{flex:1 1 0;min-width:0}
-@media (orientation:landscape) and (max-height:600px){body.room-page{padding-top:8px!important;gap:8px}.room-main{gap:10px!important;padding:4px 0!important}.copy-en{font-size:14px!important}.room-action-btn{min-height:40px;padding:8px 14px!important;font-size:11px!important}.top-badge{padding:7px 18px!important;min-width:190px!important}.top-badge h1{font-size:17px!important}}
-@media (min-width:1025px){.room-action-btn{min-height:54px;padding:15px 26px!important;font-size:15px!important}.copy-en{font-size:18px!important}.top-badge{min-width:250px!important;padding:14px 28px!important}.top-badge h1{font-size:24px!important}}
-<style>.room-tools{position:fixed;top:10px;left:10px;z-index:9999;display:flex;gap:8px}.room-tools button{width:38px;height:38px;border:1.5px solid #F9F4E8;border-radius:9px;background:#38111B;color:#F9F4E8;font-size:20px}</style></style>
+.room-actions{gap:18px!important;padding-top:6px!important}.room-actions>div{width:100%;gap:12px!important}.room-actions>div>.room-action-btn{flex:1 1 0;width:50%;min-width:0;min-height:58px;padding:14px 10px!important;font-size:clamp(11px,1.7vw,14px)!important;display:flex;align-items:center;justify-content:center;text-align:center}
+@media (orientation:landscape) and (max-height:600px){body.room-page{padding-top:8px!important;gap:8px}.room-main{gap:10px!important;padding:4px 0!important}.copy-en{font-size:16px!important}.room-action-btn{min-height:40px;padding:8px 10px!important;font-size:11px!important}.top-badge{padding:7px 18px!important;min-width:190px!important}.top-badge h1{font-size:17px!important}}
+@media (min-width:1025px){.room-action-btn{min-height:54px;padding:15px 26px!important;font-size:15px!important}.copy-en{font-size:21px!important}.top-badge{min-width:250px!important;padding:14px 28px!important}.top-badge h1{font-size:24px!important}}
+</style>
 </head>
 <body class=&quot;room-page flex flex-col items-center justify-start min-h-screen px-4&quot;>
-<nav class=&quot;room-tools&quot;><button id=&quot;room-reload&quot; type=&quot;button&quot;>↻</button><button id=&quot;room-back-arrow&quot; type=&quot;button&quot;>‹</button></nav>
+
 
     <!-- BADGE SUPÉRIEUR -->
     <header class=&quot;w-full flex flex-col items-center mt-2&quot;>
@@ -672,7 +671,7 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
             <div class=&quot;w-full flex items-center justify-center gap-3&quot;>
                 <button
                     type=&quot;button&quot;
-                    class=&quot;retro-btn-red room-action-btn px-5 py-3 text-[12px] font-bold tracking-wider uppercase shrink-0&quot;>
+                    class=&quot;retro-btn-red room-action-btn px-5 py-3 text-[12px] font-bold tracking-wider uppercase&quot;>
                     RESERVE
                 </button>
 
@@ -701,8 +700,6 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
     </footer>
 
     <script>
-        document.getElementById("room-reload").addEventListener("click",()=>location.reload());
-        document.getElementById("room-back-arrow").addEventListener("click",()=>document.getElementById("nod-room-back")?.click());
         // Animation tactile pure de pression sans modale ni action de navigation
         document.querySelectorAll('.retro-btn-red, .retro-btn-retour').forEach((btn) => {
             btn.addEventListener('pointerdown', () => {
