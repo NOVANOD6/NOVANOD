@@ -1035,7 +1035,13 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
     loaderContainer.setAttribute('aria-valuenow','0');
     loaderRafId=requestAnimationFrame(trackLoaderProgress);
   }
-  window.addEventListener('load',restartLoading,{once:true});
+  // Démarre la progression dès que le DOM est prêt : l'événement window.load
+  // peut attendre indéfiniment une ressource média ou réseau et laisser le loader visible.
+  if(document.readyState==='complete'||document.readyState==='interactive'){
+    restartLoading();
+  }else{
+    document.addEventListener('DOMContentLoaded',restartLoading,{once:true});
+  }
   barWrapper.addEventListener('click',restartLoading);
   function markIntroVideoReady(){
     introVideoReady=true;
