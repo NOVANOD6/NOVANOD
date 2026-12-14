@@ -256,6 +256,16 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
     pageErrors.length = 0;
     await page.screenshot({ path: `artifacts/fusion-${viewport.name}-scene-d.png` });
     await expect.poll(async () => page.locator('#nod-hotspot').evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(0);
+    const hotspotShape = await page.locator('#nod-hotspot').evaluate(el => ({
+      clip: getComputedStyle(el).clipPath,
+      box: el.getBoundingClientRect().toJSON(),
+      video: document.querySelector('#nod-video').getBoundingClientRect().toJSON(),
+    }));
+    expect(hotspotShape.clip, JSON.stringify(hotspotShape)).toContain('polygon');
+    expect(hotspotShape.box.left).toBeGreaterThan(hotspotShape.video.left);
+    expect(hotspotShape.box.right).toBeLessThan(hotspotShape.video.right);
+    expect(hotspotShape.box.top).toBeGreaterThan(hotspotShape.video.top);
+    expect(hotspotShape.box.bottom).toBeLessThan(hotspotShape.video.bottom);
     await page.locator('#nod-hotspot').click({ force: true });
     await expect(page.locator('#scene-c-ui')).toBeVisible({ timeout: 15000 });
     await page.waitForTimeout(250);
@@ -265,7 +275,7 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
       const panel = el.querySelector('.scene-c-panel').getBoundingClientRect();
       return {
         viewport: { width: innerWidth, height: innerHeight },
-        scene: { left: r.left, top: r.top, right: r.right, bottom: r.bottom },
+        scene: { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height },
         room: { left: room.left, top: room.top, right: room.right, bottom: room.bottom, width: room.width, height: room.height },
         panel: { left: panel.left, top: panel.top, right: panel.right, bottom: panel.bottom },
         actionWidth: el.querySelector('.scene-c-action').getBoundingClientRect().width,
@@ -280,13 +290,14 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
     expect(scene.room.right, JSON.stringify(scene)).toBeLessThanOrEqual(scene.scene.right + 2);
     // NOD'S ROOM doit avoir exactement la largeur utile des trois boutons du bloc.
     expect(Math.abs(scene.room.width - scene.actionWidth), JSON.stringify(scene)).toBeLessThanOrEqual(1.5);
-    // Dans c.mp4, la pointe de la flèche se trouve vers 70% de la largeur,
-    // à hauteur de 71% : le bouton doit rester juste à sa gauche et centré sur elle.
-    expect(scene.room.right, JSON.stringify(scene)).toBeLessThanOrEqual(scene.scene.left + scene.scene.width * 0.67);
+    // Dans c.mp4, la pointe gauche de la flèche est vers 69% de la largeur
+    // et son axe est vers 82.4% de la hauteur : NOD'S ROOM doit la toucher visuellement.
+    expect(scene.room.right, JSON.stringify(scene)).toBeLessThanOrEqual(scene.scene.left + scene.scene.width * 0.70);
+    expect(scene.room.right, JSON.stringify(scene)).toBeGreaterThanOrEqual(scene.scene.left + scene.scene.width * 0.66);
     const roomCenterY = (scene.room.top + scene.room.bottom) / 2;
     const roomCenterRatioY = (roomCenterY - scene.scene.top) / scene.scene.height;
-    expect(roomCenterRatioY, JSON.stringify(scene)).toBeGreaterThanOrEqual(0.67);
-    expect(roomCenterRatioY, JSON.stringify(scene)).toBeLessThanOrEqual(0.75);
+    expect(roomCenterRatioY, JSON.stringify(scene)).toBeGreaterThanOrEqual(0.80);
+    expect(roomCenterRatioY, JSON.stringify(scene)).toBeLessThanOrEqual(0.85);
     await page.screenshot({ path: `artifacts/fusion-${viewport.name}-scene-c.png` });
     await page.locator('.scene-c-room').click({ force: true });
     const roomFrame = page.locator('#nod-room-frame');
