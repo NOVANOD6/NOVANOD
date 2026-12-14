@@ -228,3 +228,58 @@ test('admin : outils de maintenance et liens des pages légales sont présents',
   await expect(page.locator('a[href="./privacy.html"]')).toHaveCount(1);
   await expect(page.locator('a[href="./terms.html"]')).toHaveCount(1);
 });
+
+test('fusion : captures réelles et contrôle des placements scène C / NOD’S ROOM', async ({ page }) => {
+  const viewports = [
+    { name: 'phone-portrait', width: 390, height: 844 },
+    { name: 'phone-landscape', width: 844, height: 390 },
+    { name: 'tablet-portrait', width: 768, height: 1024 },
+    { name: 'tablet-landscape', width: 1024, height: 768 },
+    { name: 'desktop', width: 1440, height: 900 },
+  ];
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto('fusion.html', { waitUntil: 'domcontentloaded' });
+    const video = page.locator('#nod-video');
+    await expect(video).toBeVisible();
+    await video.evaluate(el => el.addEventListener('loadedmetadata', () => {}, { once: true }));
+    await page.waitForFunction(() => {
+      const v = document.querySelector('#nod-video');
+      return v && v.videoWidth > 0 && v.videoHeight > 0;
+    }, { timeout: 30000 });
+    await page.screenshot({ path: `artifacts/fusion-${viewport.name}-scene-d.png` });
+    await page.locator('#nod-hotspot').click({ force: true });
+    await expect(page.locator('#scene-c-ui')).not.toHaveAttribute('hidden', '');
+    await page.waitForTimeout(250);
+    const scene = await page.locator('#scene-c-layout').evaluate(el => {
+      const r = el.getBoundingClientRect();
+      const room = el.querySelector('.scene-c-room').getBoundingClientRect();
+      const panel = el.querySelector('.scene-c-panel').getBoundingClientRect();
+      return {
+        viewport: { width: innerWidth, height: innerHeight },
+        scene: { left: r.left, top: r.top, right: r.right, bottom: r.bottom },
+        room: { left: room.left, top: room.top, right: room.right, bottom: room.bottom, width: room.width, height: room.height },
+        panel: { left: panel.left, top: panel.top, right: panel.right, bottom: panel.bottom },
+      };
+    });
+    expect(scene.scene.left, JSON.stringify(scene)).toBeGreaterThanOrEqual(-2);
+    expect(scene.scene.top, JSON.stringify(scene)).toBeGreaterThanOrEqual(-2);
+    expect(scene.scene.right, JSON.stringify(scene)).toBeLessThanOrEqual(viewport.width + 2);
+    expect(scene.scene.bottom, JSON.stringify(scene)).toBeLessThanOrEqual(viewport.height + 2);
+    expect(scene.room.left, JSON.stringify(scene)).toBeGreaterThanOrEqual(scene.scene.left - 2);
+    expect(scene.room.right, JSON.stringify(scene)).toBeLessThanOrEqual(scene.scene.right + 2);
+    await page.screenshot({ path: `artifacts/fusion-${viewport.name}-scene-c.png` });
+    await page.locator('.scene-c-room').click({ force: true });
+    const roomFrame = page.locator('#nod-room-frame');
+    await expect(roomFrame).toBeVisible();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `artifacts/fusion-${viewport.name}-nods-room.png` });
+    const roomButton = roomFrame.contentFrame().locator('button').filter({ hasText: /^RETOUR$/ }).first();
+    await expect(roomButton).toBeVisible();
+    const backBox = await roomButton.boundingBox();
+    expect(backBox, viewport.name + ' : bouton RETOUR sans dimensions').not.toBeNull();
+    expect(backBox.x, JSON.stringify(backBox)).toBeGreaterThanOrEqual(-1);
+    expect(backBox.x + backBox.width, JSON.stringify(backBox)).toBeLessThanOrEqual(viewport.width + 1);
+    await page.locator('#nod-room-frame').evaluate(el => { el.style.display = 'none'; });
+  }
+});
