@@ -6,6 +6,33 @@
 <style>
   html,body{overscroll-behavior:none;overscroll-behavior-x:none}
   body,#nod-video,#scene-c-ui{touch-action:none}
+
+/* Zones tactiles : le bouton visible entier est la seule surface interactive. */
+#scene-c-ui .scene-c-room.novanod-nodsroom-btn{
+  pointer-events:auto!important;
+  z-index:60!important;
+  touch-action:manipulation!important;
+  -webkit-tap-highlight-color:transparent;
+}
+#scene-c-ui .scene-c-room.novanod-nodsroom-btn,
+#scene-c-ui .scene-c-room.novanod-nodsroom-btn *{
+  pointer-events:auto!important;
+}
+#scene-c-ui .scene-c-room.novanod-nodsroom-btn{
+  isolation:isolate;
+}
+#nod-room-frame{
+  pointer-events:auto!important;
+  touch-action:pan-y;
+}
+.image-page.is-open .reserve-image-actions,
+.image-page.is-open .reserve-image-actions button,
+.image-page.is-open .lore-return-control{
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+}
+.image-page.is-open .reserve-image-actions{z-index:10000!important}
+.image-page.is-open .reserve-image-actions button{position:relative;z-index:10001!important}
 </style>
 <title>NOVANOD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1225,6 +1252,21 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
   roomFrame.addEventListener('load',function(){
     try{
       const roomDocument=roomFrame.contentDocument;
+      // Réactive explicitement la surface complète du bouton RETOUR dans l'iframe.
+      const touchStyle=roomDocument.createElement('style');
+      touchStyle.textContent=`
+        button,.retro-btn-retour,#nod-room-back{
+          pointer-events:auto!important;touch-action:manipulation!important;
+          -webkit-tap-highlight-color:transparent;
+        }
+        .retro-btn-retour,#nod-room-back{
+          position:relative!important;z-index:10000!important;
+          min-width: min(190px, 72vw)!important;
+          min-height:44px!important;
+        }
+        .retro-btn-retour *,#nod-room-back *{pointer-events:none!important}
+      `;
+      roomDocument.head.appendChild(touchStyle);
       const reserveButton=Array.from(roomDocument.querySelectorAll('button')).find(button=>button.textContent.trim().toUpperCase()==='RESERVE');
       if(reserveButton){
         reserveButton.addEventListener('click',function(event){
