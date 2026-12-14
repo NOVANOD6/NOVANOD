@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-  html,body{overscroll-behavior-x:none}
-  body{touch-action:pan-y}
+  html,body{overscroll-behavior:none;overscroll-behavior-x:none}
+  body,#nod-video,#scene-c-ui{touch-action:none}
 </style>
 <title>NOVANOD</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -918,26 +918,24 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
     const t=e.touches[0];
     gestureStart={x:t.clientX,y:t.clientY,mode:t.clientY<55?'pull':null};
     horizontalSwipeClaimed=false;
-  },{passive:true});
+  },{passive:true,capture:true});
   document.addEventListener('touchmove',e=>{
     if(!gestureStart||e.touches.length!==1)return;
     const t=e.touches[0],dx=t.clientX-gestureStart.x,dy=t.clientY-gestureStart.y;
-    // En scène C, réserver le balayage horizontal vers la gauche à la navigation C -> D.
-    if(secondScene&&!activeImagePage&&!(roomFrame&&roomFrame.style.display==='block')&&dx<-12&&Math.abs(dx)>Math.abs(dy)*1.15){
+    if(secondScene&&!activeImagePage&&!(roomFrame&&roomFrame.style.display==='block')&&dx<-10&&Math.abs(dx)>Math.abs(dy)){
       horizontalSwipeClaimed=true;
       if(e.cancelable)e.preventDefault();
     }
-  },{passive:false});
+  },{passive:false,capture:true});
   document.addEventListener('touchend',e=>{
     if(!gestureStart)return;
     const t=e.changedTouches[0],dx=t.clientX-gestureStart.x,dy=t.clientY-gestureStart.y;
-    if(secondScene&&!activeImagePage&&!(roomFrame&&roomFrame.style.display==='block')&&dx<-75&&Math.abs(dx)>Math.abs(dy)*1.25){
-      if(horizontalSwipeClaimed)goToPreviousPage();
+    if(secondScene&&!activeImagePage&&!(roomFrame&&roomFrame.style.display==='block')&&dx<-55&&Math.abs(dx)>Math.abs(dy)*1.15){
+      goToPreviousPage();
     }else if(gestureStart.mode==='pull'&&dy>95&&Math.abs(dx)<70&&window.scrollY===0){location.reload();}
     gestureStart=null;horizontalSwipeClaimed=false;
-  },{passive:true});
-  document.addEventListener('touchcancel',()=>{gestureStart=null;horizontalSwipeClaimed=false},{passive:true});
-
+  },{passive:true,capture:true});
+  document.addEventListener('touchcancel',()=>{gestureStart=null;horizontalSwipeClaimed=false},{passive:true,capture:true});
   const source=document.getElementById('nod-source');
   const hotspot=document.getElementById('nod-hotspot');
   let secondScene=false;
