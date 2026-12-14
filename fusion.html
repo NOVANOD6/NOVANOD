@@ -997,7 +997,9 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
     button.addEventListener('pointerleave',release);
     button.addEventListener('pointercancel',release);
   });
-  document.querySelectorAll('.scene-c-action').forEach(button=>{
+  // Les boutons de la scène C utilisent tous le même bouton HTML natif
+  // et le même retour tactile : aucun bouton virtuel ou calque de substitution.
+  document.querySelectorAll('.scene-c-action, .scene-c-room').forEach(button=>{
     const release=()=>button.classList.remove('is-pressed');
     button.addEventListener('pointerdown',()=>button.classList.add('is-pressed'));
     button.addEventListener('pointerup',release);
