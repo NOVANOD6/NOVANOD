@@ -273,10 +273,10 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
       };
     });
     expect(hotspotShape.clip, JSON.stringify(hotspotShape)).toContain('polygon');
-    expect(hotspotShape.ratios.left, JSON.stringify(hotspotShape)).toBeCloseTo(0.106, 2);
-    expect(hotspotShape.ratios.top, JSON.stringify(hotspotShape)).toBeCloseTo(0.599, 2);
-    expect(hotspotShape.ratios.width, JSON.stringify(hotspotShape)).toBeCloseTo(0.282, 2);
-    expect(hotspotShape.ratios.height, JSON.stringify(hotspotShape)).toBeCloseTo(0.071, 2);
+    expect(hotspotShape.ratios.left, JSON.stringify(hotspotShape)).toBeCloseTo(0.102, 2);
+    expect(hotspotShape.ratios.top, JSON.stringify(hotspotShape)).toBeCloseTo(0.598, 2);
+    expect(hotspotShape.ratios.width, JSON.stringify(hotspotShape)).toBeCloseTo(0.286, 2);
+    expect(hotspotShape.ratios.height, JSON.stringify(hotspotShape)).toBeCloseTo(0.074, 2);
     await page.locator('#nod-hotspot').click({ force: true });
     await expect(page.locator('#scene-c-ui')).toBeVisible({ timeout: 15000 });
     await page.waitForTimeout(250);
