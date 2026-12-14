@@ -164,7 +164,7 @@ body.scene-c #scene-c-ui{
 }
 #scene-c-layout{position:absolute;left:0;top:0;pointer-events:none}
 .scene-c-panel{
-  position:absolute;left:7.14%;top:48.7%;width:54.86%;height:26%;
+  position:absolute;left:7.14%;top:42.2%;width:54.86%;height:26%;
   background:transparent;border:0;border-radius:0;box-shadow:none;
   pointer-events:none;isolation:isolate;
 }
@@ -240,8 +240,23 @@ body.scene-c #scene-c-ui{
   transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
 }
 /* Ancrages uniquement : dimensions et style des boutons inchangés. */
-.scene-c-room.novanod-nodsroom-btn{position:absolute;left:7.14%;top:75.2%}
-@media(max-width:600px) and (orientation:portrait){.scene-c-room.novanod-nodsroom-btn{max-width:49.143%}}
+.scene-c-room.novanod-nodsroom-btn{
+  position:absolute;left:7.14%;top:75.2%;
+  width:clamp(142px,50.3vw,220px);max-width:calc(100% - 16px);
+  box-sizing:border-box;z-index:8;pointer-events:auto;
+  transform:translateY(-25%);
+}
+.scene-c-room.novanod-nodsroom-btn:active,
+.scene-c-room.novanod-nodsroom-btn.is-pressed{transform:translateY(calc(-25% + 4.5px))}
+.novanod-nodsroom-btn .nodsroom-sub-top,
+.novanod-nodsroom-btn .nodsroom-date-bottom{font-size:clamp(8px,2.72vw,10px)}
+.novanod-nodsroom-btn .nodsroom-title-main{font-size:clamp(12px,4.29vw,16px)}
+@media(orientation:landscape){
+  .scene-c-room.novanod-nodsroom-btn{width:clamp(142px,25vw,220px)}
+  .novanod-nodsroom-btn .nodsroom-sub-top,
+  .novanod-nodsroom-btn .nodsroom-date-bottom{font-size:clamp(8px,1.36vw,10px)}
+  .novanod-nodsroom-btn .nodsroom-title-main{font-size:clamp(12px,2.15vw,16px)}
+}
 #lore-image-page .lore-return-control.novanod-retour-btn{
   position:fixed!important;left:50%!important;translate:-50% 0;
   bottom:calc(max(24px,env(safe-area-inset-bottom)) + 72px)!important;z-index:10000!important;
@@ -552,7 +567,7 @@ body.scene-c #scene-c-ui{
 }
 #lore-image-page .lore-return-control.novanod-retour-btn{
   position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
-  bottom:calc(max(18px,env(safe-area-inset-bottom)) + 12px)!important;
+  bottom:calc(max(18px,env(safe-area-inset-bottom)) + 43px)!important;
   translate:0 0!important;transform:translateX(-50%)!important;
   width:clamp(210px,30vw,300px)!important;min-width:210px!important;
   min-height:62px!important;padding:16px 38px!important;
@@ -1115,6 +1130,8 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
   document.querySelector('.scene-c-room').addEventListener('click',function(){
     video.pause();
     roomFrame.style.display='block';
+    roomFrame.style.pointerEvents='auto';
+    roomFrame.style.zIndex='20';
     history.pushState({novanodRoom:true},'','#room');
     roomFrame.contentWindow.scrollTo(0,0);
   });
