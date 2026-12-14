@@ -1116,6 +1116,10 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
     video.loop=true;
     video.pause();
     video.load();
+    // Afficher immédiatement les commandes de la scène C : leur présence ne
+    // doit pas dépendre du décodage de la première image de c.mp4.
+    sceneCUI.hidden=false;
+    video.addEventListener('loadedmetadata',placeSceneCUI,{once:true});
     video.addEventListener('loadeddata',function(){
       syncSceneCBackground();
       placeSceneCUI();
