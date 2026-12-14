@@ -22,7 +22,13 @@ const response = await fetch(url, {
   }),
 });
 const text = await response.text();
-if (!response.ok) throw new Error(`Appwrite execution HTTP ${response.status}: ${text.slice(0,2000)}`);
+if (!response.ok) {
+  if (response.status === 402 || /limit_bandwidth_exceeded|Bandwidth limit/i.test(text)) {
+    console.warn('Quota de bande passante Appwrite atteint : rapport conservé dans les artefacts GitHub ; aucune modification du site n’est bloquée.');
+    process.exit(0);
+  }
+  throw new Error(`Appwrite execution HTTP ${response.status}: ${text.slice(0,2000)}`);
+}
 let execution;
 try { execution = JSON.parse(text); } catch { execution = { raw: text }; }
 console.log('Audit envoyé à Appwrite. Execution:', execution.$id || execution.id || 'créée');
