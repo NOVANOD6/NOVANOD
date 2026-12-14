@@ -57,6 +57,7 @@ body{position:fixed;inset:0;height:100dvh;min-height:100dvh;overscroll-behavior:
   display:block;margin:0;padding:0;border:0;border-radius:0;
   background:transparent!important;color:transparent!important;
   opacity:0!important;visibility:visible!important;
+  clip-path:polygon(0 38%,1% 55%,6% 70%,13% 75%,19% 69%,25% 78%,39% 86%,47% 100%,57% 96%,65% 84%,74% 82%,83% 88%,94% 83%,100% 65%,97% 45%,91% 30%,82% 20%,73% 12%,67% 0,57% 2%,50% 11%,39% 16%,30% 11%,22% 10%,15% 18%,9% 28%,5% 39%);
   box-shadow:none!important;outline:0!important;
   -webkit-appearance:none;appearance:none;
   -webkit-tap-highlight-color:transparent;
@@ -629,6 +630,24 @@ body.scene-c #scene-c-ui{
   }
 }
 
+/* Position finale scène C : NOD'S ROOM à gauche de la pointe de la flèche de c.mp4.
+   Largeur identique à la largeur utile des trois boutons ; centre aligné sur la flèche.
+   Les valeurs sont relatives à la vidéo réellement affichée, donc stables sur les cinq formats. */
+.scene-c-room.novanod-nodsroom-btn{
+  left:26cqw!important;
+  top:82.4%!important;
+  width:calc(54.86cqw * .89583 - 6.2858cqw)!important;
+  max-width:calc(100cqw - 20px)!important;
+  min-height:clamp(42px,16.57cqw,58px)!important;
+  transform:translateY(-50%)!important;
+}
+.scene-c-room.novanod-nodsroom-btn:active,
+.scene-c-room.novanod-nodsroom-btn.is-pressed{
+  transform:translateY(calc(-50% + 4.5px))!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #nod-hotspot{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -663,7 +682,7 @@ window.setTimeout(function(){
   if(loader){loader.classList.add('is-hidden');loader.setAttribute('aria-hidden','true');}
 },8000);
 </script>
-<button id="nod-hotspot" type="button" aria-label="Continuer"></button>
+<button id="nod-hotspot" type="button" aria-label="Ouvrir la scène C en touchant le personnage"></button>
 <div id="scene-c-ui" aria-label="Navigation de la scène C" hidden>
   <div id="scene-c-layout">
     <div class="scene-c-panel">
@@ -1077,7 +1096,9 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
   window.setTimeout(markIntroVideoReady,10000);
 
   // Zone interactive calculée dans l'image affichée, sans déformer la vidéo.
-  const zone={left:0.775,top:0.475,width:0.21,height:0.28};
+  // Silhouette du NOD allongé, relevée sur d.mp4 (1080 × 1920) et les captures Playwright.
+  // Le clip-path épouse le contour du personnage : aucune grande zone rectangulaire autour.
+  const zone={left:0.106,top:0.599,width:0.282,height:0.071};
 
   function placeHotspot(){
     if(secondScene)return;
