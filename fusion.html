@@ -650,6 +650,14 @@ body.scene-c #scene-c-ui{
     </div>
   </main>
 </div>
+<script>
+// Sécurité indépendante du script principal : ne jamais laisser le loader
+// recouvrir indéfiniment la vidéo si un événement média tarde ou échoue.
+window.setTimeout(function(){
+  const loader=document.getElementById('intro-loader');
+  if(loader){loader.classList.add('is-hidden');loader.setAttribute('aria-hidden','true');}
+},8000);
+</script>
 <button id="nod-hotspot" type="button" aria-label="Continuer"></button>
 <div id="scene-c-ui" aria-label="Navigation de la scène C" hidden>
   <div id="scene-c-layout">
