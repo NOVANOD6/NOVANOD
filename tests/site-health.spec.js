@@ -278,7 +278,7 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
     await expect(roomFrame).toBeVisible();
     await page.waitForTimeout(300);
     await page.screenshot({ path: `artifacts/fusion-${viewport.name}-nods-room.png` });
-    const roomButton = roomFrame.contentFrame().locator('button').filter({ hasText: /^RETOUR$/ }).first();
+    const roomButton = roomFrame.contentFrame().locator('button.retro-btn-retour').first();
     await expect(roomButton).toBeVisible();
     const backBox = await roomButton.boundingBox();
     expect(backBox, viewport.name + ' : bouton RETOUR sans dimensions').not.toBeNull();
