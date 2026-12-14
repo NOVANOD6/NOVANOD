@@ -284,6 +284,9 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
     expect(backBox, viewport.name + ' : bouton RETOUR sans dimensions').not.toBeNull();
     expect(backBox.x, JSON.stringify(backBox)).toBeGreaterThanOrEqual(-1);
     expect(backBox.x + backBox.width, JSON.stringify(backBox)).toBeLessThanOrEqual(viewport.width + 1);
-    await page.locator('#nod-room-frame').evaluate(el => { el.style.display = 'none'; });
+    // Vérifie l'action réelle : RETOUR doit fermer l'iframe et réafficher la scène C.
+    await roomButton.click();
+    await expect(roomFrame).toBeHidden({ timeout: 5000 });
+    await expect(page.locator('#scene-c-ui')).toBeVisible();
   }
 });
