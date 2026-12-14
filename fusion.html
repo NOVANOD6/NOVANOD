@@ -198,19 +198,20 @@ body.scene-c #scene-c-ui{
 }
 .scene-c-room{
   position:absolute;left:7.14%;top:75.2%;width:49.143%;height:auto;
-  min-height:0;padding:2.2857cqw 3.4286cqw;
-  display:flex;align-items:center;justify-content:center;
-  box-sizing:border-box;background:#FCEBEB;color:#E43B46;
-  border:2px solid #F9F4E8;border-radius:11px;
-  box-shadow:0 5.5px 0 #1E0A0C,0 7.5px 0 #F9F4E8;
-  font-family:'Space Grotesk',sans-serif;font-size:4cqw;font-weight:700;
-  letter-spacing:-.025em;line-height:1.35;text-align:center;
-  white-space:nowrap;overflow:visible;text-overflow:clip;
-  cursor:pointer;pointer-events:auto;z-index:2;
-  -webkit-tap-highlight-color:transparent;
+  padding:2.2857cqw 3.4286cqw;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-sizing:border-box;background:#FCEBEB;border:2px solid #F9F4E8;
+  border-radius:11px;box-shadow:0 5.5px 0 #1E0A0C,0 7.5px 0 #F9F4E8;
+  color:#E43B46;font-family:'Space Grotesk',sans-serif;
+  line-height:normal;text-align:center;pointer-events:auto;cursor:pointer;
+  appearance:none;-webkit-appearance:none;margin:0;
+  transition:transform .1s cubic-bezier(.34,1.56,.64,1),box-shadow .1s ease;
 }
 .scene-c-room:hover{transform:translateY(-1.5px);box-shadow:0 7px 0 #1E0A0C,0 9px 0 #F9F4E8;filter:brightness(1.02)}
-.scene-c-room:active,.scene-c-room.is-pressed{transform:translateY(4px);box-shadow:0 1px 0 #1E0A0C,0 3px 0 #F9F4E8}
+.scene-c-room:active,.scene-c-room.is-pressed{transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 3px 0 #F9F4E8}
+.scene-c-room-label{font-size:2.5714cqw;font-weight:700;letter-spacing:.05em;color:#1E0A0C;line-height:1.5}
+.scene-c-room-title{font-size:4cqw;font-weight:700;letter-spacing:-.025em;white-space:nowrap;color:#E43B46;line-height:1.5;margin:.1429cqw 0}
+.scene-c-room-date{font-size:2.5714cqw;font-weight:700;letter-spacing:.05em;color:#1E0A0C;line-height:1.5}
 .scene-c-room:focus-visible{outline:2px solid #F9F4E8;outline-offset:4px}
 @media (max-width:600px) and (orientation:portrait){
   #scene-c-layout{container-type:inline-size}
@@ -518,7 +519,11 @@ body.scene-c #scene-c-ui{
         <button class="scene-c-action" type="button">NOD STORE</button>
       </div>
     </div>
-    <button type="button" class="scene-c-action scene-c-room" aria-label="Open NOD’S ROOM">NOD’S ROOM</button>
+    <button type="button" class="scene-c-room" aria-label="Open NOD’S ROOM">
+      <span class="scene-c-room-label">POP UP</span>
+      <span class="scene-c-room-title">NOD’S ROOM</span>
+      <span class="scene-c-room-date">29/12/26</span>
+    </button>
   </div>
 </div>
 
