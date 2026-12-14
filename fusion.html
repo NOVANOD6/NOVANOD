@@ -1037,10 +1037,17 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
   }
   window.addEventListener('load',restartLoading,{once:true});
   barWrapper.addEventListener('click',restartLoading);
-  video.addEventListener('canplay',function(){
+  function markIntroVideoReady(){
     introVideoReady=true;
     hideIntroLoaderWhenReady();
-  },{once:true});
+  }
+  // Le média peut être prêt avant l'installation des écouteurs sur certains appareils.
+  video.addEventListener('loadeddata',markIntroVideoReady,{once:true});
+  video.addEventListener('canplay',markIntroVideoReady,{once:true});
+  video.addEventListener('error',markIntroVideoReady,{once:true});
+  if(video.readyState>=2)markIntroVideoReady();
+  // Évite un écran de chargement bloqué si le navigateur retarde les événements média.
+  window.setTimeout(markIntroVideoReady,10000);
 
   // Zone interactive calculée dans l'image affichée, sans déformer la vidéo.
   const zone={left:0.775,top:0.475,width:0.21,height:0.28};
