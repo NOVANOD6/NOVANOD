@@ -804,21 +804,31 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
 @media (min-width:1367px) and (orientation:landscape){
   .room-actions>div>.room-action-btn{min-height:40px!important}
 }
+/* RETOUR : réduction d'un tiers en largeur et hauteur, uniquement en paysage. */
+@media (max-width:900px) and (orientation:landscape){
+  .room-actions>.retro-btn-retour{width:calc(clamp(112px,21vw,178px) * .667)!important;min-height:calc(clamp(30px,7vh,42px) * .667)!important;padding:clamp(3px,.8vh,6px) clamp(8px,1.3vw,13px)!important;font-size:clamp(8px,1.05vw,9px)!important}
+}
+@media (min-width:901px) and (max-width:1366px) and (orientation:landscape){
+  .room-actions>.retro-btn-retour{width:calc(clamp(160px,19vw,230px) * .667)!important;min-height:calc(clamp(42px,6vh,54px) * .667)!important;padding:clamp(5px,1vh,9px) clamp(9px,1vw,13px)!important;font-size:clamp(8px,.75vw,10px)!important}
+}
+@media (min-width:1367px) and (orientation:landscape){
+  .room-actions>.retro-btn-retour{width:160px!important;min-height:37px!important;padding:8px 14px!important;font-size:10px!important}
+}
 /* Adaptation du bouton NOD'S ROOM sur la scène C en paysage, à l'échelle de la vidéo affichée. */
 @media (max-width:900px) and (orientation:landscape){
-  .scene-c-room.novanod-nodsroom-btn{width:clamp(118px,48cqw,180px);max-width:50cqw;transform:translateY(50%)}
-  .scene-c-room.novanod-nodsroom-btn:active,.scene-c-room.novanod-nodsroom-btn.is-pressed{transform:translateY(calc(50% + 4.5px))}
+  .scene-c-room.novanod-nodsroom-btn{width:clamp(118px,48cqw,180px);max-width:50cqw;transform:translateY(75%) scale(.667)}
+  .scene-c-room.novanod-nodsroom-btn:active,.scene-c-room.novanod-nodsroom-btn.is-pressed{transform:translateY(calc(75% + 4.5px)) scale(.667)}
   .novanod-nodsroom-btn .nodsroom-sub-top,.novanod-nodsroom-btn .nodsroom-date-bottom{font-size:clamp(7px,2.45cqw,9px)}
   .novanod-nodsroom-btn .nodsroom-title-main{font-size:clamp(10px,3.8cqw,14px)}
 }
 @media (min-width:901px) and (max-width:1366px) and (orientation:landscape){
-  .scene-c-room.novanod-nodsroom-btn{width:clamp(160px,40cqw,230px);max-width:50cqw;transform:translateY(50%)}
+  .scene-c-room.novanod-nodsroom-btn{width:clamp(160px,40cqw,230px);max-width:50cqw;transform:translateY(75%) scale(.667)}
   .scene-c-room.novanod-nodsroom-btn:active,.scene-c-room.novanod-nodsroom-btn.is-pressed{transform:translateY(calc(50% + 4.5px))}
   .novanod-nodsroom-btn .nodsroom-sub-top,.novanod-nodsroom-btn .nodsroom-date-bottom{font-size:clamp(9px,2.2cqw,12px)}
   .novanod-nodsroom-btn .nodsroom-title-main{font-size:clamp(13px,3.6cqw,18px)}
 }
 @media (min-width:1367px) and (orientation:landscape){
-  .scene-c-room.novanod-nodsroom-btn{width:clamp(190px,34cqw,270px);max-width:50cqw;transform:translateY(50%)}
+  .scene-c-room.novanod-nodsroom-btn{width:clamp(190px,34cqw,270px);max-width:50cqw;transform:translateY(75%) scale(.667)}
   .scene-c-room.novanod-nodsroom-btn:active,.scene-c-room.novanod-nodsroom-btn.is-pressed{transform:translateY(calc(50% + 4.5px))}
   .novanod-nodsroom-btn .nodsroom-sub-top,.novanod-nodsroom-btn .nodsroom-date-bottom{font-size:clamp(10px,1.8cqw,13px)}
   .novanod-nodsroom-btn .nodsroom-title-main{font-size:clamp(15px,3cqw,20px)}
@@ -926,11 +936,11 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
     const t=e.touches[0];
     gestureStart={x:t.clientX,y:t.clientY,mode:t.clientY<55?'pull':null};
     horizontalSwipeClaimed=false;
-  },{passive:true,capture:true});
+  },{passive:false,capture:true});
   document.addEventListener('touchmove',e=>{
     if(!gestureStart||e.touches.length!==1)return;
     const t=e.touches[0],dx=t.clientX-gestureStart.x,dy=t.clientY-gestureStart.y;
-    if(secondScene&&!activeImagePage&&!(roomFrame&&roomFrame.style.display==='block')&&dx<-8&&Math.abs(dx)>Math.abs(dy)*1.1){
+    if(secondScene&&!activeImagePage&&!(roomFrame&&roomFrame.style.display==='block')&&dx<-6&&Math.abs(dx)>Math.abs(dy)*1.05){
       horizontalSwipeClaimed=true;
       if(e.cancelable)e.preventDefault();
     }
@@ -938,7 +948,7 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
   document.addEventListener('touchend',e=>{
     if(!gestureStart)return;
     const t=e.changedTouches[0],dx=t.clientX-gestureStart.x,dy=t.clientY-gestureStart.y;
-    if(horizontalSwipeClaimed&&secondScene&&!activeImagePage&&!(roomFrame&&roomFrame.style.display==='block')&&dx<-45&&Math.abs(dx)>Math.abs(dy)*1.1){
+    if(horizontalSwipeClaimed&&secondScene&&!activeImagePage&&!(roomFrame&&roomFrame.style.display==='block')&&dx<-35&&Math.abs(dx)>Math.abs(dy)*1.05){
       goToPreviousPage();
     }else if(gestureStart.mode==='pull'&&dy>95&&Math.abs(dx)<70&&window.scrollY===0){location.reload();}
     gestureStart=null;horizontalSwipeClaimed=false;
