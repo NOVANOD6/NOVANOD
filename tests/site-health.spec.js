@@ -247,6 +247,9 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
       const v = document.querySelector('#nod-video');
       return v && v.videoWidth > 0 && v.videoHeight > 0;
     }, { timeout: 30000 });
+    // L'interaction du personnage n'est disponible qu'après l'écran de chargement
+    // initial, qui recouvre volontairement la vidéo pendant sa préparation.
+    await expect(page.locator('#intro-loader')).toHaveClass(/is-hidden/, { timeout: 15000 });
     await page.screenshot({ path: `artifacts/fusion-${viewport.name}-scene-d.png` });
     await expect.poll(async () => page.locator('#nod-hotspot').evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(0);
     await page.locator('#nod-hotspot').click({ force: true });
