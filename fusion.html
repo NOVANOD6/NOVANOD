@@ -221,12 +221,16 @@ body.scene-c #scene-c-ui{
    et en cqw pour suivre la même échelle vidéo que le reste de l'interface. */
 .novanod-nodsroom-btn{
   background-color:#F7F2E4;border:2px solid #1E0A0C;border-radius:8px;
-  box-shadow:0 3.5px 0 #1E0A0C,0 5px 0 #F7F2E4;width:54.86%;padding:2.0277cqw 3.6497cqw;
+  box-shadow:0 3.5px 0 #1E0A0C,0 5px 0 #F7F2E4;width:49.14%;padding:2.0277cqw 3.6497cqw;
   display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;cursor:pointer;user-select:none;touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
   transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;
   font-family:'Space Grotesk',sans-serif;
+}
+.novanod-nodsroom-btn:hover{filter:brightness(1.02)}
+.novanod-nodsroom-btn:active,.novanod-nodsroom-btn.is-pressed{
+  transform:translateY(calc(33.333% + 4.5px))!important;box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
 }
 .novanod-nodsroom-btn:hover{filter:brightness(1.02)}
 .novanod-nodsroom-btn:active,.novanod-nodsroom-btn.is-pressed{
@@ -247,13 +251,13 @@ body.scene-c #scene-c-ui{
 .novanod-retour-btn:active,.novanod-retour-btn.is-pressed{
   transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
 }
-/* Ancrages uniquement : remonté de 2/3 de sa hauteur et parfaitement aligné avec le cadre des 3 boutons. */
+/* Ancrages uniquement : descendu d'1x sa hauteur et largeur ajustée au bas du cadre des 3 boutons (49.14%). */
 .scene-c-room.novanod-nodsroom-btn{
   position:absolute;
   left:7.14%;
   top:75.2%;
-  width:54.86%;
-  transform:translateY(-66.667%);
+  width:49.14%;
+  transform:translateY(33.333%);
   z-index:35!important;
   pointer-events:auto!important;
 }
@@ -263,15 +267,15 @@ body.scene-c #scene-c-ui{
     left:7.14%!important;
     top:auto!important;
     bottom:calc(max(18px,env(safe-area-inset-bottom)) + 28px)!important;
-    width:54.86%!important;
+    width:49.14%!important;
     padding:9px 14px!important;
-    transform:translateY(-66.667%)!important;
+    transform:translateY(33.333%)!important;
     z-index:35!important;
     pointer-events:auto!important;
   }
   .scene-c-room.novanod-nodsroom-btn:active,
   .scene-c-room.novanod-nodsroom-btn.is-pressed{
-    transform:translateY(calc(-66.667% + 4.5px))!important;
+    transform:translateY(calc(33.333% + 4.5px))!important;
     box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
   }
   .scene-c-room .nodsroom-sub-top,
@@ -284,15 +288,15 @@ body.scene-c #scene-c-ui{
     left:7.14%!important;
     top:75.2%!important;
     bottom:auto!important;
-    width:54.86%!important;
+    width:49.14%!important;
     padding:2.0277cqw 3.6497cqw!important;
-    transform:translateY(-66.667%)!important;
+    transform:translateY(33.333%)!important;
     z-index:35!important;
     pointer-events:auto!important;
   }
   .scene-c-room.novanod-nodsroom-btn:active,
   .scene-c-room.novanod-nodsroom-btn.is-pressed{
-    transform:translateY(calc(-66.667% + 4.5px))!important;
+    transform:translateY(calc(33.333% + 4.5px))!important;
     box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
   }
   .scene-c-room .nodsroom-sub-top,
@@ -857,6 +861,8 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
             <!-- Rangée 2 : RETOUR centré en dessous -->
             <button
                 type=&quot;button&quot;
+                id=&quot;nod-room-back&quot;
+                onclick=&quot;parent.postMessage('novanod-go-back','*')&quot;
                 class=&quot;retro-btn-retour room-action-btn px-6 py-3 text-[12px] font-bold tracking-wider uppercase&quot;>
                 RETOUR
             </button>
