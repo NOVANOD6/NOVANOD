@@ -247,36 +247,39 @@ body.scene-c #scene-c-ui{
 .novanod-retour-btn:active,.novanod-retour-btn.is-pressed{
   transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
 }
-/* Ancrages uniquement : descendu d'1x sa hauteur et largeur ajustée au bas du cadre des 3 boutons (49.14%). */
-.scene-c-room.novanod-nodsroom-btn{
-  position:absolute;
-  left:7.14%;
-  top:75.2%;
-  width:49.14%;
-  transform:translateY(33.333%);
-  z-index:50!important;
-  pointer-events:auto!important;
+#lore-image-page .lore-return-control.novanod-retour-btn{
+  position:fixed!important;left:50%!important;translate:-50% 0;
+  bottom:calc(max(24px,env(safe-area-inset-bottom)) + 72px)!important;z-index:10000!important;
 }
-@media (max-width:1024px) and (orientation:portrait){
-  .scene-c-room.novanod-nodsroom-btn{
-    position:absolute!important;
-    left:7.14%!important;
-    top:75.2%!important;
-    bottom:auto!important;
-    width:49.14%!important;
-    padding:2.0277cqw 3.6497cqw!important;
-    transform:translateY(33.333%)!important;
-    z-index:50!important;
-    pointer-events:auto!important;
-  }
-  .scene-c-room.novanod-nodsroom-btn:active,
-  .scene-c-room.novanod-nodsroom-btn.is-pressed{
-    transform:translateY(calc(33.333% + 4.5px))!important;
-    box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
-  }
-  .scene-c-room .nodsroom-sub-top,
-  .scene-c-room .nodsroom-date-bottom{font-size:2.2303cqw!important}
-  .scene-c-room .nodsroom-title-main{font-size:4.0554cqw!important;margin:.4054cqw 0!important}
+/* ... existing code ... -->
+/* Correctifs finaux : boutons réellement cliquables et RETOUR (LORE) descendu d'1/2 hauteur. */
+#nods-room-direct{
+  display:none;
+  position:fixed;
+  z-index:999;
+  pointer-events:auto!important;
+  cursor:pointer!important;
+  touch-action:manipulation!important;
+  -webkit-tap-highlight-color:transparent;
+  background-color:#F7F2E4;
+  border:2px solid #1E0A0C;
+  border-radius:8px;
+  box-shadow:0 3.5px 0 #1E0A0C,0 5px 0 #F7F2E4;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  user-select:none;
+  font-family:'Space Grotesk',sans-serif;
+  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;
+}
+body.scene-c #nods-room-direct{
+  display:inline-flex;
+}
+#nods-room-direct:hover{filter:brightness(1.02)}
+#nods-room-direct:active,#nods-room-direct.is-pressed{
+  transform:translateY(4.5px)!important;
+  box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
 }
 #lore-image-page .lore-return-control.novanod-retour-btn{
   position:fixed!important;left:50%!important;translate:-50% 0;
@@ -668,13 +671,14 @@ body.scene-c #scene-c-ui{
         <button class="scene-c-action" type="button">NOD STORE</button>
       </div>
     </div>
-    <button type="button" class="scene-c-room novanod-nodsroom-btn tactile-btn" aria-label="Open NOD’S ROOM">
-      <span class="nodsroom-sub-top">POP UP</span>
-      <span class="nodsroom-title-main">NOD’S ROOM</span>
-      <span class="nodsroom-date-bottom">29/12/26</span>
-    </button>
   </div>
 </div>
+
+<button id="nods-room-direct" type="button" class="tactile-btn" aria-label="Open NOD’S ROOM">
+  <span class="nodsroom-sub-top">POP UP</span>
+  <span class="nodsroom-title-main">NOD’S ROOM</span>
+  <span class="nodsroom-date-bottom">29/12/26</span>
+</button>
 
 
 <div id="lore-image-page" class="image-page" aria-label="Lore The Story">
@@ -991,11 +995,27 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
     const scale=fit==='cover'?Math.max(w/video.videoWidth,h/video.videoHeight):Math.min(w/video.videoWidth,h/video.videoHeight);
     const renderedW=video.videoWidth*scale;
     const renderedH=video.videoHeight*scale;
-    sceneCLayout.style.left=((w-renderedW)/2)+'px';
-    sceneCLayout.style.top=((h-renderedH)/2)+'px';
+    const offsetX=(w-renderedW)/2;
+    const offsetY=(h-renderedH)/2;
+    sceneCLayout.style.left=offsetX+'px';
+    sceneCLayout.style.top=offsetY+'px';
     sceneCLayout.style.width=renderedW+'px';
     sceneCLayout.style.height=renderedH+'px';
     sceneCUI.hidden=false;
+    const nrBtn=document.getElementById('nods-room-direct');
+    if(nrBtn){
+      nrBtn.style.left=(offsetX+renderedW*0.0714)+'px';
+      nrBtn.style.top=(offsetY+renderedH*0.752)+'px';
+      nrBtn.style.width=(renderedW*0.4914)+'px';
+      nrBtn.style.padding=(renderedW*0.020277)+'px '+(renderedW*0.036497)+'px';
+      nrBtn.style.fontSize=(renderedW*0.022303)+'px';
+      const title=nrBtn.querySelector('.nodsroom-title-main');
+      const sub=nrBtn.querySelector('.nodsroom-sub-top');
+      const date=nrBtn.querySelector('.nodsroom-date-bottom');
+      if(sub)sub.style.fontSize=(renderedW*0.022303)+'px';
+      if(date)date.style.fontSize=(renderedW*0.022303)+'px';
+      if(title){title.style.fontSize=(renderedW*0.040554)+'px';title.style.margin=(renderedW*0.004054)+'px 0';}
+    }
   }
 
   // La couleur de remplissage de la scène D est prélevée sur les pixels de bord de sa vidéo.
@@ -1185,20 +1205,20 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
         backButton.addEventListener('touchend',closeRoom,{passive:false});
       }
     }catch(error){}
-  });
-  const nodsRoomBtn=document.querySelector('.scene-c-room');
+  const nodsRoomBtn=document.getElementById('nods-room-direct');
   function openNodsRoom(e){
     if(e){e.preventDefault();e.stopPropagation();}
     video.pause();
     roomFrame.style.display='block';
-    roomFrame.style.zIndex='45';
+    roomFrame.style.zIndex='1000';
     history.pushState({novanodRoom:true},'','#room');
     try{if(roomFrame.contentWindow)roomFrame.contentWindow.scrollTo(0,0);}catch(err){}
   }
+  nodsRoomBtn.addEventListener('pointerdown',()=>nodsRoomBtn.classList.add('is-pressed'));
+  nodsRoomBtn.addEventListener('pointerup',e=>{nodsRoomBtn.classList.remove('is-pressed');if(e.pointerType==='touch')openNodsRoom(e);});
+  nodsRoomBtn.addEventListener('pointerleave',()=>nodsRoomBtn.classList.remove('is-pressed'));
+  nodsRoomBtn.addEventListener('pointercancel',()=>nodsRoomBtn.classList.remove('is-pressed'));
   nodsRoomBtn.addEventListener('click',openNodsRoom);
-  nodsRoomBtn.addEventListener('pointerup',function(e){
-    if(e.pointerType==='touch')openNodsRoom(e);
-  });
   hotspot.addEventListener('click',openSecondScene);
   video.addEventListener('loadedmetadata',placeHotspot);
   window.addEventListener('resize',placeHotspot,{passive:true});
