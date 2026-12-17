@@ -757,7 +757,12 @@ renderFusionPushHistory();
     fusionMenuBtn?.setAttribute('aria-expanded','false');
   }
   function openFusionProfile(){
-    closeFusionPanels();fusionProfile?.classList.add('open');fusionProfile?.setAttribute('aria-hidden','false');
+    closeFusionPanels();
+    ['notifications','settings','orders','wallet'].forEach(name=>{
+      const section=document.getElementById('fusion-'+name+'-section');
+      if(section)section.hidden=name!=='notifications';
+    });
+    fusionProfile?.classList.add('open');fusionProfile?.setAttribute('aria-hidden','false');
     fusionAccount?.get().then(user=>{
       document.getElementById('fusion-user-name').textContent=user.name||'Utilisateur NOVANOD';
       document.getElementById('fusion-user-email').textContent=user.email?'Email : '+user.email:'';
