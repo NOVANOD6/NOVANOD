@@ -1567,6 +1567,14 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
               <div><label class="form-label" for="message-cc-targets">CC — Target IDs (facultatif)</label><input id="message-cc-targets" class="input-field" placeholder="IDs de cibles Appwrite séparés par des virgules"></div>
               <div><label class="form-label" for="message-bcc-targets">BCC — Target IDs (facultatif)</label><input id="message-bcc-targets" class="input-field" placeholder="IDs de cibles Appwrite séparés par des virgules"></div>
             </div>
+            <div class="admin-form-grid">
+              <div><label class="form-label" for="message-reply-to-email">Reply-to email (facultatif)</label><input id="message-reply-to-email" class="input-field" type="email" placeholder="adresse de réponse"></div>
+              <div><label class="form-label" for="message-reply-to-name">Reply-to name (facultatif)</label><input id="message-reply-to-name" class="input-field" placeholder="Nom de réponse"></div>
+            </div>
+            <label class="form-label" for="message-attachments">Attachments — fichiers Storage (facultatif)</label>
+            <input id="message-attachments" class="input-field" placeholder="BUCKET_ID:FILE_ID, séparés par des virgules">
+            <label class="form-label" for="message-scheduled-at">Scheduled at — date ISO 8601 (laisser vide pour envoyer maintenant)</label>
+            <input id="message-scheduled-at" class="input-field" placeholder="2026-12-18T10:00:00.000+01:00">
             <label class="form-label" for="message-subject">Subject — Objet de l’e-mail *</label>
             <input id="message-subject" class="input-field" placeholder="Objet de l’e-mail">
             <label class="form-label" for="message-content">Content — Contenu de l’e-mail *</label>
@@ -1579,7 +1587,21 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
             <input id="message-push-title" class="input-field" maxlength="100" placeholder="Titre affiché dans la notification">
             <label class="form-label" for="message-push-body">Body — Texte de la notification *</label>
             <textarea id="message-push-body" class="input-field" maxlength="1000" placeholder="Message affiché sur l’appareil"></textarea>
-            <div class="admin-note">Destinataires : comptes cochés (users) ou Topic Appwrite. Avec Appwrite Push, un envoi direct à un utilisateur connecté ne nécessite pas de cible e-mail ni de target Push. Les Topics nécessitent des abonnements Push configurés.</div>
+            <label class="form-label" for="message-push-data">Data — Données JSON facultatives</label>
+            <textarea id="message-push-data" class="input-field" placeholder='{"screen":"home","itemId":"123"}'></textarea>
+            <div class="admin-form-grid">
+              <div><label class="form-label" for="message-push-action">Action (facultatif)</label><input id="message-push-action" class="input-field" placeholder="Action au clic"></div>
+              <div><label class="form-label" for="message-push-icon">Icon (facultatif)</label><input id="message-push-icon" class="input-field" placeholder="URL / identifiant d’icône"></div>
+              <div><label class="form-label" for="message-push-sound">Sound (facultatif)</label><input id="message-push-sound" class="input-field" placeholder="Nom du son"></div>
+              <div><label class="form-label" for="message-push-color">Color (facultatif)</label><input id="message-push-color" class="input-field" placeholder="#E83546"></div>
+              <div><label class="form-label" for="message-push-tag">Tag (facultatif)</label><input id="message-push-tag" class="input-field" placeholder="Identifiant de regroupement"></div>
+              <div><label class="form-label" for="message-push-badge">Badge (facultatif)</label><input id="message-push-badge" class="input-field" type="number" min="0" placeholder="0"></div>
+            </div>
+            <label class="form-label" for="message-push-image">Image — Storage file ID (facultatif)</label>
+            <input id="message-push-image" class="input-field" placeholder="BUCKET_ID:FILE_ID">
+            <label class="form-label" for="message-push-scheduled-at">Scheduled at — date ISO 8601 (laisser vide pour envoyer maintenant)</label>
+            <input id="message-push-scheduled-at" class="input-field" placeholder="2026-12-18T10:00:00.000+01:00">
+            <div class="admin-note">Destinataires : comptes cochés (users) ou Topic Appwrite. Un envoi direct à un utilisateur Appwrite Push ne nécessite pas de cible e-mail. Les Topics nécessitent des abonnements Push configurés.</div>
           </div>
           <div id="message-sms-compose" hidden>
             <label class="form-label" for="message-content-sms">Content — Contenu SMS *</label>
@@ -2841,6 +2863,27 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
         setStatus(document.getElementById('messaging-status'),'Envoi à '+targetLabel+'…','info');
         try {
           const payload={channel,subject,content,html};
+          if(channel==='email') {
+            const splitIds=id=>(document.getElementById(id).value||'').split(',').map(v=>v.trim()).filter(Boolean);
+            payload.cc=splitIds('message-cc-targets');
+            payload.bcc=splitIds('message-bcc-targets');
+            payload.attachments=splitIds('message-attachments');
+            payload.replyToEmail=document.getElementById('message-reply-to-email').value.trim();
+            payload.replyToName=document.getElementById('message-reply-to-name').value.trim();
+            payload.scheduledAt=document.getElementById('message-scheduled-at').value.trim();
+          } else if(channel==='push') {
+            const dataText=document.getElementById('message-push-data').value.trim();
+            if(dataText) { try { payload.data=JSON.parse(dataText); } catch { throw new Error('Le champ Data Push doit contenir un JSON valide.'); } }
+            payload.action=document.getElementById('message-push-action').value.trim();
+            payload.icon=document.getElementById('message-push-icon').value.trim();
+            payload.sound=document.getElementById('message-push-sound').value.trim();
+            payload.color=document.getElementById('message-push-color').value.trim();
+            payload.tag=document.getElementById('message-push-tag').value.trim();
+            const badge=document.getElementById('message-push-badge').value.trim();
+            if(badge) { if(!Number.isInteger(Number(badge)) || Number(badge)<0) throw new Error('Badge doit être un entier positif ou nul.'); payload.badge=Number(badge); }
+            payload.image=document.getElementById('message-push-image').value.trim();
+            payload.scheduledAt=document.getElementById('message-push-scheduled-at').value.trim();
+          }
           const results=[];
           // Le backend Appwrite attend un userId (singulier) ou un topicId.
           // On envoie donc un message Appwrite distinct par utilisateur sélectionné.
