@@ -1147,11 +1147,6 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
     activeImagePage=null;
     if(!roomFrame||roomFrame.style.display!=='block')document.body.classList.remove('overlay-open');
   }
-  function closeImagePage(){
-    if(!activeImagePage)return;
-    activeImagePage.classList.remove('is-open');
-    activeImagePage=null;
-  }
   reservePage.querySelector('.reserve-back-button').addEventListener('click',function(){
     closeImagePage();
     if(location.hash==='#reserve')history.back();
