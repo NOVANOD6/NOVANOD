@@ -685,6 +685,51 @@ body.overlay-open #fusion-account-bar{display:none}
             btn.addEventListener('pointercancel', releasePress);
         });
     </script>
+
+<script type="module">
+import { Client, Push } from 'https://cdn.jsdelivr.net/npm/appwrite@29.0.0/+esm';
+const fusionPushClient=new Client().setEndpoint('https://fra.cloud.appwrite.io/v1').setProject('6ad4bd7b0036d37d3561');
+let fusionPush=null,fusionPushActive=false,fusionPushStarting=false;
+const fusionPushStatus=document.getElementById('fusion-push-status');
+const fusionNotificationList=document.getElementById('fusion-notification-list');
+function renderFusionPushHistory(){
+  if(!fusionNotificationList)return;
+  let items=[];try{items=JSON.parse(localStorage.getItem('novanod_push_history')||'[]');}catch{}
+  if(!items.length){fusionNotificationList.innerHTML='<p>Aucune notification reçue pour le moment.</p>';return;}
+  fusionNotificationList.replaceChildren();
+  items.forEach(item=>{const card=document.createElement('article');const title=document.createElement('strong');title.textContent=item.title||'Message NOVANOD';const body=document.createElement('p');body.textContent=item.body||'Vous avez reçu une notification.';const date=document.createElement('small');date.textContent=item.receivedAt?new Date(item.receivedAt).toLocaleString('fr-FR'):'';card.append(title,body,date);fusionNotificationList.append(card);});
+}
+async function startFusionPush(){
+  if(fusionPushActive||fusionPushStarting)return;fusionPushStarting=true;
+  try{
+    if(!('Notification' in window))throw new Error('Notifications non prises en charge par ce navigateur.');
+    const permission=await Notification.requestPermission();
+    if(permission!=='granted')throw new Error('Autorisation de notification refusée.');
+    let id=localStorage.getItem('novanod_push_client_id');
+    if(!id){id=crypto.randomUUID();localStorage.setItem('novanod_push_client_id',id);}
+    fusionPushClient.setPushClientId(id);fusionPush=new Push(fusionPushClient);
+    fusionPush.onOpen(()=>{if(fusionPushStatus)fusionPushStatus.textContent='Notifications push connectées.';});
+    fusionPush.onClose(()=>{fusionPushActive=false;if(fusionPushStatus)fusionPushStatus.textContent='Connexion interrompue.';});
+    fusionPush.onError(error=>{if(fusionPushStatus)fusionPushStatus.textContent='Erreur Push : '+(error?.message||error);});
+    await fusionPush.subscribe(message=>{
+      let payload={};try{payload=JSON.parse(message.data||'{}');}catch{payload={notification:{body:message.data||''}};}
+      const n=payload.notification||{},item={id:payload.messageId||crypto.randomUUID(),title:n.title||'Message NOVANOD',body:n.body||payload.body||payload.message||'Vous avez reçu une notification.',receivedAt:new Date().toISOString()};
+      let history=[];try{history=JSON.parse(localStorage.getItem('novanod_push_history')||'[]');}catch{}
+      if(!history.some(x=>x.id===item.id)){history.unshift(item);localStorage.setItem('novanod_push_history',JSON.stringify(history.slice(0,20)));}
+      renderFusionPushHistory();
+      if('Notification' in window&&Notification.permission==='granted')new Notification(item.title,{body:item.body});
+    });
+    fusionPushActive=true;if(fusionPushStatus)fusionPushStatus.textContent='Notifications push actives sur cet appareil.';
+  }catch(error){if(fusionPushStatus)fusionPushStatus.textContent='Notifications non connectées : '+(error?.message||error);try{fusionPush?.close();}catch{}fusionPush=null;}
+  finally{fusionPushStarting=false;}
+}
+async function stopFusionPush(){if(fusionPush){try{await fusionPush.close();}catch{}fusionPush=null;}fusionPushActive=false;}
+window.NOVANODFusionPush={start:startFusionPush,stop:stopFusionPush};
+document.getElementById('fusion-push-enable')?.addEventListener('click',startFusionPush);
+document.getElementById('fusion-push-toggle')?.addEventListener('change',event=>{if(!event.target.checked)stopFusionPush();});
+renderFusionPushHistory();
+</script>
+
 </body>
 </html>"></iframe>
 
