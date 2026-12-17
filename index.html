@@ -680,9 +680,45 @@
         margin-bottom: 0;
       }
     }
+  
+/* Barre supérieure NOVANOD : accès profil et menu global */
+#novanod-topbar{position:fixed;top:max(12px,env(safe-area-inset-top));left:0;right:0;z-index:1200;display:flex;align-items:center;justify-content:space-between;padding:0 18px;pointer-events:none}
+#novanod-topbar button{pointer-events:auto;min-height:48px;border:2px solid var(--red-primary);border-radius:28px;background:rgba(59,20,32,.96);color:#fffbd0;font:800 14px var(--font-body);padding:0 16px;box-shadow:0 3px 0 #1A070D;cursor:pointer}
+#novanod-topbar .top-menu-button{width:50px;padding:0;font-size:25px;line-height:1}
+#novanod-topbar .top-profile-button{display:flex;align-items:center;gap:8px}
+#novanod-menu-backdrop{position:fixed;inset:0;z-index:1300;background:rgba(20,3,8,.62);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility .18s ease}
+#novanod-menu-backdrop.open{opacity:1;visibility:visible;pointer-events:auto}
+#novanod-menu{position:absolute;right:12px;top:max(68px,calc(env(safe-area-inset-top) + 62px));width:min(310px,calc(100vw - 24px));max-height:calc(100dvh - 100px);overflow:auto;padding:16px;border:2px solid var(--red-primary);border-radius:18px;background:#fffbd0;color:#3b1420;box-shadow:0 10px 0 #1e0a0c}
+#novanod-menu h2{font:800 17px var(--font-heading);margin:0 0 12px}
+#novanod-menu button{display:block;width:100%;min-height:44px;margin:7px 0;border:1.5px solid #3b1420;border-radius:12px;background:#e64a38;color:white;font:800 12px var(--font-body);cursor:pointer}
+#novanod-menu button.menu-close{background:#3b1420}
+.account-panel{width:100%;padding:14px;margin:8px 0 14px;border:1px solid rgba(59,20,32,.2);border-radius:14px;background:rgba(255,255,255,.76);color:#3b1420;text-align:left}
+.account-panel h2{font:800 16px var(--font-heading);margin-bottom:8px}
+.account-panel p{font-size:12px;line-height:1.5;margin:5px 0}
+.account-panel .btn-3d{margin-top:10px}
+.account-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(59,20,32,.12);font-size:12px;font-weight:700}
+.account-option input{width:20px;height:20px;accent-color:var(--red-primary)}
+@media(max-width:420px){#novanod-topbar{padding:0 12px}#novanod-topbar button{min-height:44px;padding:0 12px;font-size:12px}}
+
   </style>
 </head>
 <body>
+
+  <nav id="novanod-topbar" aria-label="Navigation du compte">
+    <button type="button" class="top-profile-button" onclick="openNovaProfile()"><span aria-hidden="true">●</span><span>Profil</span></button>
+    <button type="button" class="top-menu-button" aria-label="Ouvrir le menu" aria-expanded="false" onclick="toggleNovaMenu()">☰</button>
+  </nav>
+  <div id="novanod-menu-backdrop" onclick="closeNovaMenu(event)" aria-hidden="true">
+    <aside id="novanod-menu" aria-label="Menu NOVANOD" onclick="event.stopPropagation()">
+      <h2>MENU NOVANOD</h2>
+      <button type="button" onclick="openNovaNotifications()">Notifications</button>
+      <button type="button" onclick="navigateTo('screen-settings');closeNovaMenu()">Paramètres</button>
+      <button type="button" onclick="navigateTo('screen-orders');closeNovaMenu()">Achats · effectué / en attente / en cours</button>
+      <button type="button" onclick="navigateTo('screen-wallet');closeNovaMenu()">Portefeuille</button>
+      <button type="button" class="menu-close" onclick="closeNovaMenu()">Fermer</button>
+    </aside>
+  </div>
+
 
   <!-- LOGO ROND TOUT EN HAUT CENTRÉ AVEC ?v=5 POUR FORCER LA MISE À JOUR -->
   <div class="top-brand-logo-container">
@@ -1083,6 +1119,35 @@
     </div>
 
 
+
+    <div id="screen-settings" class="view-screen">
+      <section class="account-panel">
+        <h2>Paramètres</h2>
+        <label class="account-option">Recevoir les notifications push <input id="setting-push" type="checkbox" checked></label>
+        <label class="account-option">Animations de l’interface <input id="setting-motion" type="checkbox" checked></label>
+        <p>Les autorisations de notifications du navigateur restent nécessaires pour recevoir les alertes.</p>
+      </section>
+      <button class="btn-3d btn-light" onclick="navigateBack()">Retour</button>
+    </div>
+    <div id="screen-orders" class="view-screen">
+      <section class="account-panel">
+        <h2>Mes achats</h2>
+        <p><strong>Effectués</strong> — Aucun achat confirmé pour le moment.</p>
+        <p><strong>En attente</strong> — Aucune commande en attente.</p>
+        <p><strong>En cours</strong> — Aucune commande en cours.</p>
+        <p>Les commandes apparaîtront ici dès qu’elles seront enregistrées sur votre compte.</p>
+      </section>
+      <button class="btn-3d btn-light" onclick="navigateBack()">Retour</button>
+    </div>
+    <div id="screen-wallet" class="view-screen">
+      <section class="account-panel">
+        <h2>Portefeuille</h2>
+        <p>Solde : <strong>0 FCFA</strong></p>
+        <p>Aucune opération enregistrée pour le moment.</p>
+      </section>
+      <button class="btn-3d btn-light" onclick="navigateBack()">Retour</button>
+    </div>
+
     <!-- ================= ÉCRAN 9 : ESPACE CONNECTÉ (PROFIL) ================= -->
     <div id="screen-profile" class="view-screen">
       <div class="welcome-text" style="margin-bottom: 15px;">
@@ -1301,6 +1366,37 @@
       } else {
         renderScreen('screen-home');
       }
+    });
+
+
+    function openNovaProfile(){
+      closeNovaMenu();
+      navigateTo('screen-profile');
+    }
+    function toggleNovaMenu(){
+      const panel=document.getElementById('novanod-menu-backdrop');
+      const button=document.querySelector('#novanod-topbar .top-menu-button');
+      const open=panel.classList.toggle('open');
+      panel.setAttribute('aria-hidden',String(!open));
+      button.setAttribute('aria-expanded',String(open));
+    }
+    function closeNovaMenu(event){
+      if(event && event.target!==event.currentTarget)return;
+      const panel=document.getElementById('novanod-menu-backdrop');
+      if(!panel)return;
+      panel.classList.remove('open');
+      panel.setAttribute('aria-hidden','true');
+      document.querySelector('#novanod-topbar .top-menu-button')?.setAttribute('aria-expanded','false');
+    }
+    function openNovaNotifications(){
+      closeNovaMenu();
+      navigateTo('screen-profile');
+      setTimeout(()=>document.getElementById('novanod-notifications')?.scrollIntoView({behavior:'smooth',block:'start'}),80);
+    }
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeNovaMenu();});
+    document.getElementById('setting-push')?.addEventListener('change',event=>{
+      if(!event.target.checked)window.NOVANODPush?.stop?.();
+      else showToast('Activez les notifications depuis votre espace Profil.');
     });
 
     function showToast(message) {
