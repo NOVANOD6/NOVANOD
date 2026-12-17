@@ -255,7 +255,7 @@ body.scene-c #scene-c-ui{
 #nods-room-direct{
   display:none;
   position:fixed;
-  z-index:999;
+  z-index:35;
   pointer-events:auto!important;
   cursor:pointer!important;
   touch-action:manipulation!important;
@@ -270,14 +270,18 @@ body.scene-c #scene-c-ui{
   text-align:center;
   user-select:none;
   font-family:'Space Grotesk',sans-serif;
+  transform:translateY(25%);
   transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;
 }
 body.scene-c #nods-room-direct{
   display:inline-flex;
 }
+body.overlay-open #nods-room-direct{
+  display:none!important;
+}
 #nods-room-direct:hover{filter:brightness(1.02)}
 #nods-room-direct:active,#nods-room-direct.is-pressed{
-  transform:translateY(4.5px)!important;
+  transform:translateY(calc(25% + 4.5px))!important;
   box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
 }
 #lore-image-page .lore-return-control.novanod-retour-btn{
@@ -886,8 +890,8 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
   const video=document.getElementById('nod-video');
   function goToPreviousPage(){
     if(activeImagePage){closeImagePage();if(location.hash==='#lore'||location.hash==='#reserve')history.back();return;}
-    if(roomFrame&&roomFrame.style.display==='block'){roomFrame.style.display='none';video.play().catch(()=>{});placeSceneCUI();return;}
-    if(secondScene){secondScene=false;document.body.classList.remove('scene-c');source.src='d.mp4';video.load();video.play().catch(()=>{});hotspot.hidden=false;placeHotspot();return;}
+    if(roomFrame&&roomFrame.style.display==='block'){roomFrame.style.display='none';document.body.classList.remove('overlay-open');video.play().catch(()=>{});placeSceneCUI();return;}
+    if(secondScene){secondScene=false;document.body.classList.remove('scene-c','overlay-open');source.src='d.mp4';video.load();video.play().catch(()=>{});hotspot.hidden=false;placeHotspot();return;}
     if(history.length>1)history.back();
   }
   let gestureStart=null;
@@ -1133,8 +1137,15 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
     lorePage.classList.remove('is-open');
     reservePage.classList.remove('is-open');
     activeImagePage=page;
+    document.body.classList.add('overlay-open');
     page.classList.add('is-open');
     history.pushState({novanodImagePage:true},'','#'+(page===lorePage?'lore':'reserve'));
+  }
+  function closeImagePage(){
+    if(!activeImagePage)return;
+    activeImagePage.classList.remove('is-open');
+    activeImagePage=null;
+    if(!roomFrame||roomFrame.style.display!=='block')document.body.classList.remove('overlay-open');
   }
   function closeImagePage(){
     if(!activeImagePage)return;
@@ -1170,8 +1181,8 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
   });
   window.addEventListener('popstate',()=>{
     if(activeImagePage){closeImagePage();return;}
-    if(roomFrame&&roomFrame.style.display==='block'){roomFrame.style.display='none';video.play().catch(()=>{});placeSceneCUI();return;}
-    if(secondScene){secondScene=false;document.body.classList.remove('scene-c');sceneCUI.hidden=true;source.src='d.mp4';video.load();video.play().catch(()=>{});hotspot.hidden=false;placeHotspot();}
+    if(roomFrame&&roomFrame.style.display==='block'){roomFrame.style.display='none';document.body.classList.remove('overlay-open');video.play().catch(()=>{});placeSceneCUI();return;}
+    if(secondScene){secondScene=false;document.body.classList.remove('scene-c','overlay-open');sceneCUI.hidden=true;source.src='d.mp4';video.load();video.play().catch(()=>{});hotspot.hidden=false;placeHotspot();}
   });
   window.addEventListener('keydown',event=>{
     if(event.key==='Escape')closeImagePage();
@@ -1196,6 +1207,7 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
         const closeRoom=function(event){
           if(event){event.preventDefault();event.stopPropagation();}
           roomFrame.style.display='none';
+          document.body.classList.remove('overlay-open');
           video.play().catch(function(){});
           placeSceneCUI();
           if(location.hash==='#room')history.back();
@@ -1209,13 +1221,14 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
   function openNodsRoom(e){
     if(e){e.preventDefault();e.stopPropagation();}
     video.pause();
+    document.body.classList.add('overlay-open');
     roomFrame.style.display='block';
     roomFrame.style.zIndex='1000';
     history.pushState({novanodRoom:true},'','#room');
     try{if(roomFrame.contentWindow)roomFrame.contentWindow.scrollTo(0,0);}catch(err){}
   }
   nodsRoomBtn.addEventListener('pointerdown',()=>nodsRoomBtn.classList.add('is-pressed'));
-  nodsRoomBtn.addEventListener('pointerup',e=>{nodsRoomBtn.classList.remove('is-pressed');if(e.pointerType==='touch')openNodsRoom(e);});
+  nodsRoomBtn.addEventListener('pointerup',()=>nodsRoomBtn.classList.remove('is-pressed'));
   nodsRoomBtn.addEventListener('pointerleave',()=>nodsRoomBtn.classList.remove('is-pressed'));
   nodsRoomBtn.addEventListener('pointercancel',()=>nodsRoomBtn.classList.remove('is-pressed'));
   nodsRoomBtn.addEventListener('click',openNodsRoom);
