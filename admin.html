@@ -1542,15 +1542,18 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
             <span id="message-selected-count" class="hint" style="margin:0">0 destinataire sélectionné</span>
           </div>
           <div id="message-users-list" class="user-list" style="max-height:260px"><div class="hint">Connecte-toi puis charge la liste des utilisateurs.</div></div>
-          <div class="admin-form-grid">
-            <div><label class="form-label" for="message-admin-user-id">User (administrateur connecté)</label><input id="message-admin-user-id" class="input-field" type="text" readonly placeholder="Chargement de l’utilisateur…"></div>
-            <div><label class="form-label" for="message-admin-target-id">Target (cible e-mail)</label><input id="message-admin-target-id" class="input-field" type="text" readonly placeholder="Chargement de la cible…"></div>
+          <div id="message-email-fields">
+            <div class="admin-note"><strong>Procédure Appwrite — E-mail.</strong> Appwrite utilise une cible e-mail active. Les champs CC/BCC ci-dessous attendent des identifiants de cibles Appwrite, pas des adresses libres.</div>
+            <div class="admin-form-grid">
+              <div><label class="form-label" for="message-admin-user-id">User (administrateur connecté)</label><input id="message-admin-user-id" class="input-field" type="text" readonly placeholder="Chargement de l’utilisateur…"></div>
+              <div><label class="form-label" for="message-admin-target-id">Target IDs (cibles e-mail)</label><input id="message-admin-target-id" class="input-field" type="text" readonly placeholder="Chargement de la cible…"></div>
+            </div>
+            <label class="form-label" for="message-admin-email">Adresse e-mail de l’administrateur</label>
+            <input id="message-admin-email" class="input-field" type="email" readonly placeholder="Chargement de l’adresse e-mail…">
+            <button id="btn-register-admin-email-target" class="admin-action" type="button">Actualiser / enregistrer ma cible e-mail</button>
+            <div class="admin-note">Cette procédure prépare les cibles e-mail des administrateurs. Les destinataires cochés sont également résolus en cibles e-mail Appwrite par le serveur.</div>
+            <div id="message-target-status" class="status-msg"></div>
           </div>
-          <label class="form-label" for="message-admin-email">Adresse e-mail de l’administrateur</label>
-          <input id="message-admin-email" class="input-field" type="email" readonly placeholder="Chargement de l’adresse e-mail…">
-          <button id="btn-register-admin-email-target" class="admin-action" type="button">Actualiser / enregistrer ma cible e-mail</button>
-          <div class="admin-note">User affiche uniquement l’administrateur connecté. Target affiche les deux cibles e-mail des administrateurs NOVANOD.</div>
-          <div id="message-target-status" class="status-msg"></div>
           <label class="form-label" for="message-topic-id">Topic Appwrite</label>
           <select id="message-topic-id" class="input-field">
             <option value="" selected>Utilisateurs cochés ci-dessus</option>
@@ -1559,15 +1562,29 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
             <option value="nova_clients">nova_clients — Notifications clients</option>
           </select>
           <div class="admin-note">Choisis un Topic ou laisse « Utilisateurs cochés ci-dessus » pour envoyer uniquement aux comptes sélectionnés. Pour Push, chaque appareil doit être enregistré et abonné au canal Push dans Appwrite.</div>
-          <div class="admin-form-grid">
-            <div><label class="form-label" for="message-cc-targets">CC Targets (facultatif)</label><input id="message-cc-targets" class="input-field" placeholder="Laisser vide"></div>
-            <div><label class="form-label" for="message-bcc-targets">BCC Targets (facultatif)</label><input id="message-bcc-targets" class="input-field" placeholder="Laisser vide"></div>
+          <div id="message-email-compose">
+            <div class="admin-form-grid">
+              <div><label class="form-label" for="message-cc-targets">CC — Target IDs (facultatif)</label><input id="message-cc-targets" class="input-field" placeholder="IDs de cibles Appwrite séparés par des virgules"></div>
+              <div><label class="form-label" for="message-bcc-targets">BCC — Target IDs (facultatif)</label><input id="message-bcc-targets" class="input-field" placeholder="IDs de cibles Appwrite séparés par des virgules"></div>
+            </div>
+            <label class="form-label" for="message-subject">Subject — Objet de l’e-mail *</label>
+            <input id="message-subject" class="input-field" placeholder="Objet de l’e-mail">
+            <label class="form-label" for="message-content">Content — Contenu de l’e-mail *</label>
+            <textarea id="message-content" class="input-field" placeholder="Texte ou HTML de l’e-mail"></textarea>
+            <label class="hint" style="display:flex;align-items:center;gap:8px"><input id="message-html-mode" type="checkbox"> HTML — cocher uniquement si Content contient du HTML</label>
           </div>
-          <label class="form-label" for="message-subject">Objet / titre</label>
-          <input id="message-subject" class="input-field" placeholder="Objet / titre">
-          <label class="form-label" for="message-content">Contenu du message</label>
-          <textarea id="message-content" class="input-field" placeholder="Contenu du message"></textarea>
-          <label class="hint" style="display:flex;align-items:center;gap:8px"><input id="message-html-mode" type="checkbox"> Mode HTML (à activer uniquement si le contenu contient des balises HTML)</label>
+          <div id="message-push-compose" hidden>
+            <div class="admin-note"><strong>Procédure Appwrite — Push.</strong> Appwrite attend un titre et un corps de notification. Ce formulaire n’utilise ni objet d’e-mail, ni CC/BCC, ni cible e-mail.</div>
+            <label class="form-label" for="message-push-title">Title — Titre de la notification *</label>
+            <input id="message-push-title" class="input-field" maxlength="100" placeholder="Titre affiché dans la notification">
+            <label class="form-label" for="message-push-body">Body — Texte de la notification *</label>
+            <textarea id="message-push-body" class="input-field" maxlength="1000" placeholder="Message affiché sur l’appareil"></textarea>
+            <div class="admin-note">Destinataires : comptes cochés (users) ou Topic Appwrite. Avec Appwrite Push, un envoi direct à un utilisateur connecté ne nécessite pas de cible e-mail ni de target Push. Les Topics nécessitent des abonnements Push configurés.</div>
+          </div>
+          <div id="message-sms-compose" hidden>
+            <label class="form-label" for="message-content-sms">Content — Contenu SMS *</label>
+            <textarea id="message-content-sms" class="input-field" maxlength="1600" placeholder="Texte du SMS"></textarea>
+          </div>
           <button id="btn-send-message" class="btn-3d">Envoyer via Appwrite Messaging</button>
           <div id="messaging-status" class="status-msg"></div>
           <div id="messaging-output" class="admin-output">Les réponses du service de messagerie apparaîtront ici.</div>
@@ -2797,15 +2814,24 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
       try {
         const channel=document.getElementById('message-channel').value;
         const topicId=document.getElementById('message-topic-id').value;
-        const subject=document.getElementById('message-subject').value.trim();
-        const content=document.getElementById('message-content').value.trim();
-        const html=document.getElementById('message-html-mode').checked;
+        const subject=channel==='push'
+          ? document.getElementById('message-push-title').value.trim()
+          : document.getElementById('message-subject').value.trim();
+        const content=channel==='push'
+          ? document.getElementById('message-push-body').value.trim()
+          : channel==='sms'
+            ? document.getElementById('message-content-sms').value.trim()
+            : document.getElementById('message-content').value.trim();
+        const html=channel==='email' && document.getElementById('message-html-mode').checked;
         const topicLabels={nova_admin:'administrateurs',nova_security:'sécurité',nova_clients:'clients'};
         const selectedUsers=getSelectedMessageUsers();
         const userIds=selectedUsers.map(user=>String(user.$id||user.id||user.userId||'')).filter(Boolean);
         if(!currentAdminUserId) throw new Error('Connecte-toi avec un compte administrateur.');
         if(!content) throw new Error('Le contenu du message est obligatoire.');
-        if(channel==='email' && !subject) throw new Error('L’objet de l’e-mail est obligatoire.');
+        if((channel==='email' || channel==='push') && !subject) throw new Error(channel==='push'?'Le titre de la notification Push est obligatoire.':'L’objet de l’e-mail est obligatoire.');
+        if(channel==='push' && subject.length>100) throw new Error('Le titre Push ne doit pas dépasser 100 caractères.');
+        if(channel==='push' && content.length>1000) throw new Error('Le corps Push ne doit pas dépasser 1000 caractères.');
+        if(channel==='sms' && content.length>1600) throw new Error('Le SMS ne doit pas dépasser 1600 caractères.');
         const useTopic=!!topicId;
         if(useTopic && !topicLabels[topicId]) throw new Error('Sélectionne un Topic NOVANOD valide.');
         if(!useTopic && !userIds.length) throw new Error('Sélectionne au moins un utilisateur ou un Topic.');
@@ -2848,10 +2874,17 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
         } finally { button.disabled=false; }
       } catch(e){setStatus(document.getElementById('messaging-status'),e.message,'error');}
     });
-    document.getElementById('message-channel')?.addEventListener('change', () => {
-      const emailMode = document.getElementById('message-channel').value === 'email';
-      document.getElementById('message-html-mode').disabled = !emailMode;
-    });
+    function updateMessagingComposer() {
+      const channel=document.getElementById('message-channel').value;
+      const email=channel==='email', push=channel==='push', sms=channel==='sms';
+      document.getElementById('message-email-fields').hidden=!email;
+      document.getElementById('message-email-compose').hidden=!email;
+      document.getElementById('message-push-compose').hidden=!push;
+      document.getElementById('message-sms-compose').hidden=!sms;
+      document.getElementById('message-html-mode').disabled=!email;
+    }
+    document.getElementById('message-channel')?.addEventListener('change', updateMessagingComposer);
+    updateMessagingComposer();
 
 
     let novaProgressTimer=null,novaProgressValue=0,novaProgressDepth=0,novaProgressPanel=null,novaProgressHideTimer=null;
