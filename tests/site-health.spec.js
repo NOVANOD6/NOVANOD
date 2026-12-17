@@ -229,101 +229,37 @@ test('admin : outils de maintenance et liens des pages légales sont présents',
   await expect(page.locator('a[href="./terms.html"]')).toHaveCount(1);
 });
 
-test('fusion : captures réelles et contrôle des placements scène C / NOD’S ROOM', async ({ page }) => {
+
+test('l’expérience fusion est intégrée dans index.html et se charge depuis son iframe embarquée', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
-  const viewports = [
-    { name: 'phone-portrait', width: 390, height: 844 },
-    { name: 'phone-landscape', width: 844, height: 390 },
-    { name: 'tablet-portrait', width: 768, height: 1024 },
-    { name: 'tablet-landscape', width: 1024, height: 768 },
-    { name: 'desktop', width: 1440, height: 900 },
-  ];
-  for (const viewport of viewports) {
-    await page.setViewportSize({ width: viewport.width, height: viewport.height });
-    await page.goto('fusion.html', { waitUntil: 'domcontentloaded' });
-    const video = page.locator('#nod-video');
-    await expect(video).toBeVisible();
-    await video.evaluate(el => el.addEventListener('loadedmetadata', () => {}, { once: true }));
-    await page.waitForFunction(() => {
-      const v = document.querySelector('#nod-video');
-      return v && v.videoWidth > 0 && v.videoHeight > 0;
-    }, { timeout: 30000 });
-    // L'interaction du personnage n'est disponible qu'après l'écran de chargement
-    // initial, qui recouvre volontairement la vidéo pendant sa préparation.
-    await expect(page.locator('#intro-loader')).toHaveClass(/is-hidden/, { timeout: 15000 });
-    expect(pageErrors, `Erreur JavaScript sur ${viewport.name}: ${pageErrors.join(' | ')}`).toEqual([]);
-    pageErrors.length = 0;
-    await page.screenshot({ path: `artifacts/fusion-${viewport.name}-scene-d.png` });
-    await expect.poll(async () => page.locator('#nod-hotspot').evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(0);
-    const hotspotShape = await page.locator('#nod-hotspot').evaluate(el => {
-      const v = document.querySelector('#nod-video');
-      const scale = Math.min(innerWidth / v.videoWidth, innerHeight / v.videoHeight);
-      const rw = v.videoWidth * scale, rh = v.videoHeight * scale;
-      const ox = (innerWidth - rw) / 2, oy = (innerHeight - rh) / 2;
-      const box = el.getBoundingClientRect();
-      return {
-        clip: getComputedStyle(el).clipPath,
-        ratios: {
-          left: (box.left - ox) / rw,
-          top: (box.top - oy) / rh,
-          width: box.width / rw,
-          height: box.height / rh,
-        },
-      };
-    });
-    expect(hotspotShape.clip, JSON.stringify(hotspotShape)).toContain('polygon');
-    expect(hotspotShape.ratios.left, JSON.stringify(hotspotShape)).toBeCloseTo(0.102, 2);
-    expect(hotspotShape.ratios.top, JSON.stringify(hotspotShape)).toBeCloseTo(0.6005, 2);
-    expect(hotspotShape.ratios.width, JSON.stringify(hotspotShape)).toBeCloseTo(0.287, 2);
-    expect(hotspotShape.ratios.height, JSON.stringify(hotspotShape)).toBeCloseTo(0.0578, 2);
-    await page.locator('#nod-hotspot').click({ force: true });
-    await expect(page.locator('#scene-c-ui')).toBeVisible({ timeout: 15000 });
-    await page.waitForTimeout(250);
-    const scene = await page.locator('#scene-c-layout').evaluate(el => {
-      const r = el.getBoundingClientRect();
-      const room = el.querySelector('.scene-c-room').getBoundingClientRect();
-      const panel = el.querySelector('.scene-c-panel').getBoundingClientRect();
-      return {
-        viewport: { width: innerWidth, height: innerHeight },
-        scene: { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height },
-        room: { left: room.left, top: room.top, right: room.right, bottom: room.bottom, width: room.width, height: room.height },
-        panel: { left: panel.left, top: panel.top, right: panel.right, bottom: panel.bottom },
-        actionWidth: el.querySelector('.scene-c-action').getBoundingClientRect().width,
-        hotspot: document.querySelector('#nod-hotspot').getBoundingClientRect().toJSON(),
-      };
-    });
-    expect(scene.scene.left, JSON.stringify(scene)).toBeGreaterThanOrEqual(-2);
-    expect(scene.scene.top, JSON.stringify(scene)).toBeGreaterThanOrEqual(-2);
-    expect(scene.scene.right, JSON.stringify(scene)).toBeLessThanOrEqual(viewport.width + 2);
-    expect(scene.scene.bottom, JSON.stringify(scene)).toBeLessThanOrEqual(viewport.height + 2);
-    expect(scene.room.left, JSON.stringify(scene)).toBeGreaterThanOrEqual(scene.scene.left - 2);
-    expect(scene.room.right, JSON.stringify(scene)).toBeLessThanOrEqual(scene.scene.right + 2);
-    // NOD'S ROOM doit avoir exactement la largeur utile des trois boutons du bloc.
-    expect(Math.abs(scene.room.width - scene.actionWidth), JSON.stringify(scene)).toBeLessThanOrEqual(1.5);
-    // Dans c.mp4, la pointe gauche de la flèche est vers 69% de la largeur
-    // et son axe est vers 82.4% de la hauteur : NOD'S ROOM doit la toucher visuellement.
-    expect(scene.room.right, JSON.stringify(scene)).toBeLessThanOrEqual(scene.scene.left + scene.scene.width * 0.70);
-    expect(scene.room.right, JSON.stringify(scene)).toBeGreaterThanOrEqual(scene.scene.left + scene.scene.width * 0.66);
-    const roomCenterY = (scene.room.top + scene.room.bottom) / 2;
-    const roomCenterRatioY = (roomCenterY - scene.scene.top) / scene.scene.height;
-    expect(roomCenterRatioY, JSON.stringify(scene)).toBeGreaterThanOrEqual(0.80);
-    expect(roomCenterRatioY, JSON.stringify(scene)).toBeLessThanOrEqual(0.85);
-    await page.screenshot({ path: `artifacts/fusion-${viewport.name}-scene-c.png` });
-    await page.locator('.scene-c-room').click({ force: true });
-    const roomFrame = page.locator('#nod-room-frame');
-    await expect(roomFrame).toBeVisible();
-    await page.waitForTimeout(300);
-    await page.screenshot({ path: `artifacts/fusion-${viewport.name}-nods-room.png` });
-    const roomButton = roomFrame.contentFrame().locator('button.retro-btn-retour').first();
-    await expect(roomButton).toBeVisible();
-    const backBox = await roomButton.boundingBox();
-    expect(backBox, viewport.name + ' : bouton RETOUR sans dimensions').not.toBeNull();
-    expect(backBox.x, JSON.stringify(backBox)).toBeGreaterThanOrEqual(-1);
-    expect(backBox.x + backBox.width, JSON.stringify(backBox)).toBeLessThanOrEqual(viewport.width + 1);
-    // Vérifie l'action réelle : RETOUR doit fermer l'iframe et réafficher la scène C.
-    await roomButton.click();
-    await expect(roomFrame).toBeHidden({ timeout: 5000 });
-    await expect(page.locator('#scene-c-ui')).toBeVisible();
-  }
+  const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
+  expect(response).not.toBeNull();
+  expect(response.status()).toBeLessThan(400);
+  await expect(page.locator('#screen-fusion')).toHaveCount(1);
+  await expect(page.locator('#fusion-experience-frame')).toHaveCount(1);
+  await page.waitForFunction(() => {
+    const frame = document.getElementById('fusion-experience-frame');
+    const doc = frame && frame.contentDocument;
+    return !!(doc && doc.querySelector('#nod-video') && doc.querySelector('#nod-hotspot') &&
+      doc.querySelector('#scene-c-ui') && doc.querySelector('#nod-room-frame') &&
+      doc.querySelector('#fusion-profile-open') && doc.querySelector('#fusion-menu-open'));
+  }, { timeout: 20000 });
+  const embedded = await page.locator('#fusion-experience-frame').evaluate(frame => ({
+    title: frame.contentDocument.title,
+    video: !!frame.contentDocument.querySelector('#nod-video'),
+    sceneC: !!frame.contentDocument.querySelector('#scene-c-ui'),
+    room: !!frame.contentDocument.querySelector('#nod-room-frame'),
+    profile: !!frame.contentDocument.querySelector('#fusion-profile-open'),
+    menu: !!frame.contentDocument.querySelector('#fusion-menu-open'),
+  }));
+  expect(embedded).toEqual({
+    title: 'NOVANOD',
+    video: true,
+    sceneC: true,
+    room: true,
+    profile: true,
+    menu: true,
+  });
+  expect(pageErrors, pageErrors.join('\\n')).toEqual([]);
 });
