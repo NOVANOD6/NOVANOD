@@ -232,10 +232,6 @@ body.scene-c #scene-c-ui{
 .novanod-nodsroom-btn:active,.novanod-nodsroom-btn.is-pressed{
   transform:translateY(calc(33.333% + 4.5px))!important;box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
 }
-.novanod-nodsroom-btn:hover{filter:brightness(1.02)}
-.novanod-nodsroom-btn:active,.novanod-nodsroom-btn.is-pressed{
-  transform:translateY(calc(-66.667% + 4.5px))!important;box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
-}
 .nodsroom-sub-top{font-size:2.2303cqw;font-weight:700;letter-spacing:.09em;line-height:1.15;color:#24090F;text-transform:uppercase}
 .nodsroom-title-main{font-size:4.0554cqw;font-weight:700;letter-spacing:.01em;line-height:1.15;color:#E43B46;text-transform:uppercase;margin:.4054cqw 0}
 .nodsroom-date-bottom{font-size:2.2303cqw;font-weight:700;letter-spacing:.09em;line-height:1.15;color:#24090F}
@@ -258,29 +254,8 @@ body.scene-c #scene-c-ui{
   top:75.2%;
   width:49.14%;
   transform:translateY(33.333%);
-  z-index:35!important;
+  z-index:50!important;
   pointer-events:auto!important;
-}
-@media (max-width:1024px) and (orientation:portrait){
-  .scene-c-room.novanod-nodsroom-btn{
-    position:fixed!important;
-    left:7.14%!important;
-    top:auto!important;
-    bottom:calc(max(18px,env(safe-area-inset-bottom)) + 28px)!important;
-    width:49.14%!important;
-    padding:9px 14px!important;
-    transform:translateY(33.333%)!important;
-    z-index:35!important;
-    pointer-events:auto!important;
-  }
-  .scene-c-room.novanod-nodsroom-btn:active,
-  .scene-c-room.novanod-nodsroom-btn.is-pressed{
-    transform:translateY(calc(33.333% + 4.5px))!important;
-    box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
-  }
-  .scene-c-room .nodsroom-sub-top,
-  .scene-c-room .nodsroom-date-bottom{font-size:clamp(9px,2.3vw,11px)!important}
-  .scene-c-room .nodsroom-title-main{font-size:clamp(15px,4vw,20px)!important;margin:2px 0!important}
 }
 @media (max-width:1024px) and (orientation:portrait){
   .scene-c-room.novanod-nodsroom-btn{
@@ -291,7 +266,7 @@ body.scene-c #scene-c-ui{
     width:49.14%!important;
     padding:2.0277cqw 3.6497cqw!important;
     transform:translateY(33.333%)!important;
-    z-index:35!important;
+    z-index:50!important;
     pointer-events:auto!important;
   }
   .scene-c-room.novanod-nodsroom-btn:active,
@@ -1221,7 +1196,9 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
     try{if(roomFrame.contentWindow)roomFrame.contentWindow.scrollTo(0,0);}catch(err){}
   }
   nodsRoomBtn.addEventListener('click',openNodsRoom);
-  nodsRoomBtn.addEventListener('touchend',openNodsRoom,{passive:false});
+  nodsRoomBtn.addEventListener('pointerup',function(e){
+    if(e.pointerType==='touch')openNodsRoom(e);
+  });
   hotspot.addEventListener('click',openSecondScene);
   video.addEventListener('loadedmetadata',placeHotspot);
   window.addEventListener('resize',placeHotspot,{passive:true});
