@@ -1184,11 +1184,13 @@ renderFusionPushHistory();
     roomFrame.hidden=false;
     roomFrame.removeAttribute('hidden');
     roomFrame.setAttribute('aria-hidden','false');
-    roomFrame.style.display='block';
-    roomFrame.style.visibility='visible';
-    roomFrame.style.opacity='1';
-    roomFrame.style.pointerEvents='auto';
-    roomFrame.style.zIndex='1000';
+    // Forcer toutes les dimensions et la visibilité : l'iframe doit recouvrir
+    // la vidéo dans le document fusion, y compris sur les navigateurs mobiles.
+    Object.assign(roomFrame.style,{
+      position:'fixed',inset:'0',width:'100vw',height:'100vh',
+      display:'block',visibility:'visible',opacity:'1',
+      pointerEvents:'auto',zIndex:'1000',border:'0'
+    });
 
     document.body.classList.add('overlay-open');
     video.pause();
@@ -1216,14 +1218,9 @@ renderFusionPushHistory();
   });
   nodsRoomBtn.addEventListener('pointerleave',()=>nodsRoomBtn.classList.remove('is-pressed'));
   nodsRoomBtn.addEventListener('pointercancel',()=>nodsRoomBtn.classList.remove('is-pressed'));
-  // Capture le clic avant tout autre gestionnaire et garde le bouton accessible au clavier.
-  // Délégation en capture : le clic reste traité même si un calque ou un autre
-  // gestionnaire tactile de la scène C intercepte la propagation sur le bouton.
-  document.addEventListener('click',function(event){
-    const target=event.target&&event.target.closest&&event.target.closest('#nods-room-direct');
-    if(!target)return;
-    openNodsRoom(event);
-  },true);
+  // Gestionnaire direct sur le vrai bouton : fiable au tactile et au clavier,
+  // sans dépendre de la délégation globale ni de la cible interne (span) du bouton.
+  nodsRoomBtn.addEventListener('click',openNodsRoom);
 
   hotspot.addEventListener('click',openSecondScene);
   video.addEventListener('loadedmetadata',placeHotspot);
