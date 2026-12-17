@@ -282,7 +282,7 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
     await page.waitForTimeout(250);
     const scene = await page.locator('#scene-c-layout').evaluate(el => {
       const r = el.getBoundingClientRect();
-      const room = el.querySelector('.scene-c-room').getBoundingClientRect();
+      const room = document.querySelector('#nods-room-direct').getBoundingClientRect();
       const panel = el.querySelector('.scene-c-panel').getBoundingClientRect();
       return {
         viewport: { width: innerWidth, height: innerHeight },
@@ -310,7 +310,7 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
     expect(roomCenterRatioY, JSON.stringify(scene)).toBeGreaterThanOrEqual(0.80);
     expect(roomCenterRatioY, JSON.stringify(scene)).toBeLessThanOrEqual(0.85);
     await page.screenshot({ path: `artifacts/fusion-${viewport.name}-scene-c.png` });
-    await page.locator('.scene-c-room').click({ force: true });
+    await page.locator('#nods-room-direct').click({ force: true });
     const roomFrame = page.locator('#nod-room-frame');
     await expect(roomFrame).toBeVisible();
     await page.waitForTimeout(300);
@@ -326,4 +326,20 @@ test('fusion : captures réelles et contrôle des placements scène C / NOD’S 
     await expect(roomFrame).toBeHidden({ timeout: 5000 });
     await expect(page.locator('#scene-c-ui')).toBeVisible();
   }
+});
+
+
+test('accueil : accès Profil et menu compte disponibles', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('#novanod-topbar .top-profile-button')).toBeVisible();
+  await expect(page.locator('#novanod-topbar .top-menu-button')).toBeVisible();
+  await page.locator('#novanod-topbar .top-menu-button').click();
+  await expect(page.locator('#novanod-menu-backdrop')).toHaveClass(/open/);
+  await expect(page.locator('#novanod-menu')).toContainText('Notifications');
+  await expect(page.locator('#novanod-menu')).toContainText('Portefeuille');
+  await page.locator('#novanod-menu button').filter({ hasText: 'Paramètres' }).click();
+  await expect(page.locator('#screen-settings')).toHaveClass(/active/);
+  await expect(page.locator('#screen-orders')).toHaveCount(1);
+  await expect(page.locator('#screen-wallet')).toHaveCount(1);
 });
