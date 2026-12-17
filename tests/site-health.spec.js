@@ -230,6 +230,40 @@ test('admin : outils de maintenance et liens des pages légales sont présents',
 });
 
 
+test('NOD’S ROOM : le clic ouvre réellement le panneau dans la fusion embarquée', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const fusionFrame = page.frameLocator('#fusion-experience-frame');
+  await expect(page.locator('#fusion-experience-frame')).toHaveCount(1);
+  await expect(fusionFrame.locator('#nods-room-direct')).toHaveCount(1);
+  await expect(fusionFrame.locator('#nod-room-frame')).toHaveCount(1);
+
+  // Simuler uniquement l’état visuel de la scène C, sans authentification
+  // ni action externe (achat, notification ou envoi de message).
+  await page.locator('#fusion-experience-frame').evaluate(frame => {
+    frame.contentDocument.body.classList.add('scene-c');
+    frame.contentDocument.body.classList.remove('overlay-open');
+  });
+
+  const roomFrame = fusionFrame.locator('#nod-room-frame');
+  await expect(fusionFrame.locator('#nods-room-direct')).toBeVisible();
+  await fusionFrame.locator('#nods-room-direct').click({ force: true });
+
+  await expect(roomFrame).toHaveAttribute('aria-hidden', 'false');
+  await expect(roomFrame).toHaveCSS('display', 'block');
+  await expect(roomFrame).toHaveCSS('visibility', 'visible');
+  const opened = await roomFrame.evaluate(frame => ({
+    width: frame.getBoundingClientRect().width,
+    height: frame.getBoundingClientRect().height,
+    pointerEvents: getComputedStyle(frame).pointerEvents,
+    zIndex: getComputedStyle(frame).zIndex,
+  }));
+  expect(opened.width).toBeGreaterThan(0);
+  expect(opened.height).toBeGreaterThan(0);
+  expect(opened.pointerEvents).toBe('auto');
+  expect(Number(opened.zIndex)).toBeGreaterThanOrEqual(1000);
+  await expect(fusionFrame.locator('body')).toHaveClass(/overlay-open/);
+});
+
 test('l’expérience fusion est intégrée dans index.html et se charge depuis son iframe embarquée', async ({ page }) => {
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
