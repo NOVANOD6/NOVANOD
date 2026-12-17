@@ -992,25 +992,36 @@ body.overlay-open #nods-room-direct{
 
   function openNodsRoom(e){
     if(e){e.preventDefault();e.stopPropagation();}
-    if(!secondScene)return;
-    // Réouverture robuste : un état overlay résiduel ne doit jamais bloquer NOD'S ROOM.
-    if(roomFrame.style.display==='block')return;
+    // Le bouton n'existe visuellement qu'en scène C : ne pas dépendre du booléen
+    // secondScene, qui pouvait désynchroniser le clic de l'état CSS affiché.
+    if(!roomFrame || !nodsRoomBtn || !document.body.classList.contains('scene-c'))return;
+    if(roomFrame.style.display==='block' && roomFrame.getAttribute('aria-hidden')==='false')return;
     if(activeImagePage)closeImagePage();
-    document.body.classList.remove('overlay-open');
-    video.pause();
-    document.body.classList.add('overlay-open');
+
+    // Afficher explicitement l'iframe, y compris si un ancien état hidden subsiste.
+    roomFrame.hidden=false;
+    roomFrame.removeAttribute('hidden');
+    roomFrame.setAttribute('aria-hidden','false');
     roomFrame.style.display='block';
     roomFrame.style.visibility='visible';
+    roomFrame.style.opacity='1';
     roomFrame.style.pointerEvents='auto';
     roomFrame.style.zIndex='1000';
-    roomFrame.setAttribute('aria-hidden','false');
-    history.pushState({novanodRoom:true},'','#room');
-    try{
-      if(roomFrame.contentWindow){
-        roomFrame.contentWindow.scrollTo(0,0);
-        roomFrame.contentWindow.focus();
-      }
-    }catch(err){}
+
+    document.body.classList.add('overlay-open');
+    video.pause();
+    if(location.hash!=='#room')history.pushState({novanodRoom:true},'','#room');
+
+    const focusRoom=()=>{
+      try{
+        if(roomFrame.contentWindow){
+          roomFrame.contentWindow.scrollTo(0,0);
+          roomFrame.contentWindow.focus();
+        }
+      }catch(err){}
+    };
+    if(roomFrame.contentDocument && roomFrame.contentDocument.readyState==='complete')focusRoom();
+    else roomFrame.addEventListener('load',focusRoom,{once:true});
   }
 
   nodsRoomBtn.addEventListener('pointerdown',e=>{
@@ -1023,7 +1034,8 @@ body.overlay-open #nods-room-direct{
   });
   nodsRoomBtn.addEventListener('pointerleave',()=>nodsRoomBtn.classList.remove('is-pressed'));
   nodsRoomBtn.addEventListener('pointercancel',()=>nodsRoomBtn.classList.remove('is-pressed'));
-  nodsRoomBtn.addEventListener('click',openNodsRoom,true);
+  // Capture le clic avant tout autre gestionnaire et garde le bouton accessible au clavier.
+  nodsRoomBtn.addEventListener('click',openNodsRoom,{capture:true});
 
   hotspot.addEventListener('click',openSecondScene);
   video.addEventListener('loadedmetadata',placeHotspot);
