@@ -214,11 +214,11 @@ body.scene-c #scene-c-ui{
 /* Boutons NOVANOD : règles visuelles reprises du code HTML fourni.
    Seuls leurs points d'ancrage conservent les emplacements existants. */
 /* Design repris à l'identique de Bouton_POP_UP_NOD_S_ROOM.html (couleurs, bordure visible,
-   relief), remis à l'échelle (176px/350px de référence, soit le gabarit de l'ancien bouton)
+   relief), remis à l'échelle (54.86% pour la même largeur que le cadre des 3 boutons)
    et en cqw pour suivre la même échelle vidéo que le reste de l'interface. */
 .novanod-nodsroom-btn{
   background-color:#F7F2E4;border:2px solid #1E0A0C;border-radius:8px;
-  box-shadow:0 3.5px 0 #1E0A0C,0 5px 0 #F7F2E4;width:50.2857cqw;padding:2.0277cqw 3.6497cqw;
+  box-shadow:0 3.5px 0 #1E0A0C,0 5px 0 #F7F2E4;width:54.86%;padding:2.0277cqw 3.6497cqw;
   display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;cursor:pointer;user-select:none;touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
@@ -227,7 +227,7 @@ body.scene-c #scene-c-ui{
 }
 .novanod-nodsroom-btn:hover{filter:brightness(1.02)}
 .novanod-nodsroom-btn:active,.novanod-nodsroom-btn.is-pressed{
-  transform:translateY(calc(33.333% + 4.5px))!important;box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
+  transform:translateY(calc(-66.667% + 4.5px))!important;box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
 }
 .nodsroom-sub-top{font-size:2.2303cqw;font-weight:700;letter-spacing:.09em;line-height:1.15;color:#24090F;text-transform:uppercase}
 .nodsroom-title-main{font-size:4.0554cqw;font-weight:700;letter-spacing:.01em;line-height:1.15;color:#E43B46;text-transform:uppercase;margin:.4054cqw 0}
@@ -244,23 +244,23 @@ body.scene-c #scene-c-ui{
 .novanod-retour-btn:active,.novanod-retour-btn.is-pressed{
   transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
 }
-/* Ancrages uniquement : dimensions et style des boutons inchangés. */
-.scene-c-room.novanod-nodsroom-btn{position:absolute;left:7.14%;top:75.2%;transform:translateY(33.333%)}
+/* Ancrages uniquement : remonté de 2/3 de sa hauteur et même largeur que le cadre des 3 boutons. */
+.scene-c-room.novanod-nodsroom-btn{position:absolute;left:7.14%;top:75.2%;width:54.86%!important;transform:translateY(-66.667%)}
 @media (max-width:1024px) and (orientation:portrait){
   .scene-c-room.novanod-nodsroom-btn{
     position:fixed!important;
     left:max(18px,7.14vw)!important;
     top:auto!important;
     bottom:calc(max(18px,env(safe-area-inset-bottom)) + 28px)!important;
-    width:clamp(165px,44vw,220px)!important;
+    width:54.86%!important;
     padding:9px 14px!important;
-    transform:none!important;
+    transform:translateY(-66.667%)!important;
     z-index:35!important;
     pointer-events:auto!important;
   }
   .scene-c-room.novanod-nodsroom-btn:active,
   .scene-c-room.novanod-nodsroom-btn.is-pressed{
-    transform:translateY(4.5px)!important;
+    transform:translateY(calc(-66.667% + 4.5px))!important;
     box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
   }
   .scene-c-room .nodsroom-sub-top,
@@ -279,11 +279,11 @@ body.scene-c #scene-c-ui{
 #nod-room-frame{display:none;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;margin:0;padding:0;z-index:20;background:#4D1A27}
 
 
-/* Pages LORE et RESERVE : visuel complet sur tous les formats. */
+/* Pages LORE et RESERVE : visuel complet sur tous les formats. (z-index > iframe NOD'S ROOM) */
 .image-page{
   display:flex;align-items:center;justify-content:center;
   position:fixed;inset:0;width:100vw;height:100dvh;min-height:100dvh;
-  z-index:40;overflow:hidden;background:var(--image-edge-color,#4D1A27);
+  z-index:60;overflow:hidden;background:var(--image-edge-color,#4D1A27);
   opacity:0;visibility:hidden;pointer-events:none;
   transform:translateY(5px);
   transition:opacity 170ms ease,transform 170ms ease,visibility 0s linear 170ms;
@@ -577,7 +577,7 @@ body.scene-c #scene-c-ui{
 
 @media (orientation:portrait){#lore-image-page .lore-back-button{padding:14px 34px!important;font-size:14px!important;min-height:62px;min-width:180px}}
 
-/* Correctifs finaux : boutons réellement cliquables et RETOUR plus grand, centré. */
+/* Correctifs finaux : boutons réellement cliquables et RETOUR (LORE) remonté de 3 fois sa hauteur. */
 .scene-c-room.novanod-nodsroom-btn{
   z-index:30!important;pointer-events:auto!important;cursor:pointer!important;
   touch-action:manipulation!important;
@@ -586,7 +586,7 @@ body.scene-c #scene-c-ui{
 #lore-image-page .lore-return-control.novanod-retour-btn{
   position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
   bottom:calc(max(18px,env(safe-area-inset-bottom)) + 12px)!important;
-  translate:0 0!important;transform:translate(-50%,-33.333%)!important;
+  translate:0 0!important;transform:translate(-50%,-300%)!important;
   width:clamp(210px,30vw,300px)!important;min-width:210px!important;
   min-height:62px!important;padding:16px 38px!important;
   font-size:16px!important;letter-spacing:.08em!important;
@@ -595,7 +595,7 @@ body.scene-c #scene-c-ui{
 }
 #lore-image-page .lore-return-control.novanod-retour-btn:active,
 #lore-image-page .lore-return-control.novanod-retour-btn.is-pressed{
-  transform:translate(-50%,calc(-33.333% + 4.5px))!important;
+  transform:translate(-50%,calc(-300% + 4.5px))!important;
   box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
 }
 @media(max-width:600px){
@@ -768,15 +768,15 @@ body.scene-c #scene-c-ui{
         }
     
 html,body{width:100%;min-height:100%;margin:0;background:#4D1A27;overflow-x:hidden}
-body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
+body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;display:flex;flex-direction:column}
 .top-badge{min-width:220px!important;padding:12px 24px!important}
-.room-main{margin-top:clamp(20px,4vh,40px)!important;margin-bottom:auto!important;padding:10px 0!important;gap:20px!important}
-.copy-en{font-size:clamp(19px,2.8vw,22px)!important;line-height:1.5!important;max-width:390px!important}
+.room-main{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:clamp(20px,4vh,40px)!important;margin-bottom:0!important;padding:10px 0 clamp(48px,10vh,96px)!important;gap:20px!important}
+.copy-en{font-size:clamp(22px,3.2vw,26px)!important;line-height:1.5!important;max-width:390px!important}
 .room-action-btn{min-height:48px;padding:13px 20px!important;font-size:13px!important;line-height:1.2!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;touch-action:manipulation}
-.room-actions{gap:18px!important;padding-top:6px!important}.room-actions>div{width:100%;gap:12px!important}.room-actions>div>.room-action-btn{flex:1 1 0;width:50%;min-width:0;min-height:58px;padding:14px 10px!important;font-size:clamp(11px,1.7vw,14px)!important;display:flex;align-items:center;justify-content:center;text-align:center}
+.room-actions{margin-top:auto!important;gap:18px!important;padding-top:6px!important}.room-actions>div{width:100%;gap:12px!important}.room-actions>div>.room-action-btn{flex:1 1 0;width:50%;min-width:0;min-height:58px;padding:14px 10px!important;font-size:clamp(11px,1.7vw,14px)!important;display:flex;align-items:center;justify-content:center;text-align:center}
 .room-actions>.retro-btn-retour.room-action-btn{width:100%;min-width:0;min-height:58px;display:flex;align-items:center;justify-content:center}
-@media (orientation:landscape) and (max-height:600px){body.room-page{padding-top:8px!important;gap:8px}.room-main{gap:10px!important;padding:4px 0!important}.copy-en{font-size:16px!important}.room-action-btn{min-height:40px;padding:8px 10px!important;font-size:11px!important}.top-badge{padding:7px 18px!important;min-width:190px!important}.top-badge h1{font-size:17px!important}}
-@media (min-width:1025px){.room-action-btn{min-height:54px;padding:15px 26px!important;font-size:15px!important}.copy-en{font-size:21px!important}.top-badge{min-width:250px!important;padding:14px 28px!important}.top-badge h1{font-size:24px!important}}
+@media (orientation:landscape) and (max-height:600px){body.room-page{padding-top:8px!important;gap:8px}.room-main{gap:10px!important;padding:4px 0 clamp(16px,5vh,36px)!important}.copy-en{font-size:18px!important}.room-action-btn{min-height:40px;padding:8px 10px!important;font-size:11px!important}.top-badge{padding:7px 18px!important;min-width:190px!important}.top-badge h1{font-size:17px!important}}
+@media (min-width:1025px){.room-action-btn{min-height:54px;padding:15px 26px!important;font-size:15px!important}.copy-en{font-size:25px!important}.top-badge{min-width:250px!important;padding:14px 28px!important}.top-badge h1{font-size:24px!important}}
 </style>
 </head>
 <body class=&quot;room-page flex flex-col items-center justify-start min-h-screen px-4&quot;>
@@ -938,22 +938,14 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
     loaderContainer.setAttribute('aria-valuenow','0');
     loaderRafId=requestAnimationFrame(trackLoaderProgress);
   }
-  // Lancement immédiat : ne plus dépendre de l'événement 'load' de la fenêtre,
-  // qui pouvait rester bloqué en attendant des ressources externes (ex. l'iframe
-  // NOD'S ROOM cachée et son CDN Tailwind), empêchant la page suivante de s'afficher.
   restartLoading();
   barWrapper.addEventListener('click',restartLoading);
   function markVideoReady(){
     introVideoReady=true;
     hideIntroLoaderWhenReady();
   }
-  // Si la vidéo est déjà prête au moment où ce script s'exécute, l'événement
-  // 'canplay' a pu se déclencher avant qu'on l'écoute : on rattrape ce cas.
   if(video.readyState>=3)markVideoReady();
   else video.addEventListener('canplay',markVideoReady,{once:true});
-  // Filet de sécurité : si la vidéo met trop de temps (réseau lent, fichier
-  // indisponible, etc.), on affiche quand même la page suivante plutôt que de
-  // rester bloqué indéfiniment sur l'écran de chargement.
   setTimeout(function(){if(!introVideoReady)markVideoReady();},6000);
 
   // Zone interactive calculée dans l'image affichée, sans déformer la vidéo.
@@ -1031,7 +1023,6 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
     hotspot.hidden=true;
     sceneCUI.hidden=false;
     history.pushState({novanodSceneC:true},'','#scene-c');
-    // Une seule balise vidéo : la première scène est remplacée, jamais superposée.
     source.src='c.mp4';
     video.loop=true;
     video.pause();
@@ -1046,7 +1037,6 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
 
   const lorePage=document.getElementById('lore-image-page');
   const reservePage=document.getElementById('reserve-image-page');
-  // Chaque visuel fournit sa propre couleur de remplissage à partir de ses pixels de bord.
   function applyImageEdgeColor(page){
     const img=page.querySelector('img');
     const sample=()=>{
@@ -1058,7 +1048,6 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
         ctx.drawImage(img,0,0,128,128);
         const data=ctx.getImageData(0,0,128,128).data;
         const channels=[[],[],[]];
-        // Échantillonnage des quatre bords, sans laisser les coins dominer la mesure.
         for(let p=4;p<124;p++){
           for(const [x,y] of [[p,1],[p,126],[1,p],[126,p]]){
             const i=(y*128+x)*4;
@@ -1076,7 +1065,6 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
     };
     if(img.complete)sample();else img.addEventListener('load',sample,{once:true});
   }
-  // Chemin relatif d'abord, puis URL brute GitHub si l'hébergement ne sert pas le fichier.
   const loreImage=lorePage.querySelector('img');
   loreImage.addEventListener('error',function retryLoreImage(){
     if(this.dataset.rawFallback==='1')return;
@@ -1087,7 +1075,6 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
   applyImageEdgeColor(reservePage);
   let activeImagePage=null;
   const loreBackButton=lorePage.querySelector('.lore-return-control');
-  // Action et retour tactile restaurés comme dans la version précédente.
   let lorePressReleaseTimer;
   const releaseLorePress=()=>{
     clearTimeout(lorePressReleaseTimer);
@@ -1125,7 +1112,6 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
     closeImagePage();
     if(location.hash==='#reserve')history.back();
   });
-  // Garantit que le calque des deux boutons reste au-dessus de l'image sur mobile et desktop.
   const reserveActions=reservePage.querySelector('.reserve-image-actions');
   reserveActions.style.display='flex';
   reserveActions.style.zIndex='100';
@@ -1137,8 +1123,6 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px}
     button.addEventListener('pointerleave',release);
     button.addEventListener('pointercancel',release);
   });
-  // Les boutons de la scène C utilisent tous le même bouton HTML natif
-  // et le même retour tactile : aucun bouton virtuel ou calque de substitution.
   document.querySelectorAll('.scene-c-action, .scene-c-room').forEach(button=>{
     const release=()=>button.classList.remove('is-pressed');
     button.addEventListener('pointerdown',()=>button.classList.add('is-pressed'));
