@@ -244,16 +244,25 @@ body.scene-c #scene-c-ui{
 .novanod-retour-btn:active,.novanod-retour-btn.is-pressed{
   transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
 }
-/* Ancrages uniquement : remonté de 2/3 de sa hauteur et même largeur que le cadre des 3 boutons. */
-.scene-c-room.novanod-nodsroom-btn{position:absolute;left:7.14%;top:75.2%;width:54.86%!important;transform:translateY(-66.667%)}
+/* Ancrages uniquement : remonté de 2/3 de sa hauteur et parfaitement aligné avec le cadre des 3 boutons. */
+.scene-c-room.novanod-nodsroom-btn{
+  position:absolute!important;
+  left:7.14%!important;
+  top:75.2%!important;
+  bottom:auto!important;
+  width:54.86%!important;
+  transform:translateY(-66.667%)!important;
+  z-index:35!important;
+  pointer-events:auto!important;
+}
 @media (max-width:1024px) and (orientation:portrait){
   .scene-c-room.novanod-nodsroom-btn{
-    position:fixed!important;
-    left:max(18px,7.14vw)!important;
-    top:auto!important;
-    bottom:calc(max(18px,env(safe-area-inset-bottom)) + 28px)!important;
+    position:absolute!important;
+    left:7.14%!important;
+    top:75.2%!important;
+    bottom:auto!important;
     width:54.86%!important;
-    padding:9px 14px!important;
+    padding:2.0277cqw 3.6497cqw!important;
     transform:translateY(-66.667%)!important;
     z-index:35!important;
     pointer-events:auto!important;
@@ -264,8 +273,8 @@ body.scene-c #scene-c-ui{
     box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
   }
   .scene-c-room .nodsroom-sub-top,
-  .scene-c-room .nodsroom-date-bottom{font-size:clamp(9px,2.3vw,11px)!important}
-  .scene-c-room .nodsroom-title-main{font-size:clamp(15px,4vw,20px)!important;margin:2px 0!important}
+  .scene-c-room .nodsroom-date-bottom{font-size:2.2303cqw!important}
+  .scene-c-room .nodsroom-title-main{font-size:4.0554cqw!important;margin:.4054cqw 0!important}
 }
 #lore-image-page .lore-return-control.novanod-retour-btn{
   position:fixed!important;left:50%!important;translate:-50% 0;
@@ -577,16 +586,16 @@ body.scene-c #scene-c-ui{
 
 @media (orientation:portrait){#lore-image-page .lore-back-button{padding:14px 34px!important;font-size:14px!important;min-height:62px;min-width:180px}}
 
-/* Correctifs finaux : boutons réellement cliquables et RETOUR (LORE) remonté de 3 fois sa hauteur. */
+/* Correctifs finaux : boutons réellement cliquables et RETOUR (LORE) descendu d'1/2 hauteur. */
 .scene-c-room.novanod-nodsroom-btn{
-  z-index:30!important;pointer-events:auto!important;cursor:pointer!important;
+  z-index:35!important;pointer-events:auto!important;cursor:pointer!important;
   touch-action:manipulation!important;
   -webkit-tap-highlight-color:transparent;
 }
 #lore-image-page .lore-return-control.novanod-retour-btn{
   position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
   bottom:calc(max(18px,env(safe-area-inset-bottom)) + 12px)!important;
-  translate:0 0!important;transform:translate(-50%,-300%)!important;
+  translate:0 0!important;transform:translate(-50%,-250%)!important;
   width:clamp(210px,30vw,300px)!important;min-width:210px!important;
   min-height:62px!important;padding:16px 38px!important;
   font-size:16px!important;letter-spacing:.08em!important;
@@ -595,7 +604,7 @@ body.scene-c #scene-c-ui{
 }
 #lore-image-page .lore-return-control.novanod-retour-btn:active,
 #lore-image-page .lore-return-control.novanod-retour-btn.is-pressed{
-  transform:translate(-50%,calc(-300% + 4.5px))!important;
+  transform:translate(-50%,calc(-250% + 4.5px))!important;
   box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
 }
 @media(max-width:600px){
@@ -1166,13 +1175,16 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
     }catch(error){}
   });
   const nodsRoomBtn=document.querySelector('.scene-c-room');
-  nodsRoomBtn.addEventListener('click',function(){
+  function openNodsRoom(e){
+    if(e){e.preventDefault();e.stopPropagation();}
     video.pause();
     roomFrame.style.display='block';
     roomFrame.style.zIndex='45';
     history.pushState({novanodRoom:true},'','#room');
     try{if(roomFrame.contentWindow)roomFrame.contentWindow.scrollTo(0,0);}catch(err){}
-  });
+  }
+  nodsRoomBtn.addEventListener('click',openNodsRoom);
+  nodsRoomBtn.addEventListener('touchend',openNodsRoom,{passive:false});
   hotspot.addEventListener('click',openSecondScene);
   video.addEventListener('loadedmetadata',placeHotspot);
   window.addEventListener('resize',placeHotspot,{passive:true});
