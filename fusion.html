@@ -65,8 +65,7 @@ body.scene-c #nod-video{
   body.scene-c #nod-video{width:100vw;height:100dvh}
 }
 
-/* Téléphones et tablettes en portrait : fonds bord à bord sur les quatre côtés.
-   Le mode cover remplit l'écran ; un léger recadrage peut être nécessaire selon le ratio du média. */
+/* Téléphones et tablettes en portrait : fonds bord à bord sur les quatre côtés. */
 @media (max-width:1024px) and (orientation:portrait){
   html,body{width:100vw;height:100dvh}
   #nod-video,body.scene-c #nod-video{
@@ -99,9 +98,9 @@ body.scene-c #nod-video{
   }
 }
 
-/* Écran de chargement : image originale du dépôt + barre du code fourni. */
+/* Écran de chargement : image originale du dépôt + barre de 3s. */
 #intro-loader{
-  position:fixed;inset:0;z-index:100;display:flex;
+  position:fixed;inset:0;z-index:2000;display:flex;
   align-items:center;justify-content:center;padding:16px;
   background-color:#FAF7D2;
   background-image:url("loarding.png");
@@ -152,7 +151,7 @@ body.scene-c #nod-video{
 
 /* Interface de la scène C : positions reprises du visuel final (350 × 626). */
 #scene-c-ui{
-  position:fixed;inset:0;z-index:12;display:block;
+  position:fixed;inset:0;z-index:20;display:block;
   pointer-events:none;overflow:hidden;
   opacity:0;visibility:hidden;
   transition:opacity 160ms ease,visibility 0s linear 160ms;
@@ -175,19 +174,12 @@ body.scene-c #scene-c-ui{
   position:absolute;inset:0;width:100%;height:100%;
   overflow:visible;pointer-events:none;z-index:0;
 }
-/* Reprise des dimensions et styles du fichier NOVANOD - UI Buttons (2).html.
-   Les unités cqw gardent les mesures originales proportionnelles à la vidéo (350px de référence). */
 .scene-c-bubble-content{
-  position:absolute;z-index:1;left:0;top:0;
-  width:89.583%;height:86.5%;top:1.6%;box-sizing:border-box;
+  position:absolute;z-index:1;left:0;top:1.6%;
+  width:89.583%;height:86.5%;box-sizing:border-box;
   padding:0 3.1429cqw;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5cqw;
   pointer-events:none;
-}
-/* Les trois boutons sont empilés ensemble à l'intérieur du même cadre rouge. */
-.scene-c-bubble-content{
-  padding-top:0;
-  gap:3.5cqw;
 }
 .scene-c-episodes{
   position:relative!important;left:auto!important;top:auto!important;
@@ -210,52 +202,16 @@ body.scene-c #scene-c-ui{
   box-shadow:0 6.5px 0 #1E0A0C,0 8.5px 0 #F9F4E8;
   filter:brightness(1.04);
 }
-.scene-c-action:active{
+.scene-c-action:active,.scene-c-action.is-pressed{
   transform:translateY(4px);
   box-shadow:0 1px 0 #1E0A0C,0 3px 0 #F9F4E8;
 }
-/* Boutons NOVANOD : règles visuelles reprises du code HTML fourni.
-   Seuls leurs points d'ancrage conservent les emplacements existants. */
-/* Design repris à l'identique de Bouton_POP_UP_NOD_S_ROOM.html (couleurs, bordure visible,
-   relief), remis à l'échelle (54.86% pour la même largeur que le cadre des 3 boutons)
-   et en cqw pour suivre la même échelle vidéo que le reste de l'interface. */
-.novanod-nodsroom-btn{
-  background-color:#F7F2E4;border:2px solid #1E0A0C;border-radius:8px;
-  box-shadow:0 3.5px 0 #1E0A0C,0 5px 0 #F7F2E4;width:49.14%;padding:2.0277cqw 3.6497cqw;
-  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;cursor:pointer;user-select:none;touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
-  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;
-  font-family:'Space Grotesk',sans-serif;
-}
-.novanod-nodsroom-btn:hover{filter:brightness(1.02)}
-.novanod-nodsroom-btn:active,.novanod-nodsroom-btn.is-pressed{
-  transform:translateY(calc(33.333% + 4.5px))!important;box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
-}
-.nodsroom-sub-top{font-size:2.2303cqw;font-weight:700;letter-spacing:.09em;line-height:1.15;color:#24090F;text-transform:uppercase}
-.nodsroom-title-main{font-size:4.0554cqw;font-weight:700;letter-spacing:.01em;line-height:1.15;color:#E43B46;text-transform:uppercase;margin:.4054cqw 0}
-.nodsroom-date-bottom{font-size:2.2303cqw;font-weight:700;letter-spacing:.09em;line-height:1.15;color:#24090F}
-.novanod-retour-btn{
-  background-color:#3C121D;color:#F9F4E8;border:2px solid #F9F4E8;border-radius:9.5px;
-  box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8;padding:10px 26px;
-  font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;
-  letter-spacing:.06em;text-transform:uppercase;line-height:1;
-  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
-  touch-action:manipulation;
-  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;
-}
-.novanod-retour-btn:active,.novanod-retour-btn.is-pressed{
-  transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
-}
-#lore-image-page .lore-return-control.novanod-retour-btn{
-  position:fixed!important;left:50%!important;translate:-50% 0;
-  bottom:calc(max(24px,env(safe-area-inset-bottom)) + 72px)!important;z-index:10000!important;
-}
-/* Correctifs finaux : boutons réellement cliquables et RETOUR (LORE) descendu d'1/2 hauteur. */
+
+/* Bouton NOD'S ROOM direct au premier plan, aligné avec le bas du cadre des 3 boutons */
 #nods-room-direct{
   display:none;
   position:fixed;
-  z-index:35;
+  z-index:50;
   pointer-events:auto!important;
   cursor:pointer!important;
   touch-action:manipulation!important;
@@ -264,6 +220,7 @@ body.scene-c #scene-c-ui{
   border:2px solid #1E0A0C;
   border-radius:8px;
   box-shadow:0 3.5px 0 #1E0A0C,0 5px 0 #F7F2E4;
+  padding:8px 14px;
   flex-direction:column;
   align-items:center;
   justify-content:center;
@@ -273,38 +230,64 @@ body.scene-c #scene-c-ui{
   transform:translateY(25%);
   transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;
 }
-body.scene-c #nods-room-direct{
-  display:inline-flex;
+body.scene-c:not(.overlay-open) #nods-room-direct{
+  display:inline-flex!important;
 }
 body.overlay-open #nods-room-direct{
   display:none!important;
+  pointer-events:none!important;
 }
 #nods-room-direct:hover{filter:brightness(1.02)}
 #nods-room-direct:active,#nods-room-direct.is-pressed{
   transform:translateY(calc(25% + 4.5px))!important;
   box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F7F2E4!important;
 }
-#lore-image-page .lore-return-control.novanod-retour-btn{
-  position:fixed!important;left:50%!important;translate:-50% 0;
-  bottom:calc(max(24px,env(safe-area-inset-bottom)) + 72px)!important;z-index:10000!important;
+.nodsroom-sub-top{font-size:clamp(8px,2.2vw,11px);font-weight:700;letter-spacing:.09em;line-height:1.15;color:#24090F;text-transform:uppercase}
+.nodsroom-title-main{font-size:clamp(14px,3.8vw,20px);font-weight:700;letter-spacing:.01em;line-height:1.15;color:#E43B46;text-transform:uppercase;margin:2px 0}
+.nodsroom-date-bottom{font-size:clamp(8px,2.2vw,11px);font-weight:700;letter-spacing:.09em;line-height:1.15;color:#24090F}
+
+.novanod-retour-btn{
+  box-sizing:border-box;
+  background-color:#3C121D!important;
+  color:#F9F4E8!important;
+  border:2px solid #F9F4E8!important;
+  border-radius:9.5px!important;
+  box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8!important;
+  padding:10px 24px!important;
+  font-family:'Space Grotesk',sans-serif!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  letter-spacing:.06em!important;
+  text-transform:uppercase!important;
+  line-height:1!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:0!important;
+  width:auto!important;
+  max-width:calc(100vw - 24px)!important;
+  white-space:nowrap!important;
+  cursor:pointer!important;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease!important;
 }
-@media(orientation:landscape){
-  #lore-image-page .lore-return-control.novanod-retour-btn{bottom:calc(max(24px,env(safe-area-inset-bottom)) + 9px)!important}
+.novanod-retour-btn:active,.novanod-retour-btn.is-pressed{
+  transform:translateY(4.5px);box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
 }
 
 /* Page source utilisée sans réécriture, dans son propre document. */
-#nod-room-frame{display:none;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;margin:0;padding:0;z-index:20;background:#4D1A27}
+#nod-room-frame{display:none;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;border:0;margin:0;padding:0;z-index:1000;background:#4D1A27}
 
-
-/* Pages LORE et RESERVE : visuel complet sur tous les formats. (z-index > iframe NOD'S ROOM) */
+/* Pages LORE et RESERVE : visuel complet au-dessus de l'iframe NOD'S ROOM. */
 .image-page{
   display:flex;align-items:center;justify-content:center;
   position:fixed;inset:0;width:100vw;height:100dvh;min-height:100dvh;
-  z-index:60;overflow:hidden;background:var(--image-edge-color,#4D1A27);
+  z-index:1100;overflow:hidden;background:var(--image-edge-color,#4D1A27);
   opacity:0;visibility:hidden;pointer-events:none;
   transform:translateY(5px);
   will-change:opacity,transform;
-  transition:opacity 160ms ease,transform 160ms ease,visibility 0s linear 160ms;
+  transition:opacity 170ms ease,transform 170ms ease,visibility 0s linear 170ms;
 }
 .image-page.is-open{
   opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);
@@ -320,71 +303,44 @@ body.overlay-open #nods-room-direct{
   object-fit:contain;object-position:center center;
   background:var(--image-edge-color,#4D1A27);
 }
-/* LORE : bandeau réservé en bas (actif en mode cover comme en mode contain, grâce à la
-   spécificité de l'ID) pour que le bouton RETOUR n'empiète plus jamais sur l'image. */
 #lore-image-page{align-items:flex-start!important}
 #lore-image-page img{
   height:calc(100dvh - clamp(95px,15vh,130px))!important;
   max-height:calc(100dvh - clamp(95px,15vh,130px))!important;
 }
-/* Nouveau bouton RETOUR LORE : contrôle indépendant, toujours au premier plan. */
-#lore-image-page .lore-return-control{
-  position:fixed!important;left:50%!important;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 72px)!important;
-  top:auto!important;transform:translateX(-50%)!important;
-  z-index:10000!important;display:inline-flex!important;
-  align-items:center!important;justify-content:center!important;
-  min-width:150px;min-height:36px;padding:6px 26px!important;
-  box-sizing:border-box;border:2px solid #F9F4E8!important;border-radius:10px!important;
-  background-color:#361019!important;color:#F9F4E8!important;
-  box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8!important;
-  font-family:'Space Grotesk',sans-serif!important;font-size:12px!important;
-  font-weight:700!important;letter-spacing:.06em!important;
-  line-height:1!important;text-transform:uppercase!important;
-  white-space:nowrap;cursor:pointer;pointer-events:auto!important;
-  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
-  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease!important;
+
+/* Bouton RETOUR (LORE) : remonté de 3× puis descendu d'1/2 hauteur (-250%) */
+#lore-image-page .lore-return-control.novanod-retour-btn{
+  position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
+  bottom:calc(max(18px,env(safe-area-inset-bottom)) + 12px)!important;
+  translate:0 0!important;transform:translate(-50%,-250%)!important;
+  width:clamp(210px,30vw,300px)!important;min-width:210px!important;
+  min-height:62px!important;padding:16px 38px!important;
+  font-size:16px!important;letter-spacing:.08em!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  z-index:10001!important;pointer-events:auto!important;
 }
-@media (orientation:landscape){
-  #lore-image-page .lore-return-control{
-    bottom:calc(max(24px,env(safe-area-inset-bottom)) + 9px)!important;
-  }
-}
-#lore-image-page .lore-return-control:active,
-#lore-image-page .lore-return-control.is-pressed{
-  transform:translate(-50%,4px)!important;
+#lore-image-page .lore-return-control.novanod-retour-btn:active,
+#lore-image-page .lore-return-control.novanod-retour-btn.is-pressed{
+  transform:translate(-50%,calc(-250% + 4.5px))!important;
   box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
 }
-/* En portrait, le bouton RETOUR garde strictement le même appui que le paysage. */
-@media (orientation:portrait){
-  #lore-image-page .lore-return-control:active,
-  #lore-image-page .lore-return-control.is-pressed{
-    transform:translate(-50%,4px)!important;
-    box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
+@media(max-width:600px){
+  #lore-image-page .lore-return-control.novanod-retour-btn{
+    width:min(76vw,280px)!important;min-width:210px!important;
+    min-height:60px!important;padding:15px 30px!important;font-size:15px!important;
+  }
+}
+@media (orientation:landscape),(min-width:1025px){
+  #lore-image-page .lore-return-control.novanod-retour-btn{
+    width:clamp(105px,15vw,150px)!important;min-width:105px!important;
+    min-height:31px!important;padding:8px 19px!important;
+    font-size:8px!important;letter-spacing:.08em!important;
+    border-width:1px!important;border-radius:5px!important;
+    box-shadow:0 2.5px 0 #1E0A0C,0 3.5px 0 #F9F4E8!important;
   }
 }
 
-/* Bouton RETOUR sur le visuel LORE : dimensions calculées sur l'image réellement affichée. */
-#lore-image-page .retro-btn-retour{
-  position:absolute!important;z-index:50;display:flex;align-items:center;justify-content:center;
-  left:50%;top:0;transform:translate(-50%,-50%);
-  box-sizing:border-box;width:auto;min-height:48px;
-  padding:13px 24px;
-  border:2px solid #F9F4E8;border-radius:8px;
-  background:#36121A;color:#F9F4E8;
-  box-shadow:0 4.5px 0 #1E0A0C,0 6.5px 0 #F9F4E8;
-  font-family:'Space Grotesk',sans-serif;
-  font-size:12px;font-weight:700;
-  letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
-  line-height:1.2;text-align:center;
-  cursor:pointer;touch-action:manipulation;pointer-events:auto!important;
-  -webkit-tap-highlight-color:transparent;
-  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease;
-}
-#lore-image-page .retro-btn-retour:active,
-#lore-image-page .retro-btn-retour.is-pressed{
-  transform:translate(-50%,calc(-50% + 4.5px));
-  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
-}
 /* Deux boutons visibles au premier plan sur l'image tik.png. */
 #reserve-image-page .reserve-image-actions{
   position:fixed!important;left:50%!important;bottom:clamp(65px,12vh,105px)!important;
@@ -414,71 +370,6 @@ body.overlay-open #nods-room-direct{
   transform:translateY(4.5px);
   box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8;
 }
-@media (max-height:500px){
-  #reserve-image-page .reserve-image-actions{
-    bottom:clamp(30px,8vh,48px)!important;
-    width:min(94vw,620px)!important;
-    gap:clamp(8px,2vw,16px)!important;
-  }
-  #reserve-image-page .reserve-image-actions button{
-    padding:7px clamp(12px,3vw,18px);
-    font-size:clamp(9px,1.8vw,11px);
-  }
-}
-/* En paysage, y compris sur téléphone : boutons côte à côte. */
-@media (orientation:landscape) and (max-height:500px){
-  #reserve-image-page .reserve-image-actions{
-    flex-direction:row!important;justify-content:center!important;
-    bottom:clamp(30px,8vh,48px)!important;
-    width:min(94vw,620px)!important;
-  }
-}
-/* Adaptation distincte des boutons selon l'orientation et la taille d'écran. */
-@media (min-width:601px) and (max-width:1024px) and (orientation:portrait){
-  #reserve-image-page .reserve-image-actions{
-    bottom:clamp(65px,11vh,105px)!important;
-    width:min(76vw,380px)!important;
-    gap:clamp(10px,1.8vh,16px)!important;
-  }
-  #reserve-image-page .reserve-image-actions button{
-    font-size:clamp(11px,1.5vw,14px);
-    padding:clamp(9px,1.5vh,12px) clamp(18px,3vw,26px);
-  }
-}
-@media (orientation:landscape) and (min-width:601px) and (min-height:501px){
-  #reserve-image-page .reserve-image-actions{
-    bottom:clamp(44px,9vh,82px)!important;
-    width:min(90vw,620px)!important;
-    flex-direction:row!important;justify-content:center!important;
-    gap:clamp(10px,2vw,22px)!important;
-  }
-  #reserve-image-page .reserve-image-actions button{
-    font-size:clamp(10px,1.15vw,13px);
-    padding:clamp(7px,1.2vh,10px) clamp(14px,2vw,22px);
-  }
-}
-@media (min-width:1025px) and (orientation:landscape){
-  #reserve-image-page .reserve-image-actions{
-    bottom:clamp(54px,8vh,88px)!important;
-    width:min(72vw,700px)!important;
-    flex-direction:row!important;justify-content:center!important;
-    gap:clamp(16px,2vw,28px)!important;
-  }
-  #reserve-image-page .reserve-image-actions button{
-    font-size:clamp(12px,.9vw,14px);
-    padding:10px 22px;
-  }
-}
-@media (max-width:360px){
-  #reserve-image-page .reserve-image-actions{width:94vw!important}
-  #reserve-image-page .reserve-image-actions button{
-    font-size:10px;letter-spacing:.035em;padding:8px 12px;
-  }
-}
-
-
-/* Correctif prioritaire : les deux actions restent sur une seule ligne
-   sur tout écran en orientation horizontale (téléphone, tablette et PC). */
 @media (orientation:landscape){
   #reserve-image-page .reserve-image-actions{
     display:flex!important;
@@ -508,46 +399,6 @@ body.overlay-open #nods-room-direct{
     box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F9F4E8!important;
   }
 }
-
-/* Bouton RETOUR NOVANOD : style source + adaptation téléphone, tablette et PC. */
-.novanod-retour-btn{
-  box-sizing:border-box;
-  background-color:#3C121D!important;
-  color:#F9F4E8!important;
-  border:2px solid #F9F4E8!important;
-  border-radius:9.5px!important;
-  box-shadow:0 5px 0 #1E0A0C,0 7px 0 #F9F4E8!important;
-  padding:10px 24px!important;
-  font-family:'Space Grotesk',sans-serif!important;
-  font-size:11px!important;
-  font-weight:700!important;
-  letter-spacing:.06em!important;
-  text-transform:uppercase!important;
-  line-height:1!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  min-height:0!important;
-  width:auto!important;
-  max-width:calc(100vw - 24px)!important;
-  white-space:nowrap!important;
-  cursor:pointer!important;
-  touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
-  transition:transform .08s cubic-bezier(.22,1,.36,1),box-shadow .08s ease!important;
-}
-/* Pression : conserver le point d'ancrage centré du bouton LORE. */
-#lore-image-page .novanod-retour-btn:active,
-#lore-image-page .novanod-retour-btn.is-pressed{
-  transform:translate(-50%,calc(-50% + 4.5px))!important;
-  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
-}
-#reserve-image-page .novanod-retour-btn:active,
-#reserve-image-page .novanod-retour-btn.is-pressed{
-  transform:translateY(4.5px)!important;
-  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
-}
-/* Téléphones portrait */
 @media (max-width:600px) and (orientation:portrait){
   .novanod-retour-btn{
     padding:9px clamp(17px,5vw,24px)!important;
@@ -555,7 +406,6 @@ body.overlay-open #nods-room-direct{
     border-radius:9px!important;
   }
 }
-/* Téléphones paysage */
 @media (max-width:900px) and (orientation:landscape){
   .novanod-retour-btn{
     padding:8px clamp(16px,3vw,22px)!important;
@@ -563,13 +413,7 @@ body.overlay-open #nods-room-direct{
     border-radius:8.5px!important;
     box-shadow:0 4px 0 #1E0A0C,0 5.5px 0 #F9F4E8!important;
   }
-  #lore-image-page .novanod-retour-btn:active,
-  #lore-image-page .novanod-retour-btn.is-pressed{
-    transform:translate(-50%,calc(-50% + 4px))!important;
-    box-shadow:0 1px 0 #1E0A0C,0 2px 0 #F9F4E8!important;
-  }
 }
-/* Tablettes portrait */
 @media (min-width:601px) and (max-width:1024px) and (orientation:portrait){
   .novanod-retour-btn{
     padding:10px 25px!important;
@@ -577,62 +421,18 @@ body.overlay-open #nods-room-direct{
     border-radius:10px!important;
   }
 }
-/* Tablettes paysage */
 @media (min-width:901px) and (max-width:1366px) and (orientation:landscape){
   .novanod-retour-btn{
     padding:9px 24px!important;
     font-size:11px!important;
   }
 }
-/* PC */
 @media (min-width:1367px){
   .novanod-retour-btn{
     padding:10px 26px!important;
     font-size:12px!important;
   }
 }
-
-
-@media (orientation:portrait){#lore-image-page .lore-back-button{padding:14px 34px!important;font-size:14px!important;min-height:62px;min-width:180px}}
-
-/* Correctifs finaux : boutons réellement cliquables et RETOUR (LORE) descendu d'1/2 hauteur. */
-.scene-c-room.novanod-nodsroom-btn{
-  z-index:35!important;pointer-events:auto!important;cursor:pointer!important;
-  touch-action:manipulation!important;
-  -webkit-tap-highlight-color:transparent;
-}
-#lore-image-page .lore-return-control.novanod-retour-btn{
-  position:fixed!important;left:50%!important;right:auto!important;top:auto!important;
-  bottom:calc(max(18px,env(safe-area-inset-bottom)) + 12px)!important;
-  translate:0 0!important;transform:translate(-50%,-250%)!important;
-  width:clamp(210px,30vw,300px)!important;min-width:210px!important;
-  min-height:62px!important;padding:16px 38px!important;
-  font-size:16px!important;letter-spacing:.08em!important;
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  z-index:10001!important;pointer-events:auto!important;
-}
-#lore-image-page .lore-return-control.novanod-retour-btn:active,
-#lore-image-page .lore-return-control.novanod-retour-btn.is-pressed{
-  transform:translate(-50%,calc(-250% + 4.5px))!important;
-  box-shadow:0 1px 0 #1E0A0C,0 2.5px 0 #F9F4E8!important;
-}
-@media(max-width:600px){
-  #lore-image-page .lore-return-control.novanod-retour-btn{
-    width:min(76vw,280px)!important;min-width:210px!important;
-    min-height:60px!important;padding:15px 30px!important;font-size:15px!important;
-  }
-}
-/* Version horizontale (paysage) et PC : bouton RETOUR (LORE) à moitié hauteur/largeur. */
-@media (orientation:landscape),(min-width:1025px){
-  #lore-image-page .lore-return-control.novanod-retour-btn{
-    width:clamp(105px,15vw,150px)!important;min-width:105px!important;
-    min-height:31px!important;padding:8px 19px!important;
-    font-size:8px!important;letter-spacing:.08em!important;
-    border-width:1px!important;border-radius:5px!important;
-    box-shadow:0 2.5px 0 #1E0A0C,0 3.5px 0 #F9F4E8!important;
-  }
-}
-
 </style>
 </head>
 <body>
@@ -640,6 +440,7 @@ body.overlay-open #nods-room-direct{
 <video id="nod-video" autoplay muted loop playsinline preload="auto">
   <source id="nod-source" src="d.mp4" type="video/mp4">
 </video>
+
 <div id="intro-loader" role="status">
   <main id="loader-container" title="Cliquer pour relancer l'animation de chargement (3s)" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="LOADING._.">
     <h1 class="loading-label">LOADING._.</h1>
@@ -659,7 +460,9 @@ body.overlay-open #nods-room-direct{
     </div>
   </main>
 </div>
+
 <button id="nod-hotspot" type="button" aria-label="Continuer"></button>
+
 <div id="scene-c-ui" aria-label="Navigation de la scène C" hidden>
   <div id="scene-c-layout">
     <div class="scene-c-panel">
@@ -677,17 +480,18 @@ body.overlay-open #nods-room-direct{
   </div>
 </div>
 
-<button id="nods-room-direct" type="button" class="tactile-btn" aria-label="Open NOD’S ROOM">
+<!-- Bouton NOD'S ROOM autonome au premier plan, aligné avec le bas du cadre -->
+<button id="nods-room-direct" type="button" aria-label="Open NOD’S ROOM">
   <span class="nodsroom-sub-top">POP UP</span>
   <span class="nodsroom-title-main">NOD’S ROOM</span>
   <span class="nodsroom-date-bottom">29/12/26</span>
 </button>
 
-
 <div id="lore-image-page" class="image-page" aria-label="Lore The Story">
   <img src="https://novanod6.github.io/NOVANOD/imep.png" alt="Lore — The Story">
   <button type="button" class="lore-return-control novanod-retour-btn tactile-btn" aria-label="Fermer LORE et revenir à la scène C">RETOUR</button>
 </div>
+
 <div id="reserve-image-page" class="image-page" aria-label="Réservation">
   <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Réservation">
   <div class="reserve-image-actions" aria-label="Actions de réservation">
@@ -702,13 +506,10 @@ body.overlay-open #nods-room-direct{
     <meta charset=&quot;UTF-8&quot;>
     <meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
     <title>POP UP NOD'S ROOM — NOVANOD™</title>
-    <!-- Chargement de Tailwind CSS -->
     <script src=&quot;https://cdn.tailwindcss.com&quot;></script>
-    <!-- Polices Google Fonts -->
     <link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
     <link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin>
     <link href=&quot;https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;family=Playfair+Display:ital,wght@0,600;1,500;1,600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
-
     <style>
         :root {
             --bg-plum: #4D1A27;
@@ -719,11 +520,7 @@ body.overlay-open #nods-room-direct{
             --red-main: #E43B46;
             --coral-copy: #DF665B;
         }
-
-        * {
-            box-sizing: border-box;
-        }
-
+        * { box-sizing: border-box; }
         body {
             background-color: var(--bg-plum);
             color: var(--cream-border);
@@ -733,16 +530,12 @@ body.overlay-open #nods-room-direct{
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
-
-        /* Badge supérieur &quot;POP UP / NOD'S ROOM&quot; */
         .top-badge {
             background-color: var(--pink-card);
             border: 2px solid var(--cream-border);
             border-radius: 8px;
             box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream-border);
         }
-
-        /* Boutons corail-rouge compacts avec relief sombre et liseré crème inférieur */
         .retro-btn-red {
             background-color: var(--red-main);
             border: 2px solid var(--cream-border);
@@ -753,14 +546,10 @@ body.overlay-open #nods-room-direct{
             cursor: pointer;
             touch-action: manipulation;
         }
-
-        .retro-btn-red:active,
-        .retro-btn-red.is-pressed {
+        .retro-btn-red:active, .retro-btn-red.is-pressed {
             transform: translateY(4.5px);
             box-shadow: 0 1px 0 var(--shadow-dark), 0 2.5px 0 var(--cream-border);
         }
-
-        /* Bouton RETOUR prune foncé avec relief sombre et liseré crème inférieur */
         .retro-btn-retour {
             background-color: var(--bg-plum-deep);
             border: 2px solid var(--cream-border);
@@ -771,110 +560,57 @@ body.overlay-open #nods-room-direct{
             cursor: pointer;
             touch-action: manipulation;
         }
-
-        .retro-btn-retour:active,
-        .retro-btn-retour.is-pressed {
+        .retro-btn-retour:active, .retro-btn-retour.is-pressed {
             transform: translateY(4.5px);
             box-shadow: 0 1px 0 var(--shadow-dark), 0 2.5px 0 var(--cream-border);
         }
-
-        .copy-en {
-            color: var(--cream-border);
-        }
-
-        .copy-fr {
-            color: var(--coral-copy);
-        }
-    
-html,body{width:100%;min-height:100%;margin:0;background:#4D1A27;overflow-x:hidden}
-body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;display:flex;flex-direction:column}
-.top-badge{min-width:220px!important;padding:12px 24px!important}
-.room-main{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:clamp(20px,4vh,40px)!important;margin-bottom:0!important;padding:10px 0 clamp(48px,10vh,96px)!important;gap:20px!important}
-.copy-en{font-size:clamp(22px,3.2vw,26px)!important;line-height:1.5!important;max-width:390px!important}
-.room-action-btn{min-height:48px;padding:13px 20px!important;font-size:13px!important;line-height:1.2!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;touch-action:manipulation}
-.room-actions{margin-top:auto!important;gap:18px!important;padding-top:6px!important}.room-actions>div{width:100%;gap:12px!important}.room-actions>div>.room-action-btn{flex:1 1 0;width:50%;min-width:0;min-height:58px;padding:14px 10px!important;font-size:clamp(11px,1.7vw,14px)!important;display:flex;align-items:center;justify-content:center;text-align:center}
-.room-actions>.retro-btn-retour.room-action-btn{width:100%;min-width:0;min-height:58px;display:flex;align-items:center;justify-content:center}
-@media (orientation:landscape) and (max-height:600px){body.room-page{padding-top:8px!important;gap:8px}.room-main{gap:10px!important;padding:4px 0 clamp(16px,5vh,36px)!important}.copy-en{font-size:18px!important}.room-action-btn{min-height:40px;padding:8px 10px!important;font-size:11px!important}.top-badge{padding:7px 18px!important;min-width:190px!important}.top-badge h1{font-size:17px!important}}
-@media (min-width:1025px){.room-action-btn{min-height:54px;padding:15px 26px!important;font-size:15px!important}.copy-en{font-size:25px!important}.top-badge{min-width:250px!important;padding:14px 28px!important}.top-badge h1{font-size:24px!important}}
-</style>
+        .copy-en { color: var(--cream-border); }
+        html,body{width:100%;min-height:100%;margin:0;background:#4D1A27;overflow-x:hidden}
+        body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;display:flex;flex-direction:column}
+        .top-badge{min-width:220px!important;padding:12px 24px!important}
+        .room-main{flex:1;display:flex;flex-direction:column;justify-content:flex-start;margin-top:clamp(20px,4vh,40px)!important;margin-bottom:0!important;padding:10px 0 clamp(48px,10vh,96px)!important;gap:20px!important}
+        .copy-en{font-size:clamp(22px,3.2vw,26px)!important;line-height:1.5!important;max-width:390px!important}
+        .room-action-btn{min-height:48px;padding:13px 20px!important;font-size:13px!important;line-height:1.2!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;touch-action:manipulation}
+        .room-actions{margin-top:auto!important;gap:18px!important;padding-top:6px!important}
+        .room-actions>div{width:100%;gap:12px!important}
+        .room-actions>div>.room-action-btn{flex:1 1 0;width:50%;min-width:0;min-height:58px;padding:14px 10px!important;font-size:clamp(11px,1.7vw,14px)!important;display:flex;align-items:center;justify-content:center;text-align:center}
+        .room-actions>.retro-btn-retour.room-action-btn{width:100%;min-width:0;min-height:58px;display:flex;align-items:center;justify-content:center}
+        @media (orientation:landscape) and (max-height:600px){body.room-page{padding-top:8px!important;gap:8px}.room-main{gap:10px!important;padding:4px 0 clamp(16px,5vh,36px)!important}.copy-en{font-size:18px!important}.room-action-btn{min-height:40px;padding:8px 10px!important;font-size:11px!important}.top-badge{padding:7px 18px!important;min-width:190px!important}.top-badge h1{font-size:17px!important}}
+        @media (min-width:1025px){.room-action-btn{min-height:54px;padding:15px 26px!important;font-size:15px!important}.copy-en{font-size:25px!important}.top-badge{min-width:250px!important;padding:14px 28px!important}.top-badge h1{font-size:24px!important}}
+    </style>
 </head>
 <body class=&quot;room-page flex flex-col items-center justify-start min-h-screen px-4&quot;>
-
-
-    <!-- BADGE SUPÉRIEUR -->
     <header class=&quot;w-full flex flex-col items-center mt-2&quot;>
         <div class=&quot;top-badge px-6 py-3 flex flex-col items-center justify-center text-center min-w-[168px]&quot;>
-            <span class=&quot;text-[10px] font-bold tracking-[0.14em] text-[#1E0A0C] uppercase leading-none&quot;>
-                POP UP
-            </span>
-            <h1 class=&quot;text-[21px] font-bold tracking-tight text-[#E43B46] uppercase leading-tight mt-0.5&quot;>
-                NOD’S ROOM
-            </h1>
+            <span class=&quot;text-[10px] font-bold tracking-[0.14em] text-[#1E0A0C] uppercase leading-none&quot;>POP UP</span>
+            <h1 class=&quot;text-[21px] font-bold tracking-tight text-[#E43B46] uppercase leading-tight mt-0.5&quot;>NOD’S ROOM</h1>
         </div>
     </header>
-
-    <!-- CONTENU PRINCIPAL : TEXTES BILINGUES &amp; BOUTONS VISUELS -->
     <main class=&quot;room-main w-full max-w-[420px] flex flex-col items-center text-center my-auto py-5 gap-6&quot;>
-
-        <!-- Texte anglais -->
         <section aria-label=&quot;English description&quot; class=&quot;copy-en text-[16px] leading-[1.5] font-normal px-2 max-w-[360px]&quot;>
             <p>
                 Discover <strong class=&quot;font-bold text-[#F9F4E8]&quot;>NOVANOD</strong>, a utopia where everyone exists as they are. Lock in <strong class=&quot;font-bold text-[#F9F4E8]&quot;>December 29</strong> and dive straight into <strong class=&quot;font-bold text-[#F9F4E8]&quot;>NOD's room.</strong>
             </p>
         </section>
-
-        <!-- BOUTONS VISUELS AVEC ANIMATION DE PRESSION -->
         <section aria-label=&quot;Actions&quot; class=&quot;room-actions w-full flex flex-col items-center gap-5 pt-2&quot;>
-            <!-- Rangée 1 : RESERVE + DISCOVER POP UP MAP -->
             <div class=&quot;w-full flex items-center justify-center gap-3&quot;>
-                <button
-                    type=&quot;button&quot;
-                    class=&quot;retro-btn-red room-action-btn px-5 py-3 text-[12px] font-bold tracking-wider uppercase&quot;>
-                    RESERVE
-                </button>
-
-                <button
-                    type=&quot;button&quot;
-                    class=&quot;retro-btn-red room-action-btn px-5 py-3 text-[12px] font-bold tracking-wider uppercase&quot;>
-                    DISCOVER POP UP MAP
-                </button>
+                <button type=&quot;button&quot; id=&quot;nod-room-reserve&quot; class=&quot;retro-btn-red room-action-btn px-5 py-3 text-[12px] font-bold tracking-wider uppercase&quot;>RESERVE</button>
+                <button type=&quot;button&quot; class=&quot;retro-btn-red room-action-btn px-5 py-3 text-[12px] font-bold tracking-wider uppercase&quot;>DISCOVER POP UP MAP</button>
             </div>
-
-            <!-- Rangée 2 : RETOUR centré en dessous -->
-            <button
-                type=&quot;button&quot;
-                id=&quot;nod-room-back&quot;
-                onclick=&quot;parent.postMessage('novanod-go-back','*')&quot;
-                class=&quot;retro-btn-retour room-action-btn px-6 py-3 text-[12px] font-bold tracking-wider uppercase&quot;>
-                RETOUR
-            </button>
+            <button type=&quot;button&quot; id=&quot;nod-room-back&quot; onclick=&quot;parent.postMessage('novanod-go-back','*')&quot; class=&quot;retro-btn-retour room-action-btn px-6 py-3 text-[12px] font-bold tracking-wider uppercase&quot;>RETOUR</button>
         </section>
-
     </main>
-
-    <!-- PIED DE PAGE -->
     <footer class=&quot;text-center mb-1&quot;>
-        <p class=&quot;text-[9.5px] text-[#7D3A4A] font-medium tracking-wide&quot;>
-            ©2026 NOVANOD™, all rights reserved
-        </p>
+        <p class=&quot;text-[9.5px] text-[#7D3A4A] font-medium tracking-wide&quot;>©2026 NOVANOD™, all rights reserved</p>
     </footer>
-
     <script>
         let roomGesture=null;
-        document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];const onControl=e.target&&e.target.closest&&e.target.closest('button,a,[role="button"]');roomGesture={x:t.clientX,y:t.clientY,mode:onControl?null:(t.clientY<55?'pull':'back')};},{passive:true});
-        document.addEventListener('touchend',e=>{if(!roomGesture||!roomGesture.mode)return;const t=e.changedTouches[0],dx=t.clientX-roomGesture.x,dy=t.clientY-roomGesture.y;if(roomGesture.mode==='pull'&&dy>95&&Math.abs(dx)<70){location.reload();}else if(roomGesture.mode==='back'&&dx>90&&Math.abs(dy)<75){const back=document.getElementById('nod-room-back');if(back)back.click();else parent.postMessage('novanod-go-back','*');}roomGesture=null;},{passive:true});
+        document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.touches[0];const onControl=e.target&&e.target.closest&&e.target.closest('button,a,[role=&quot;button&quot;]');roomGesture={x:t.clientX,y:t.clientY,mode:onControl?null:(t.clientY<55?'pull':'back')};},{passive:true});
+        document.addEventListener('touchend',e=>{if(!roomGesture||!roomGesture.mode)return;const t=e.changedTouches[0],dx=t.clientX-roomGesture.x,dy=t.clientY-roomGesture.y;if(roomGesture.mode==='pull'&&dy>95&&Math.abs(dx)<70){location.reload();}else if(roomGesture.mode==='back'&&dx>90&&Math.abs(dy)<75){parent.postMessage('novanod-go-back','*');}roomGesture=null;},{passive:true});
         document.addEventListener('touchcancel',()=>{roomGesture=null;},{passive:true});
-
-        // Animation tactile pure de pression sans modale ni action de navigation
         document.querySelectorAll('.retro-btn-red, .retro-btn-retour').forEach((btn) => {
-            btn.addEventListener('pointerdown', () => {
-                btn.classList.add('is-pressed');
-            });
-
-            const releasePress = () => {
-                btn.classList.remove('is-pressed');
-            };
-
+            btn.addEventListener('pointerdown', () => btn.classList.add('is-pressed'));
+            const releasePress = () => btn.classList.remove('is-pressed');
             btn.addEventListener('pointerup', releasePress);
             btn.addEventListener('pointerleave', releasePress);
             btn.addEventListener('pointercancel', releasePress);
@@ -883,17 +619,48 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
 </body>
 </html>"></iframe>
 
-
-
 <script>
 (function(){
   const video=document.getElementById('nod-video');
+  const source=document.getElementById('nod-source');
+  const hotspot=document.getElementById('nod-hotspot');
+  const sceneCLayout=document.getElementById('scene-c-layout');
+  const sceneCUI=document.getElementById('scene-c-ui');
+  const lorePage=document.getElementById('lore-image-page');
+  const reservePage=document.getElementById('reserve-image-page');
+  const roomFrame=document.getElementById('nod-room-frame');
+  const nodsRoomBtn=document.getElementById('nods-room-direct');
+
+  let secondScene=false;
+  let activeImagePage=null;
+
   function goToPreviousPage(){
-    if(activeImagePage){closeImagePage();if(location.hash==='#lore'||location.hash==='#reserve')history.back();return;}
-    if(roomFrame&&roomFrame.style.display==='block'){roomFrame.style.display='none';document.body.classList.remove('overlay-open');video.play().catch(()=>{});placeSceneCUI();return;}
-    if(secondScene){secondScene=false;document.body.classList.remove('scene-c','overlay-open');source.src='d.mp4';video.load();video.play().catch(()=>{});hotspot.hidden=false;placeHotspot();return;}
+    if(activeImagePage){
+      closeImagePage();
+      if(location.hash==='#lore'||location.hash==='#reserve')history.back();
+      return;
+    }
+    if(roomFrame&&roomFrame.style.display==='block'){
+      roomFrame.style.display='none';
+      document.body.classList.remove('overlay-open');
+      video.play().catch(()=>{});
+      placeSceneCUI();
+      return;
+    }
+    if(secondScene){
+      secondScene=false;
+      document.body.classList.remove('scene-c','overlay-open');
+      sceneCUI.hidden=true;
+      source.src='d.mp4';
+      video.load();
+      video.play().catch(()=>{});
+      hotspot.hidden=false;
+      placeHotspot();
+      return;
+    }
     if(history.length>1)history.back();
   }
+
   let gestureStart=null;
   document.addEventListener('touchstart',e=>{
     if(e.touches.length!==1)return;
@@ -917,11 +684,7 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
   },{passive:true});
   document.addEventListener('touchcancel',()=>{gestureStart=null},{passive:true});
 
-  const source=document.getElementById('nod-source');
-  const hotspot=document.getElementById('nod-hotspot');
-  let secondScene=false;
-
-  // Barre LOADING._. de 3 secondes, synchronisée avec la disponibilité de D.
+  // Barre LOADING._. de 3 secondes
   const introLoader=document.getElementById('intro-loader');
   const fillRect=document.getElementById('loading-fill-rect');
   const barWrapper=document.getElementById('bracket-bar');
@@ -930,6 +693,7 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
   let introVideoReady=false;
   let loaderStartTime=null;
   let loaderRafId=null;
+
   function hideIntroLoaderWhenReady(){
     if(introProgressDone&&introVideoReady){
       introLoader.classList.add('is-hidden');
@@ -961,6 +725,7 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
   }
   restartLoading();
   barWrapper.addEventListener('click',restartLoading);
+
   function markVideoReady(){
     introVideoReady=true;
     hideIntroLoaderWhenReady();
@@ -969,9 +734,8 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
   else video.addEventListener('canplay',markVideoReady,{once:true});
   setTimeout(function(){if(!introVideoReady)markVideoReady();},3500);
 
-  // Zone interactive calculée dans l'image affichée, sans déformer la vidéo.
+  // Hotspot de la scène D
   const zone={left:0.775,top:0.475,width:0.21,height:0.28};
-
   function placeHotspot(){
     if(secondScene)return;
     const vw=video.videoWidth, vh=video.videoHeight;
@@ -987,8 +751,17 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
     hotspot.style.height=(renderedH*zone.height)+'px';
   }
 
-  const sceneCLayout=document.getElementById('scene-c-layout');
-  const sceneCUI=document.getElementById('scene-c-ui');
+  // Placement du cadre des 3 boutons + alignement du bouton NOD'S ROOM autonome
+  function placeNodsRoomDirect(){
+    if(!secondScene)return;
+    const left=parseFloat(sceneCLayout.style.left)||0;
+    const top=parseFloat(sceneCLayout.style.top)||0;
+    const w=parseFloat(sceneCLayout.style.width)||document.documentElement.clientWidth;
+    const h=parseFloat(sceneCLayout.style.height)||document.documentElement.clientHeight;
+    nodsRoomBtn.style.left=(left + w*0.0714)+'px';
+    nodsRoomBtn.style.top=(top + h*0.752)+'px';
+    nodsRoomBtn.style.width=(w*0.4914)+'px';
+  }
 
   function placeSceneCUI(){
     if(!secondScene || !video.videoWidth || !video.videoHeight)return;
@@ -998,30 +771,14 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
     const scale=fit==='cover'?Math.max(w/video.videoWidth,h/video.videoHeight):Math.min(w/video.videoWidth,h/video.videoHeight);
     const renderedW=video.videoWidth*scale;
     const renderedH=video.videoHeight*scale;
-    const offsetX=(w-renderedW)/2;
-    const offsetY=(h-renderedH)/2;
-    sceneCLayout.style.left=offsetX+'px';
-    sceneCLayout.style.top=offsetY+'px';
+    sceneCLayout.style.left=((w-renderedW)/2)+'px';
+    sceneCLayout.style.top=((h-renderedH)/2)+'px';
     sceneCLayout.style.width=renderedW+'px';
     sceneCLayout.style.height=renderedH+'px';
     sceneCUI.hidden=false;
-    const nrBtn=document.getElementById('nods-room-direct');
-    if(nrBtn){
-      nrBtn.style.left=(offsetX+renderedW*0.0714)+'px';
-      nrBtn.style.top=(offsetY+renderedH*0.752)+'px';
-      nrBtn.style.width=(renderedW*0.4914)+'px';
-      nrBtn.style.padding=(renderedW*0.020277)+'px '+(renderedW*0.036497)+'px';
-      nrBtn.style.fontSize=(renderedW*0.022303)+'px';
-      const title=nrBtn.querySelector('.nodsroom-title-main');
-      const sub=nrBtn.querySelector('.nodsroom-sub-top');
-      const date=nrBtn.querySelector('.nodsroom-date-bottom');
-      if(sub)sub.style.fontSize=(renderedW*0.022303)+'px';
-      if(date)date.style.fontSize=(renderedW*0.022303)+'px';
-      if(title){title.style.fontSize=(renderedW*0.040554)+'px';title.style.margin=(renderedW*0.004054)+'px 0';}
-    }
+    placeNodsRoomDirect();
   }
 
-  // La couleur de remplissage de la scène D est prélevée sur les pixels de bord de sa vidéo.
   function sampleVideoEdgeColor(){
     if(video.readyState<2)return null;
     const canvas=document.createElement('canvas');
@@ -1072,8 +829,6 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
     if(start&&typeof start.catch==='function')start.catch(function(){});
   }
 
-  const lorePage=document.getElementById('lore-image-page');
-  const reservePage=document.getElementById('reserve-image-page');
   function applyImageEdgeColor(page){
     const img=page.querySelector('img');
     const sample=()=>{
@@ -1102,6 +857,7 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
     };
     if(img.complete)sample();else img.addEventListener('load',sample,{once:true});
   }
+
   const loreImage=lorePage.querySelector('img');
   loreImage.addEventListener('error',function retryLoreImage(){
     if(this.dataset.rawFallback==='1')return;
@@ -1110,7 +866,26 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
   });
   applyImageEdgeColor(lorePage);
   applyImageEdgeColor(reservePage);
-  let activeImagePage=null;
+
+  function showImagePage(page){
+    lorePage.classList.remove('is-open');
+    reservePage.classList.remove('is-open');
+    activeImagePage=page;
+    document.body.classList.add('overlay-open');
+    page.classList.add('is-open');
+    history.pushState({novanodImagePage:true},'','#'+(page===lorePage?'lore':'reserve'));
+  }
+
+  function closeImagePage(){
+    if(!activeImagePage)return;
+    activeImagePage.classList.remove('is-open');
+    activeImagePage=null;
+    if(!roomFrame||roomFrame.style.display!=='block'){
+      document.body.classList.remove('overlay-open');
+      placeSceneCUI();
+    }
+  }
+
   const loreBackButton=lorePage.querySelector('.lore-return-control');
   let lorePressReleaseTimer;
   const releaseLorePress=()=>{
@@ -1133,88 +908,91 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
       history.replaceState(history.state,'',location.pathname+location.search);
     }
   });
-  function showImagePage(page){
-    lorePage.classList.remove('is-open');
-    reservePage.classList.remove('is-open');
-    activeImagePage=page;
-    document.body.classList.add('overlay-open');
-    page.classList.add('is-open');
-    history.pushState({novanodImagePage:true},'','#'+(page===lorePage?'lore':'reserve'));
-  }
-  function closeImagePage(){
-    if(!activeImagePage)return;
-    activeImagePage.classList.remove('is-open');
-    activeImagePage=null;
-    if(!roomFrame||roomFrame.style.display!=='block')document.body.classList.remove('overlay-open');
-  }
+
   reservePage.querySelector('.reserve-back-button').addEventListener('click',function(){
     closeImagePage();
     if(location.hash==='#reserve')history.back();
   });
+
   const reserveActions=reservePage.querySelector('.reserve-image-actions');
   reserveActions.style.display='flex';
   reserveActions.style.zIndex='100';
   reserveActions.style.pointerEvents='auto';
-  reservePage.querySelector('.reserve-image-actions button').addEventListener('pointerdown',function(){this.classList.add('is-pressed')});
   reservePage.querySelectorAll('.reserve-image-actions button').forEach(button=>{
-    const release=()=>button.classList.remove('is-pressed');
-    button.addEventListener('pointerup',release);
-    button.addEventListener('pointerleave',release);
-    button.addEventListener('pointercancel',release);
-  });
-  document.querySelectorAll('.scene-c-action, .scene-c-room').forEach(button=>{
     const release=()=>button.classList.remove('is-pressed');
     button.addEventListener('pointerdown',()=>button.classList.add('is-pressed'));
     button.addEventListener('pointerup',release);
     button.addEventListener('pointerleave',release);
     button.addEventListener('pointercancel',release);
   });
+
   document.querySelectorAll('.scene-c-action').forEach(button=>{
+    const release=()=>button.classList.remove('is-pressed');
+    button.addEventListener('pointerdown',()=>button.classList.add('is-pressed'));
+    button.addEventListener('pointerup',release);
+    button.addEventListener('pointerleave',release);
+    button.addEventListener('pointercancel',release);
     if(button.textContent.trim()==='LORE (THE STORY)'){
       button.addEventListener('click',()=>showImagePage(lorePage));
     }
   });
+
   window.addEventListener('popstate',()=>{
     if(activeImagePage){closeImagePage();return;}
-    if(roomFrame&&roomFrame.style.display==='block'){roomFrame.style.display='none';document.body.classList.remove('overlay-open');video.play().catch(()=>{});placeSceneCUI();return;}
-    if(secondScene){secondScene=false;document.body.classList.remove('scene-c','overlay-open');sceneCUI.hidden=true;source.src='d.mp4';video.load();video.play().catch(()=>{});hotspot.hidden=false;placeHotspot();}
+    if(roomFrame&&roomFrame.style.display==='block'){
+      roomFrame.style.display='none';
+      document.body.classList.remove('overlay-open');
+      video.play().catch(()=>{});
+      placeSceneCUI();
+      return;
+    }
+    if(secondScene){
+      secondScene=false;
+      document.body.classList.remove('scene-c','overlay-open');
+      sceneCUI.hidden=true;
+      source.src='d.mp4';
+      video.load();
+      video.play().catch(()=>{});
+      hotspot.hidden=false;
+      placeHotspot();
+    }
   });
   window.addEventListener('keydown',event=>{
     if(event.key==='Escape')closeImagePage();
   });
 
-  const roomFrame=document.getElementById('nod-room-frame');
-  window.addEventListener('message',event=>{if(event.source===roomFrame.contentWindow&&event.data==='novanod-go-back')goToPreviousPage();});
+  window.addEventListener('message',event=>{
+    if(event.source===roomFrame.contentWindow&&event.data==='novanod-go-back')goToPreviousPage();
+  });
+
   roomFrame.addEventListener('load',function(){
     try{
       const roomDocument=roomFrame.contentDocument;
       const reserveButton=Array.from(roomDocument.querySelectorAll('button')).find(button=>button.textContent.trim().toUpperCase()==='RESERVE');
       if(reserveButton){
-        const openReserve=function(event){
-          if(event){event.preventDefault();event.stopImmediatePropagation();}
+        reserveButton.addEventListener('click',function(event){
+          event.preventDefault();
+          event.stopImmediatePropagation();
           showImagePage(reservePage);
-        };
-        reserveButton.addEventListener('click',openReserve,true);
-        reserveButton.addEventListener('touchend',openReserve,{capture:true,passive:false});
+        },true);
       }
       const backButton=Array.from(roomDocument.querySelectorAll('button')).find(button=>button.textContent.trim().toUpperCase()==='RETOUR');
       if(backButton){
-        const closeRoom=function(event){
-          if(event){event.preventDefault();event.stopPropagation();}
+        backButton.addEventListener('click',function(event){
+          event.preventDefault();
+          event.stopImmediatePropagation();
           roomFrame.style.display='none';
           document.body.classList.remove('overlay-open');
           video.play().catch(function(){});
           placeSceneCUI();
-          if(location.hash==='#room')history.back();
-        };
-        backButton.addEventListener('click',closeRoom);
-        backButton.addEventListener('touchend',closeRoom,{passive:false});
+        },true);
       }
     }catch(error){}
   });
-  const nodsRoomBtn=document.getElementById('nods-room-direct');
+
   function openNodsRoom(e){
     if(e){e.preventDefault();e.stopPropagation();}
+    if(!secondScene||document.body.classList.contains('overlay-open'))return;
     video.pause();
     document.body.classList.add('overlay-open');
     roomFrame.style.display='block';
@@ -1222,11 +1000,19 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
     history.pushState({novanodRoom:true},'','#room');
     try{if(roomFrame.contentWindow)roomFrame.contentWindow.scrollTo(0,0);}catch(err){}
   }
-  nodsRoomBtn.addEventListener('pointerdown',()=>nodsRoomBtn.classList.add('is-pressed'));
-  nodsRoomBtn.addEventListener('pointerup',()=>nodsRoomBtn.classList.remove('is-pressed'));
+
+  nodsRoomBtn.addEventListener('pointerdown',e=>{
+    e.stopPropagation();
+    nodsRoomBtn.classList.add('is-pressed');
+  });
+  nodsRoomBtn.addEventListener('pointerup',e=>{
+    e.stopPropagation();
+    nodsRoomBtn.classList.remove('is-pressed');
+  });
   nodsRoomBtn.addEventListener('pointerleave',()=>nodsRoomBtn.classList.remove('is-pressed'));
   nodsRoomBtn.addEventListener('pointercancel',()=>nodsRoomBtn.classList.remove('is-pressed'));
-  nodsRoomBtn.addEventListener('click',openNodsRoom);
+  nodsRoomBtn.addEventListener('click',openNodsRoom,true);
+
   hotspot.addEventListener('click',openSecondScene);
   video.addEventListener('loadedmetadata',placeHotspot);
   window.addEventListener('resize',placeHotspot,{passive:true});
