@@ -2815,16 +2815,36 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
         setStatus(document.getElementById('messaging-status'),'Envoi à '+targetLabel+'…','info');
         try {
           const payload={channel,subject,content,html};
-          if(useTopic) payload.topicId=topicId; else payload.userIds=userIds;
-          const result=await adminCall('message_send',payload);
-          const message=result.message||{};
-          const delivery=result.delivery||{};
-          const errors=delivery.deliveryErrors||message.deliveryErrors||[];
-          const delivered=Number(delivery.deliveredTotal??message.deliveredTotal??0);
-          const row={target:targetLabel,acceptedByAppwrite:!!result.acceptedByAppwrite,messageId:result.messageId||message.$id||null,deliveredTotal:delivered,deliveredAt:delivery.deliveredAt||message.deliveredAt||null,deliveryErrors:errors,deliveryConfirmed:!!delivery.deliveryConfirmed};
-          out('messaging-output',{total:1,accepted:row.acceptedByAppwrite?1:0,results:[row],targetMode:useTopic?'Topic Appwrite':'Utilisateurs sélectionnés'});
-          const statusText=!row.acceptedByAppwrite?'Appwrite n’a pas confirmé l’acceptation du message.':errors.length?'Message accepté, mais Appwrite signale des erreurs de livraison : '+errors.join(' ; '):delivered>0?'Livraison signalée par Appwrite pour '+delivered+' destinataire(s).':'Message accepté par Appwrite, mais aucune livraison n’est encore confirmée.';
-          setStatus(document.getElementById('messaging-status'),statusText,row.deliveryConfirmed?'success':(errors.length?'error':'info'));
+          const results=[];
+          // Le backend Appwrite attend un userId (singulier) ou un topicId.
+          // On envoie donc un message Appwrite distinct par utilisateur sélectionné.
+          if(useTopic) {
+            results.push(await adminCall('message_send',{...payload,topicId}));
+          } else {
+            for (const userId of userIds) {
+              results.push(await adminCall('message_send',{...payload,userId}));
+            }
+          }
+          const rows=results.map((result,index)=>{
+            const message=result.message||{};
+            const delivery=result.delivery||{};
+            return {
+              target:useTopic?'Topic '+topicId:userIds[index],
+              acceptedByAppwrite:!!result.acceptedByAppwrite,
+              messageId:result.messageId||message.$id||null,
+              deliveredTotal:Number(delivery.deliveredTotal??message.deliveredTotal??0),
+              deliveredAt:delivery.deliveredAt||message.deliveredAt||null,
+              deliveryErrors:delivery.deliveryErrors||message.deliveryErrors||[],
+              deliveryConfirmed:!!delivery.deliveryConfirmed
+            };
+          });
+          const accepted=rows.filter(row=>row.acceptedByAppwrite).length;
+          const delivered=rows.reduce((sum,row)=>sum+row.deliveredTotal,0);
+          const errors=rows.flatMap(row=>row.deliveryErrors);
+          const confirmed=rows.some(row=>row.deliveryConfirmed);
+          out('messaging-output',{total:rows.length,accepted,results:rows,targetMode:useTopic?'Topic Appwrite':'Utilisateurs sélectionnés'});
+          const statusText=accepted===0?'Appwrite n’a confirmé aucun envoi.':errors.length?'Envoi accepté avec erreurs signalées par Appwrite : '+errors.join(' ; '):delivered>0?'Appwrite signale '+delivered+' livraison(s) pour '+accepted+' message(s).':'Appwrite a accepté '+accepted+' message(s), mais aucune livraison n’est encore confirmée.';
+          setStatus(document.getElementById('messaging-status'),statusText,confirmed?'success':(errors.length?'error':'info'));
         } finally { button.disabled=false; }
       } catch(e){setStatus(document.getElementById('messaging-status'),e.message,'error');}
     });
