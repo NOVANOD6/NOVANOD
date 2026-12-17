@@ -251,7 +251,6 @@ body.scene-c #scene-c-ui{
   position:fixed!important;left:50%!important;translate:-50% 0;
   bottom:calc(max(24px,env(safe-area-inset-bottom)) + 72px)!important;z-index:10000!important;
 }
-/* ... existing code ... -->
 /* Correctifs finaux : boutons réellement cliquables et RETOUR (LORE) descendu d'1/2 hauteur. */
 #nods-room-direct{
   display:none;
@@ -1205,6 +1204,7 @@ body.room-page{min-height:100dvh;padding:12px 16px 18px!important;gap:18px;displ
         backButton.addEventListener('touchend',closeRoom,{passive:false});
       }
     }catch(error){}
+  });
   const nodsRoomBtn=document.getElementById('nods-room-direct');
   function openNodsRoom(e){
     if(e){e.preventDefault();e.stopPropagation();}
