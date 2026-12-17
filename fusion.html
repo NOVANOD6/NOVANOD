@@ -433,9 +433,78 @@ body.overlay-open #nods-room-direct{
     font-size:12px!important;
   }
 }
+
+/* Navigation compte intégrée à fusion.html uniquement */
+#fusion-account-bar{position:fixed;top:max(12px,env(safe-area-inset-top));left:0;right:0;z-index:1500;display:flex;justify-content:space-between;align-items:center;padding:0 16px;pointer-events:none}
+#fusion-account-bar button{pointer-events:auto;min-height:46px;padding:0 15px;border:2px solid #E83546;border-radius:28px;background:rgba(30,10,12,.94);color:#F9F4E8;font:700 14px 'Space Grotesk',sans-serif;box-shadow:0 3px 0 #1E0A0C;cursor:pointer}
+#fusion-account-bar .fusion-menu-trigger{width:50px;padding:0;font-size:25px;line-height:1}
+body.overlay-open #fusion-account-bar{display:none}
+#fusion-menu-shade,#fusion-profile-shade{position:fixed;inset:0;z-index:1600;background:rgba(15,3,7,.76);display:none;align-items:flex-start;justify-content:flex-end;padding:calc(max(68px,env(safe-area-inset-top) + 60px)) 12px 16px;overflow:auto}
+#fusion-menu-shade.open,#fusion-profile-shade.open{display:flex}
+#fusion-menu-panel,#fusion-profile-panel{width:min(370px,100%);max-height:calc(100dvh - 90px);overflow:auto;padding:18px;border:2px solid #E83546;border-radius:18px;background:#F9F4E8;color:#1E0A0C;box-shadow:0 8px 0 #1E0A0C;font-family:'Space Grotesk',sans-serif}
+#fusion-menu-panel h2,#fusion-profile-panel h2{margin:0 0 14px;font:800 19px Fredoka,sans-serif;color:#E83546}
+#fusion-menu-panel button,#fusion-profile-panel button{display:block;width:100%;min-height:44px;margin:8px 0;padding:10px 12px;border:2px solid #F9F4E8;border-radius:10px;background:#E83546;color:#F9F4E8;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 0 #1E0A0C,0 5.5px 0 #F9F4E8;cursor:pointer}
+#fusion-menu-panel button.secondary,#fusion-profile-panel button.secondary{background:#1E0A0C}
+.fusion-account-info{padding:12px;margin:10px 0;border:1px solid rgba(30,10,12,.2);border-radius:12px;background:#FCE8EB;overflow-wrap:anywhere}
+.fusion-account-info p{margin:5px 0;font-size:12px;line-height:1.45}
+.fusion-menu-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(30,10,12,.15);font-size:12px;font-weight:700}
+.fusion-menu-row input{width:20px;height:20px;accent-color:#E83546}
+#fusion-push-status{font-size:11px;line-height:1.4;opacity:.8}
+#fusion-notification-list{display:grid;gap:8px;margin-top:10px}
+#fusion-notification-list article{padding:10px;border-radius:10px;background:#fff;border:1px solid rgba(30,10,12,.15);font-size:12px}
+@media(max-width:420px){#fusion-account-bar{padding:0 12px}#fusion-account-bar button{min-height:43px;font-size:12px}}
+
 </style>
 </head>
 <body>
+
+<nav id="fusion-account-bar" aria-label="Compte NOVANOD">
+  <button type="button" id="fusion-profile-open">● Profil</button>
+  <button type="button" class="fusion-menu-trigger" id="fusion-menu-open" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+</nav>
+<div id="fusion-menu-shade" aria-hidden="true">
+  <section id="fusion-menu-panel" aria-label="Menu NOVANOD">
+    <h2>MENU NOVANOD</h2>
+    <button type="button" data-fusion-page="notifications">Notifications</button>
+    <button type="button" data-fusion-page="settings">Paramètres</button>
+    <button type="button" data-fusion-page="orders">Achats · effectué / en attente / en cours</button>
+    <button type="button" data-fusion-page="wallet">Portefeuille</button>
+    <button type="button" class="secondary" id="fusion-menu-close">Fermer</button>
+  </section>
+</div>
+<div id="fusion-profile-shade" aria-hidden="true">
+  <section id="fusion-profile-panel" aria-label="Profil utilisateur">
+    <h2>MON PROFIL</h2>
+    <div class="fusion-account-info">
+      <p><strong id="fusion-user-name">Chargement du profil…</strong></p>
+      <p id="fusion-user-email"></p><p id="fusion-user-phone"></p>
+      <p id="fusion-user-status">Vérification de la session…</p>
+    </div>
+    <section id="fusion-notifications-section" class="fusion-account-info">
+      <h2>Notifications</h2>
+      <button type="button" id="fusion-push-enable">Activer les notifications push</button>
+      <p id="fusion-push-status">Connectez-vous puis activez les notifications sur cet appareil.</p>
+      <div id="fusion-notification-list"><p>Aucune notification reçue pour le moment.</p></div>
+    </section>
+    <section id="fusion-settings-section" class="fusion-account-info" hidden>
+      <h2>Paramètres</h2>
+      <label class="fusion-menu-row">Notifications push <input id="fusion-push-toggle" type="checkbox" checked></label>
+      <p>Autorisez les notifications dans votre navigateur pour recevoir les alertes NOVANOD.</p>
+    </section>
+    <section id="fusion-orders-section" class="fusion-account-info" hidden>
+      <h2>Mes achats</h2>
+      <p><strong>Effectués :</strong> aucune commande enregistrée.</p>
+      <p><strong>En attente :</strong> aucune commande enregistrée.</p>
+      <p><strong>En cours :</strong> aucune commande enregistrée.</p>
+    </section>
+    <section id="fusion-wallet-section" class="fusion-account-info" hidden>
+      <h2>Portefeuille</h2><p>Solde : <strong>0 FCFA</strong></p><p>Aucune opération enregistrée.</p>
+    </section>
+    <button type="button" id="fusion-logout">Se déconnecter</button>
+    <button type="button" class="secondary" id="fusion-profile-close">Fermer</button>
+  </section>
+</div>
+
 
 <video id="nod-video" autoplay muted loop playsinline preload="auto">
   <source id="nod-source" src="d.mp4" type="video/mp4">
@@ -619,8 +688,71 @@ body.overlay-open #nods-room-direct{
 </body>
 </html>"></iframe>
 
+<script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
+
 <script>
 (function(){
+
+  // Compte Appwrite et panneaux du menu : tout reste dans fusion.html.
+  const fusionMenu=document.getElementById('fusion-menu-shade');
+  const fusionProfile=document.getElementById('fusion-profile-shade');
+  const fusionProfileBtn=document.getElementById('fusion-profile-open');
+  const fusionMenuBtn=document.getElementById('fusion-menu-open');
+  const fusionAccountStatus=document.getElementById('fusion-user-status');
+  let fusionAccount=null;
+  try{
+    if(window.Appwrite){
+      const fusionClient=new Appwrite.Client().setEndpoint('https://fra.cloud.appwrite.io/v1').setProject('6ad4bd7b0036d37d3561');
+      fusionAccount=new Appwrite.Account(fusionClient);
+    }
+  }catch(error){if(fusionAccountStatus)fusionAccountStatus.textContent='Service de compte indisponible.';}
+  function closeFusionPanels(){
+    fusionMenu?.classList.remove('open');fusionProfile?.classList.remove('open');
+    fusionMenu?.setAttribute('aria-hidden','true');fusionProfile?.setAttribute('aria-hidden','true');
+    fusionMenuBtn?.setAttribute('aria-expanded','false');
+  }
+  function openFusionProfile(){
+    closeFusionPanels();fusionProfile?.classList.add('open');fusionProfile?.setAttribute('aria-hidden','false');
+    fusionAccount?.get().then(user=>{
+      document.getElementById('fusion-user-name').textContent=user.name||'Utilisateur NOVANOD';
+      document.getElementById('fusion-user-email').textContent=user.email?'Email : '+user.email:'';
+      document.getElementById('fusion-user-phone').textContent=user.phone?'Téléphone : '+user.phone:'';
+      fusionAccountStatus.textContent='Compte connecté';
+    }).catch(()=>{
+      document.getElementById('fusion-user-name').textContent='Visiteur';
+      document.getElementById('fusion-user-email').textContent='';
+      document.getElementById('fusion-user-phone').textContent='';
+      fusionAccountStatus.textContent='Aucune session active. Connectez-vous depuis l’espace de connexion NOVANOD.';
+    });
+  }
+  fusionProfileBtn?.addEventListener('click',openFusionProfile);
+  fusionMenuBtn?.addEventListener('click',()=>{
+    const open=!fusionMenu.classList.contains('open');closeFusionPanels();
+    if(open){fusionMenu.classList.add('open');fusionMenu.setAttribute('aria-hidden','false');fusionMenuBtn.setAttribute('aria-expanded','true');}
+  });
+  document.getElementById('fusion-menu-close')?.addEventListener('click',closeFusionPanels);
+  document.getElementById('fusion-profile-close')?.addEventListener('click',closeFusionPanels);
+  [fusionMenu,fusionProfile].forEach(shade=>shade?.addEventListener('click',event=>{if(event.target===shade)closeFusionPanels();}));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeFusionPanels();});
+  document.querySelectorAll('[data-fusion-page]').forEach(button=>button.addEventListener('click',()=>{
+    const page=button.dataset.fusionPage;
+    ['notifications','settings','orders','wallet'].forEach(name=>{
+      const section=document.getElementById('fusion-'+name+'-section');
+      if(section)section.hidden=name!==page;
+    });
+    closeFusionPanels();fusionProfile.classList.add('open');fusionProfile.setAttribute('aria-hidden','false');
+    if(page==='notifications')document.getElementById('fusion-notifications-section').scrollIntoView({block:'start',behavior:'smooth'});
+  }));
+  document.getElementById('fusion-logout')?.addEventListener('click',async()=>{
+    if(!fusionAccount){fusionAccountStatus.textContent='Aucune session Appwrite active.';return;}
+    try{await window.NOVANODFusionPush?.stop?.();await fusionAccount.deleteSession('current');closeFusionPanels();
+      document.getElementById('fusion-user-name').textContent='Visiteur';
+      document.getElementById('fusion-user-email').textContent='';
+      document.getElementById('fusion-user-phone').textContent='';
+      fusionAccountStatus.textContent='Vous êtes déconnecté.';
+    }catch(error){fusionAccountStatus.textContent='La déconnexion a échoué. Réessayez.';}
+  });
+
   const video=document.getElementById('nod-video');
   const source=document.getElementById('nod-source');
   const hotspot=document.getElementById('nod-hotspot');
