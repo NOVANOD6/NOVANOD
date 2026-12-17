@@ -481,7 +481,7 @@ body.overlay-open #nods-room-direct{
 </div>
 
 <!-- Bouton NOD'S ROOM autonome au premier plan, aligné avec le bas du cadre -->
-<button id="nods-room-direct" type="button" aria-label="Open NOD’S ROOM">
+<button id="nods-room-direct" class="scene-c-room" type="button" aria-label="Open NOD’S ROOM">
   <span class="nodsroom-sub-top">POP UP</span>
   <span class="nodsroom-title-main">NOD’S ROOM</span>
   <span class="nodsroom-date-bottom">29/12/26</span>
@@ -1035,7 +1035,13 @@ body.overlay-open #nods-room-direct{
   nodsRoomBtn.addEventListener('pointerleave',()=>nodsRoomBtn.classList.remove('is-pressed'));
   nodsRoomBtn.addEventListener('pointercancel',()=>nodsRoomBtn.classList.remove('is-pressed'));
   // Capture le clic avant tout autre gestionnaire et garde le bouton accessible au clavier.
-  nodsRoomBtn.addEventListener('click',openNodsRoom,{capture:true});
+  // Délégation en capture : le clic reste traité même si un calque ou un autre
+  // gestionnaire tactile de la scène C intercepte la propagation sur le bouton.
+  document.addEventListener('click',function(event){
+    const target=event.target&&event.target.closest&&event.target.closest('#nods-room-direct');
+    if(!target)return;
+    openNodsRoom(event);
+  },true);
 
   hotspot.addEventListener('click',openSecondScene);
   video.addEventListener('loadedmetadata',placeHotspot);
