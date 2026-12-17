@@ -1567,10 +1567,6 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
               <div><label class="form-label" for="message-cc-targets">CC — Target IDs (facultatif)</label><input id="message-cc-targets" class="input-field" placeholder="IDs de cibles Appwrite séparés par des virgules"></div>
               <div><label class="form-label" for="message-bcc-targets">BCC — Target IDs (facultatif)</label><input id="message-bcc-targets" class="input-field" placeholder="IDs de cibles Appwrite séparés par des virgules"></div>
             </div>
-            <div class="admin-form-grid">
-              <div><label class="form-label" for="message-reply-to-email">Reply-to email (facultatif)</label><input id="message-reply-to-email" class="input-field" type="email" placeholder="adresse de réponse"></div>
-              <div><label class="form-label" for="message-reply-to-name">Reply-to name (facultatif)</label><input id="message-reply-to-name" class="input-field" placeholder="Nom de réponse"></div>
-            </div>
             <label class="form-label" for="message-attachments">Attachments — fichiers Storage (facultatif)</label>
             <input id="message-attachments" class="input-field" placeholder="BUCKET_ID:FILE_ID, séparés par des virgules">
             <label class="form-label" for="message-scheduled-at">Scheduled at — date ISO 8601 (laisser vide pour envoyer maintenant)</label>
@@ -1596,6 +1592,10 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
               <div><label class="form-label" for="message-push-color">Color (facultatif)</label><input id="message-push-color" class="input-field" placeholder="#E83546"></div>
               <div><label class="form-label" for="message-push-tag">Tag (facultatif)</label><input id="message-push-tag" class="input-field" placeholder="Identifiant de regroupement"></div>
               <div><label class="form-label" for="message-push-badge">Badge (facultatif)</label><input id="message-push-badge" class="input-field" type="number" min="0" placeholder="0"></div>
+            </div>
+            <div class="admin-form-grid">
+              <div><label class="form-label" for="message-push-priority">Priority</label><select id="message-push-priority" class="input-field"><option value="high" selected>high — livraison immédiate</option><option value="normal">normal — selon l’état de l’appareil</option></select></div>
+              <div><label class="hint"><input id="message-push-content-available" type="checkbox"> contentAvailable (iOS, arrière-plan)</label><label class="hint"><input id="message-push-critical" type="checkbox"> critical (iOS, entitlement requis)</label></div>
             </div>
             <label class="form-label" for="message-push-image">Image — Storage file ID (facultatif)</label>
             <input id="message-push-image" class="input-field" placeholder="BUCKET_ID:FILE_ID">
@@ -2868,8 +2868,6 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
             payload.cc=splitIds('message-cc-targets');
             payload.bcc=splitIds('message-bcc-targets');
             payload.attachments=splitIds('message-attachments');
-            payload.replyToEmail=document.getElementById('message-reply-to-email').value.trim();
-            payload.replyToName=document.getElementById('message-reply-to-name').value.trim();
             payload.scheduledAt=document.getElementById('message-scheduled-at').value.trim();
           } else if(channel==='push') {
             const dataText=document.getElementById('message-push-data').value.trim();
@@ -2883,6 +2881,9 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
             if(badge) { if(!Number.isInteger(Number(badge)) || Number(badge)<0) throw new Error('Badge doit être un entier positif ou nul.'); payload.badge=Number(badge); }
             payload.image=document.getElementById('message-push-image').value.trim();
             payload.scheduledAt=document.getElementById('message-push-scheduled-at').value.trim();
+            payload.priority=document.getElementById('message-push-priority').value;
+            payload.contentAvailable=document.getElementById('message-push-content-available').checked;
+            payload.critical=document.getElementById('message-push-critical').checked;
           }
           const results=[];
           // Le backend Appwrite attend un userId (singulier) ou un topicId.
