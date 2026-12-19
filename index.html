@@ -2076,13 +2076,18 @@
           try {
             result = JSON.parse(execution.responseBody || '{}');
           } catch {}
-          if (execution.responseStatusCode >= 400 || !result.ok) {
+          const functionStatus = Number(execution.responseStatusCode || 0);
+          // HTTP 202 + pending=true signifie que le billet existe et que la
+          // livraison e-mail est en cours : ce n'est pas un échec de réservation.
+          if (functionStatus >= 400 || (!result.ok && !result.pending)) {
             throw new Error(result.message || execution.errors || 'La réservation n’a pas abouti. Réessayez.');
           }
           closeImagePage();
           ticketConfirmationNumber.textContent = result.ticketNumber || '';
           ticketConfirmationNumber.hidden = !result.ticketNumber;
-          ticketConfirmationMessage.textContent = 'Votre ticket pour l’événement NOVANOD vous a été envoyé à ' + (result.email || 'votre adresse e-mail') + '. Veuillez vérifier votre boîte de réception.';
+          ticketConfirmationMessage.textContent = result.pending
+            ? 'Votre billet est créé (' + (result.ticketNumber || 'NOVANOD') + ') et l’e-mail est en cours de confirmation pour ' + (result.email || 'votre adresse e-mail') + '. Ne relancez pas la réservation : vérifiez votre boîte de réception et vos courriers indésirables dans quelques instants.'
+            : 'Votre ticket pour l’événement NOVANOD a été envoyé à ' + (result.email || 'votre adresse e-mail') + '. Veuillez vérifier votre boîte de réception.';
           ticketConfirmation.classList.add('is-visible');
           ticketConfirmation.setAttribute('aria-hidden', 'false');
           history.pushState({ view: 'ticket-confirmation' }, '', '#ticket-confirmation');
