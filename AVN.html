@@ -488,6 +488,40 @@
       display: none;
     }
 
+    /* Bouton de déconnexion toujours accessible dans l'univers NOVANOD */
+    #fusion-logout {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 180;
+      min-height: 38px;
+      padding: 8px 13px;
+      border: 2px solid var(--cream);
+      border-radius: 12px;
+      background: var(--red-main);
+      color: var(--cream);
+      box-shadow: 0 4px 0 var(--shadow-dark);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    #fusion-logout:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--shadow-dark);
+    }
+    @media (max-width: 480px) {
+      #fusion-logout {
+        top: max(8px, env(safe-area-inset-top));
+        right: max(8px, env(safe-area-inset-right));
+        min-height: 34px;
+        padding: 6px 10px;
+        font-size: 10px;
+      }
+    }
+
     #fusion-layer.is-active {
       display: block;
     }
@@ -1105,6 +1139,7 @@
        SECTION 2 : UNIVERS INTERACTIF FUSION (SCÈNES D & C, NOD'S ROOM, LORE)
        ===================================================================== -->
   <div id="fusion-layer">
+    <button id="fusion-logout" type="button" onclick="handleLogout()" aria-label="Se déconnecter de NOVANOD">SE DÉCONNECTER</button>
     <video id="nod-video" muted loop playsinline preload="metadata">
       <source id="nod-source" src="d.mp4" type="video/mp4">
     </video>
