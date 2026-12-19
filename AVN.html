@@ -758,6 +758,26 @@
     }
     #nod-room-frame.is-open { display: block; }
 
+    .ticket-confirmation {
+      position: fixed; inset: 0; z-index: 130; display: none; align-items: center; justify-content: center;
+      padding: 24px; background: rgba(30,10,12,.94); color: var(--cream); font-family: 'Space Grotesk', sans-serif;
+    }
+    .ticket-confirmation.is-visible { display: flex; }
+    .ticket-confirmation-card {
+      width: min(100%, 520px); padding: clamp(24px,5vw,42px); text-align: center;
+      background: var(--red-main); border: 3px solid var(--cream); border-radius: 20px;
+      box-shadow: 0 9px 0 var(--shadow-dark), 0 12px 0 var(--cream);
+    }
+    .ticket-confirmation-card h2 { font-family: var(--font-heading); font-size: clamp(28px,7vw,42px); margin-bottom: 14px; }
+    .ticket-confirmation-card p { font-size: clamp(14px,3.5vw,17px); line-height: 1.65; }
+    .ticket-confirmation-number { margin: 18px auto; padding: 12px; background: var(--cream); color: var(--dark-brown); border-radius: 10px; font-weight: 800; font-size: 22px; }
+    .ticket-confirmation-return {
+      margin-top: 22px; min-width: 180px; padding: 13px 26px; border: 2px solid var(--cream); border-radius: 10px;
+      background: var(--bg-plum-deep); color: var(--cream); box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream);
+      font: 700 13px 'Space Grotesk',sans-serif; letter-spacing: .08em; cursor: pointer;
+    }
+    .ticket-confirmation-return:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--shadow-dark), 0 3px 0 var(--cream); }
+
     .image-page {
       position: fixed;
       inset: 0;
@@ -1142,10 +1162,19 @@
     <div id="reserve-image-page" class="image-page" aria-label="Réservation">
       <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Réservation">
       <div class="reserve-image-actions">
-        <button type="button" data-action="discover-map" class="reserve-map-button tactile-btn is-disabled-feature" aria-disabled="true">DISCOVER POP UP MAP</button>
+        <button type="button" data-action="reserve-ticket" class="reserve-map-button tactile-btn">RÉSERVER MON TICKET</button>
         <button type="button" data-action="close-image" class="reserve-back-button tactile-btn">RETOUR</button>
       </div>
     </div>
+
+    <section id="ticket-confirmation" class="ticket-confirmation" role="dialog" aria-modal="true" aria-labelledby="ticket-confirmation-title" aria-hidden="true">
+      <div class="ticket-confirmation-card">
+        <h2 id="ticket-confirmation-title">TICKET REÇU !</h2>
+        <p id="ticket-confirmation-message">Votre ticket pour l'événement NOVANOD vous a été envoyé par e-mail. Veuillez vérifier votre boîte de réception.</p>
+        <div id="ticket-confirmation-number" class="ticket-confirmation-number" hidden></div>
+        <button type="button" id="ticket-confirmation-return" class="ticket-confirmation-return">RETOUR</button>
+      </div>
+    </section>
 
     <iframe id="nod-room-frame" title="NODS ROOM" srcdoc="<!DOCTYPE html>
 <html lang=&quot;fr&quot;>
@@ -1931,6 +1960,58 @@
       });
 
       hotspot.addEventListener('click', openSceneC);
+
+      const ticketConfirmation = document.getElementById('ticket-confirmation');
+      const ticketConfirmationNumber = document.getElementById('ticket-confirmation-number');
+      const ticketConfirmationMessage = document.getElementById('ticket-confirmation-message');
+      const ticketReserveButton = reservePage.querySelector('[data-action="reserve-ticket"]');
+      const ticketReturnButton = document.getElementById('ticket-confirmation-return');
+
+      async function reserveEventTicket() {
+        if (!account || !ticketReserveButton) return;
+        ticketReserveButton.disabled = true;
+        const originalLabel = ticketReserveButton.textContent;
+        ticketReserveButton.textContent = 'RÉSERVATION EN COURS…';
+        try {
+          const jwt = await account.createJWT();
+          const executionResponse = await fetch(APPWRITE_ENDPOINT + '/functions/novanod-event-ticket/executions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Appwrite-Project': APPWRITE_PROJECT_ID,
+              'X-Appwrite-JWT': jwt.jwt
+            },
+            body: JSON.stringify({ body: '{}', async: false, method: 'POST', path: '/' })
+          });
+          const execution = await executionResponse.json();
+          let result = {};
+          try { result = JSON.parse(execution.responseBody || '{}'); } catch {}
+          if (!executionResponse.ok || execution.responseStatusCode >= 400 || !result.ok) {
+            throw new Error(result.message || execution.errors || 'La réservation n’a pas abouti. Réessayez.');
+          }
+          closeImagePage();
+          ticketConfirmationNumber.textContent = result.ticketNumber || '';
+          ticketConfirmationNumber.hidden = !result.ticketNumber;
+          ticketConfirmationMessage.textContent = 'Votre ticket pour l’événement NOVANOD vous a été envoyé à ' + (result.email || 'votre adresse e-mail') + '. Veuillez vérifier votre boîte de réception.';
+          ticketConfirmation.classList.add('is-visible');
+          ticketConfirmation.setAttribute('aria-hidden', 'false');
+          history.pushState({ view: 'ticket-confirmation' }, '', '#ticket-confirmation');
+        } catch (err) {
+          showToast(err.message || 'Impossible de réserver pour le moment.');
+        } finally {
+          ticketReserveButton.disabled = false;
+          ticketReserveButton.textContent = originalLabel;
+        }
+      }
+
+      function closeTicketConfirmation() {
+        ticketConfirmation.classList.remove('is-visible');
+        ticketConfirmation.setAttribute('aria-hidden', 'true');
+        if (window.location.hash === '#ticket-confirmation') history.replaceState({ view: 'reserve' }, '', '#reserve');
+        openImagePage(reservePage, 'reserve');
+      }
+      ticketReserveButton?.addEventListener('click', reserveEventTicket);
+      ticketReturnButton?.addEventListener('click', closeTicketConfirmation);
 
       fusionLayer.addEventListener('click', (event) => {
         const target = event.target.closest('[data-action]');
