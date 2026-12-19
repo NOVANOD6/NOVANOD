@@ -1044,12 +1044,10 @@
       if (target) {
         target.classList.add('active');
       }
-      // Le petit logo rond fait double emploi avec le "WELCOME TO NOVANOD"
-      // déjà intégré à la vidéo de fond sur l'accueil (et peut le chevaucher
-      // selon l'écran) : on ne l'affiche donc que sur les AUTRES écrans.
+      // Le logo NOVANOD reste visible sur tous les écrans de la page personnelle.
       const logoContainer = document.querySelector('.top-brand-logo-container');
       if (logoContainer) {
-        logoContainer.style.display = (screenId === 'screen-home') ? 'none' : 'flex';
+        logoContainer.style.display = 'flex';
       }
     }
 
