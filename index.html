@@ -2022,7 +2022,10 @@
         ticketReserveButton.disabled = true;
         const originalLabel = ticketReserveButton.textContent;
         ticketReserveButton.textContent = 'RÉSERVATION EN COURS…';
+        let reservationStage = 'initialisation';
         try {
+          // Identifier précisément l'étape qui échoue si le navigateur ne joint pas Appwrite.
+          reservationStage = 'vérification de la session';
           // Vérifier la session Appwrite réellement active avant de demander le JWT.
           // Cela fonctionne aussi pour une session déjà ouverte (sans reconnexion).
           const currentUser = await account.get();
@@ -2033,6 +2036,7 @@
             throw new Error('Vérifiez votre adresse e-mail avant de réserver votre ticket.');
           }
 
+          reservationStage = 'création du jeton de session (JWT)';
           const jwt = await account.createJWT();
           if (!jwt || !jwt.jwt) {
             throw new Error('Votre session n’a pas pu être validée. Reconnectez-vous à votre compte NOVANOD.');
@@ -2046,6 +2050,7 @@
             .setProject(APPWRITE_PROJECT_ID)
             .setJWT(jwt.jwt);
           const functions = new Appwrite.Functions(ticketClient);
+          reservationStage = 'envoi de la réservation à la fonction Appwrite';
           const execution = await functions.createExecution(
             'novanod-event-ticket',
             '{}',
@@ -2066,7 +2071,9 @@
           ticketConfirmation.setAttribute('aria-hidden', 'false');
           history.pushState({ view: 'ticket-confirmation' }, '', '#ticket-confirmation');
         } catch (err) {
-          showToast(err.message || 'Impossible de réserver pour le moment.');
+          console.error('[NOVANOD réservation] Échec à l’étape : ' + reservationStage, err);
+          const detail = err && err.message ? err.message : 'erreur réseau inconnue';
+          showToast('Échec pendant ' + reservationStage + ' : ' + detail);
         } finally {
           ticketReserveButton.disabled = false;
           ticketReserveButton.textContent = originalLabel;
