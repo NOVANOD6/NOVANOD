@@ -2044,22 +2044,38 @@
 
           // Utiliser un client séparé pour le JWT : le client principal conserve
           // la session par cookie. Appwrite interdit cookie et JWT dans la même requête.
-          const ticketClient = new Appwrite.Client();
-          ticketClient
-            .setEndpoint(APPWRITE_ENDPOINT)
-            .setProject(APPWRITE_PROJECT_ID)
-            .setJWT(jwt.jwt);
-          const functions = new Appwrite.Functions(ticketClient);
           reservationStage = 'envoi de la réservation à la fonction Appwrite';
-          const execution = await functions.createExecution(
-            'novanod-event-ticket',
-            '{}',
-            false,
-            '/',
-            'POST'
+          // Appel REST sans cookie tiers : le JWT est l'unique moyen d'authentification.
+          // Cela évite que le navigateur ajoute des credentials/cookies à la requête CORS.
+          const response = await fetch(
+            APPWRITE_ENDPOINT + '/functions/novanod-event-ticket/executions',
+            {
+              method: 'POST',
+              credentials: 'omit',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Appwrite-Project': APPWRITE_PROJECT_ID,
+                'X-Appwrite-Response-Format': '1.6.0',
+                'x-appwrite-user-jwt': jwt.jwt
+              },
+              body: JSON.stringify({
+                body: '{}',
+                async: false,
+                path: '/',
+                method: 'POST'
+              })
+            }
           );
+          const responseText = await response.text();
+          let execution = {};
+          try { execution = JSON.parse(responseText || '{}'); } catch {}
+          if (!response.ok) {
+            throw new Error(execution.message || execution.type || ('Appwrite HTTP ' + response.status));
+          }
           let result = {};
-          try { result = JSON.parse(execution.responseBody || '{}'); } catch {}
+          try {
+            result = JSON.parse(execution.responseBody || '{}');
+          } catch {}
           if (execution.responseStatusCode >= 400 || !result.ok) {
             throw new Error(result.message || execution.errors || 'La réservation n’a pas abouti. Réessayez.');
           }
