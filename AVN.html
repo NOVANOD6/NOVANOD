@@ -488,25 +488,36 @@
       display: none;
     }
 
-    /* Bouton de déconnexion toujours accessible dans l'univers NOVANOD */
+    /* Déconnexion : icône seule, révélée après la fin du chargement */
     #fusion-logout {
+      display: none;
       position: fixed;
       top: max(12px, env(safe-area-inset-top));
       right: max(12px, env(safe-area-inset-right));
       z-index: 180;
-      min-height: 38px;
-      padding: 8px 13px;
+      width: 42px;
+      height: 42px;
+      padding: 9px;
+      align-items: center;
+      justify-content: center;
       border: 2px solid var(--cream);
       border-radius: 12px;
       background: var(--red-main);
       color: var(--cream);
       box-shadow: 0 4px 0 var(--shadow-dark);
-      font-family: var(--font-body);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .04em;
       cursor: pointer;
       touch-action: manipulation;
+    }
+    #fusion-logout.is-visible { display: flex; }
+    #fusion-logout svg {
+      display: block;
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     #fusion-logout:active {
       transform: translateY(3px);
@@ -516,9 +527,9 @@
       #fusion-logout {
         top: max(8px, env(safe-area-inset-top));
         right: max(8px, env(safe-area-inset-right));
-        min-height: 34px;
-        padding: 6px 10px;
-        font-size: 10px;
+        width: 38px;
+        height: 38px;
+        padding: 7px;
       }
     }
 
@@ -1139,7 +1150,9 @@
        SECTION 2 : UNIVERS INTERACTIF FUSION (SCÈNES D & C, NOD'S ROOM, LORE)
        ===================================================================== -->
   <div id="fusion-layer">
-    <button id="fusion-logout" type="button" onclick="handleLogout()" aria-label="Se déconnecter de NOVANOD">SE DÉCONNECTER</button>
+    <button id="fusion-logout" type="button" onclick="handleLogout()" aria-label="Se déconnecter de NOVANOD" title="Se déconnecter">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+    </button>
     <video id="nod-video" muted loop playsinline preload="metadata">
       <source id="nod-source" src="d.mp4" type="video/mp4">
     </video>
@@ -1800,6 +1813,8 @@
         if (introProgressDone && introVideoReady) {
           introLoader.classList.add('is-hidden');
           introLoader.setAttribute('aria-hidden', 'true');
+          const logoutButton = document.getElementById('fusion-logout');
+          if (logoutButton) logoutButton.classList.add('is-visible');
         }
       }
 
