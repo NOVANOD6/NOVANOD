@@ -230,70 +230,33 @@ test('admin : outils de maintenance et liens des pages légales sont présents',
 });
 
 
-test('NOD’S ROOM : le clic ouvre réellement le panneau dans la fusion embarquée', async ({ page }) => {
-  await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const fusionFrame = page.frameLocator('#fusion-experience-frame');
-  await expect(page.locator('#fusion-experience-frame')).toHaveCount(1);
-  await expect(fusionFrame.locator('#nods-room-direct')).toHaveCount(1);
-  await expect(fusionFrame.locator('#nod-room-frame')).toHaveCount(1);
-
-  // Simuler uniquement l’état visuel de la scène C, sans authentification
-  // ni action externe (achat, notification ou envoi de message).
-  await page.locator('#fusion-experience-frame').evaluate(frame => {
-    frame.contentDocument.body.classList.add('scene-c');
-    frame.contentDocument.body.classList.remove('overlay-open');
-  });
-
-  const roomFrame = fusionFrame.locator('#nod-room-frame');
-  await expect(fusionFrame.locator('#nods-room-direct')).toBeVisible();
-  await fusionFrame.locator('#nods-room-direct').click({ force: true });
-
-  await expect(roomFrame).toHaveAttribute('aria-hidden', 'false');
-  await expect(roomFrame).toHaveCSS('display', 'block');
-  await expect(roomFrame).toHaveCSS('visibility', 'visible');
-  const opened = await roomFrame.evaluate(frame => ({
-    width: frame.getBoundingClientRect().width,
-    height: frame.getBoundingClientRect().height,
-    pointerEvents: getComputedStyle(frame).pointerEvents,
-    zIndex: getComputedStyle(frame).zIndex,
-  }));
-  expect(opened.width).toBeGreaterThan(0);
-  expect(opened.height).toBeGreaterThan(0);
-  expect(opened.pointerEvents).toBe('auto');
-  expect(Number(opened.zIndex)).toBeGreaterThanOrEqual(1000);
-  await expect(fusionFrame.locator('body')).toHaveClass(/overlay-open/);
-});
-
-test('l’expérience fusion est intégrée dans index.html et se charge depuis son iframe embarquée', async ({ page }) => {
-  const pageErrors = [];
-  page.on('pageerror', error => pageErrors.push(error.message));
-  const response = await page.goto('/', { waitUntil: 'domcontentloaded' });
+test('index.html démarre sur les choix inscription et connexion, sans intégrer fusion', async ({ page }) => {
+  const response = await page.goto('./', { waitUntil: 'domcontentloaded' });
   expect(response).not.toBeNull();
   expect(response.status()).toBeLessThan(400);
-  await expect(page.locator('#screen-fusion')).toHaveCount(1);
-  await expect(page.locator('#fusion-experience-frame')).toHaveCount(1);
-  await page.waitForFunction(() => {
-    const frame = document.getElementById('fusion-experience-frame');
-    const doc = frame && frame.contentDocument;
-    return !!(doc && doc.querySelector('#nod-video') && doc.querySelector('#nod-hotspot') &&
-      doc.querySelector('#scene-c-ui') && doc.querySelector('#nod-room-frame') &&
-      doc.querySelector('#fusion-profile-open') && doc.querySelector('#fusion-menu-open'));
-  }, { timeout: 20000 });
-  const embedded = await page.locator('#fusion-experience-frame').evaluate(frame => ({
-    title: frame.contentDocument.title,
-    video: !!frame.contentDocument.querySelector('#nod-video'),
-    sceneC: !!frame.contentDocument.querySelector('#scene-c-ui'),
-    room: !!frame.contentDocument.querySelector('#nod-room-frame'),
-    profile: !!frame.contentDocument.querySelector('#fusion-profile-open'),
-    menu: !!frame.contentDocument.querySelector('#fusion-menu-open'),
-  }));
-  expect(embedded).toEqual({
-    title: 'NOVANOD',
-    video: true,
-    sceneC: true,
-    room: true,
-    profile: true,
-    menu: true,
-  });
-  expect(pageErrors, pageErrors.join('\\n')).toEqual([]);
+  await expect(page.locator('#screen-home')).toBeVisible();
+  await expect(page.getByRole('button', { name: "S'inscrire" })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Se connecter' })).toBeVisible();
+  await expect(page.locator('#fusion-experience-frame')).toHaveCount(0);
+  await page.getByRole('button', { name: "S'inscrire" }).click();
+  await expect(page.locator('#screen-role')).toBeVisible();
 });
+
+test('NOD’S ROOM : le clic ouvre l’iframe depuis fusion.html autonome', async ({ page }) => {
+  const response = await page.goto('fusion.html', { waitUntil: 'domcontentloaded' });
+  expect(response).not.toBeNull();
+  expect(response.status()).toBeLessThan(400);
+  const hotspot = page.locator('#nod-hotspot');
+  const sceneC = page.locator('#scene-c-ui');
+  const roomButton = page.locator('#nodsroom-trigger');
+  const roomFrame = page.locator('#nod-room-frame');
+
+  await expect(hotspot).toBeVisible();
+  await hotspot.click({ force: true });
+  await expect(sceneC).toBeVisible();
+  await expect(roomButton).toBeVisible();
+  await roomButton.click({ force: true });
+  await expect(roomFrame).toHaveClass(/is-open/);
+  await expect(roomFrame).toHaveCSS('display', 'block');
+});
+
