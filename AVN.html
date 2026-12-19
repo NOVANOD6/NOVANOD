@@ -1973,7 +1973,21 @@
         const originalLabel = ticketReserveButton.textContent;
         ticketReserveButton.textContent = 'RÉSERVATION EN COURS…';
         try {
+          // Vérifier la session Appwrite réellement active avant de demander le JWT.
+          // Cela fonctionne aussi pour une session déjà ouverte (sans reconnexion).
+          const currentUser = await account.get();
+          if (!currentUser || !currentUser.$id) {
+            throw new Error('Connectez-vous à votre compte NOVANOD pour réserver.');
+          }
+          if (!currentUser.emailVerification) {
+            throw new Error('Vérifiez votre adresse e-mail avant de réserver votre ticket.');
+          }
+
           const jwt = await account.createJWT();
+          if (!jwt || !jwt.jwt) {
+            throw new Error('Votre session n’a pas pu être validée. Reconnectez-vous à votre compte NOVANOD.');
+          }
+
           const executionResponse = await fetch(APPWRITE_ENDPOINT + '/functions/novanod-event-ticket/executions', {
             method: 'POST',
             headers: {
