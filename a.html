@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOVANOD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-plum: #4D1A27;
+  --bg-plum-deep: #3C121D;
+  --shadow-dark: #1E0A0C;
+  --cream: #F9F4E8;
+  --cream-soft: #F7F2E4;
+  --red-main: #E43B46;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg-plum);
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+}
+
+/* ================= VIDÉO PRINCIPALE (SCÈNES D & C) ================= */
+#nod-video {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100vw;
+  height: 100dvh;
+  display: block;
+  object-fit: contain;
+  object-position: center center;
+  background: var(--scene-bg, #4D1A27);
+}
+
+@media (max-width: 1024px) and (orientation: portrait) {
+  #nod-video {
+    object-fit: cover;
+  }
+}
+
+/* Zone cliquable invisible de la Scène D */
+#nod-hotspot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#nod-hotspot[hidden] {
+  display: none;
+}
+
+/* ================= ÉCRAN DE CHARGEMENT ================= */
+#intro-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #FAF7D2 url("loarding.png") center center / cover no-repeat;
+  color: #E45440;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 320ms ease, visibility 0s linear 320ms;
+}
+#intro-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#loader-container {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  transform: translate(-50%, -50%);
+  width: 226px;
+  max-width: calc(100vw - 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.loading-label {
+  margin: 0 0 clamp(12px, 2.2vh, 20px);
+  color: #E45440;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(18px, 4.5vw, 24px);
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.bracket-loader-wrapper {
+  width: 226px;
+  height: 22px;
+  max-width: calc(100vw - 32px);
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+.bracket-loader-wrapper svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform: scaleY(.725);
+  transform-origin: top center;
+}
+.bracket-loader-wrapper:active {
+  transform: scale(.992);
+}
+#loading-fill-rect.is-animating {
+  animation: fillProgress3s 3s linear forwards;
+}
+@keyframes fillProgress3s {
+  from { width: 0; }
+  to { width: 820px; }
+}
+@media (max-width: 600px) and (orientation: landscape) {
+  #loader-container { margin-top: clamp(28px, 12vh, 90px); }
+  .loading-label { margin-bottom: 8px; }
+}
+@media (min-width: 601px) and (orientation: portrait) {
+  #loader-container { margin-top: clamp(120px, 24vh, 260px); }
+}
+@media (min-width: 601px) and (orientation: landscape) {
+  #loader-container { margin-top: clamp(36px, 13vh, 130px); }
+}
+
+/* ================= INTERFACE SCÈNE C ================= */
+#scene-c-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 180ms ease;
+}
+body.scene-c #scene-c-ui {
+  opacity: 1;
+  visibility: visible;
+}
+#scene-c-ui[hidden] {
+  display: none;
+}
+
+#scene-c-layout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  container-type: inline-size;
+}
+
+/* Bulle rouge des 3 actions */
+.scene-c-panel {
+  position: absolute;
+  left: 7.14%;
+  top: 42.2%;
+  width: 54.86%;
+  height: 26%;
+  pointer-events: none;
+}
+.scene-c-bubble-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.scene-c-bubble-content {
+  position: absolute;
+  left: 0;
+  top: 1.6%;
+  width: 89.583%;
+  height: 86.5%;
+  padding: 0 3.1429cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5cqw;
+  pointer-events: none;
+}
+.scene-c-action {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  padding: 1.7143cqw 2.2857cqw;
+  border: 2px solid var(--cream);
+  border-radius: 10px;
+  background-color: var(--red-main);
+  color: var(--cream);
+  box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.7143cqw;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: transform .08s cubic-bezier(.22, 1, .36, 1), box-shadow .08s ease;
+}
+.scene-c-action:hover {
+  filter: brightness(1.04);
+}
+.scene-c-action:active,
+.scene-c-action.is-pressed {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--shadow-dark), 0 3px 0 var(--cream);
+}
+
+/* Bouton POP UP NOD'S ROOM */
+.scene-c-room {
+  position: absolute;
+  left: 7.14%;
+  top: 75.2%;
+  transform: translateY(33.333%);
+  z-index: 15;
+  width: 50.2857cqw;
+  padding: 2.0277cqw 3.6497cqw;
+  background-color: var(--cream-soft);
+  border: 2px solid var(--shadow-dark);
+  border-radius: 8px;
+  box-shadow: 0 3.5px 0 var(--shadow-dark), 0 5px 0 var(--cream-soft);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform .08s cubic-bezier(.22, 1, .36, 1), box-shadow .08s ease;
+}
+.scene-c-room:hover {
+  filter: brightness(1.02);
+}
+.scene-c-room:active,
+.scene-c-room.is-pressed {
+  transform: translateY(calc(33.333% + 4px));
+  box-shadow: 0 1px 0 var(--shadow-dark), 0 2px 0 var(--cream-soft);
+}
+.nodsroom-sub-top {
+  font-size: 2.2303cqw;
+  font-weight: 700;
+  letter-spacing: .09em;
+  line-height: 1.15;
+  color: #24090F;
+  text-transform: uppercase;
+}
+.nodsroom-title-main {
+  font-size: 4.0554cqw;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1.15;
+  color: var(--red-main);
+  text-transform: uppercase;
+  margin: .4054cqw 0;
+}
+.nodsroom-date-bottom {
+  font-size: 2.2303cqw;
+  font-weight: 700;
+  letter-spacing: .09em;
+  line-height: 1.15;
+  color: #24090F;
+}
+
+/* ================= IFRAME NOD'S ROOM ================= */
+#nod-room-frame {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100vw;
+  height: 100dvh;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-plum);
+}
+#nod-room-frame.is-open {
+  display: block;
+}
+
+/* ================= PAGES IMAGES (LORE & RESERVE) ================= */
+.image-page {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: 100vw;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--image-edge-color, #4D1A27);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 170ms ease, transform 170ms ease, visibility 0s linear 170ms;
+}
+.image-page.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity 170ms ease, transform 170ms ease, visibility 0s;
+}
+.image-page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100vw;
+  max-height: 100dvh;
+  object-fit: contain;
+  object-position: center center;
+  background: var(--image-edge-color, #4D1A27);
+}
+@media (max-width: 1024px) and (orientation: portrait) {
+  .image-page img {
+    object-fit: cover;
+  }
+}
+
+/* --- Spécifique page LORE --- */
+#lore-image-page {
+  align-items: flex-start;
+}
+#lore-image-page img {
+  height: calc(100dvh - clamp(95px, 15vh, 130px));
+  max-height: calc(100dvh - clamp(95px, 15vh, 130px));
+}
+.lore-return-control {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 12px);
+  transform: translate(-50%, -33.333%);
+  z-index: 60;
+  width: clamp(210px, 30vw, 300px);
+  min-width: 210px;
+  min-height: 60px;
+  padding: 15px 34px;
+  border: 2px solid var(--cream);
+  border-radius: 10px;
+  background-color: var(--bg-plum-deep);
+  color: var(--cream);
+  box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  transition: transform .08s cubic-bezier(.22, 1, .36, 1), box-shadow .08s ease;
+}
+.lore-return-control:active,
+.lore-return-control.is-pressed {
+  transform: translate(-50%, calc(-33.333% + 4.5px));
+  box-shadow: 0 1px 0 var(--shadow-dark), 0 2.5px 0 var(--cream);
+}
+
+@media (orientation: landscape), (min-width: 1025px) {
+  .lore-return-control {
+    width: clamp(120px, 15vw, 160px);
+    min-width: 120px;
+    min-height: 36px;
+    padding: 8px 20px;
+    font-size: 10px;
+    border-width: 1.5px;
+    border-radius: 7px;
+    box-shadow: 0 3px 0 var(--shadow-dark), 0 4.5px 0 var(--cream);
+  }
+}
+
+/* --- Spécifique page RESERVE --- */
+.reserve-image-actions {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(65px, 12vh, 105px);
+  transform: translateX(-50%);
+  width: min(88vw, 340px);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2vh, 18px);
+  pointer-events: auto;
+}
+.reserve-image-actions button {
+  width: auto;
+  max-width: 100%;
+  padding: clamp(9px, 1.8vh, 12px) clamp(16px, 4vw, 24px);
+  border: 2px solid var(--cream);
+  border-radius: 9px;
+  color: var(--cream);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(10px, 2.7vw, 13px);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .08s cubic-bezier(.22, 1, .36, 1), box-shadow .08s ease;
+}
+.reserve-map-button {
+  background: var(--red-main);
+}
+.reserve-back-button {
+  background: var(--bg-plum-deep);
+}
+.reserve-image-actions button:active,
+.reserve-image-actions button.is-pressed {
+  transform: translateY(4.5px);
+  box-shadow: 0 1px 0 var(--shadow-dark), 0 2.5px 0 var(--cream);
+}
+
+@media (orientation: landscape) {
+  .reserve-image-actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    bottom: clamp(32px, 8vh, 72px);
+    width: min(80vw, 640px);
+    gap: clamp(8px, 1.5vw, 18px);
+  }
+  .reserve-image-actions button {
+    padding: clamp(7px, 1.1vh, 10px) clamp(12px, 1.8vw, 20px);
+    font-size: clamp(9px, 1vw, 12px);
+    border-width: 1.5px;
+    border-radius: 8px;
+    box-shadow: 0 3.5px 0 var(--shadow-dark), 0 5px 0 var(--cream);
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- VIDÉO DE FOND -->
+<video id="nod-video" autoplay muted loop playsinline preload="auto">
+  <source id="nod-source" src="d.mp4" type="video/mp4">
+</video>
+
+<!-- ÉCRAN DE CHARGEMENT -->
+<div id="intro-loader" role="status">
+  <main id="loader-container" title="Cliquer pour relancer le chargement" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="LOADING._.">
+    <h1 class="loading-label">LOADING._.</h1>
+    <div id="bracket-bar" class="bracket-loader-wrapper">
+      <svg viewBox="0 0 820 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="bracket-inner-clip">
+            <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z"/>
+          </clipPath>
+        </defs>
+        <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z" fill="#FFFDF2"/>
+        <g clip-path="url(#bracket-inner-clip)">
+          <rect id="loading-fill-rect" x="0" y="0" width="0" height="110" fill="#471520"/>
+        </g>
+        <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z" fill="none" stroke="#E45440" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="square"/>
+      </svg>
+    </div>
+  </main>
+</div>
+
+<!-- ZONE INTERACTIVE SCÈNE D -->
+<button id="nod-hotspot" type="button" aria-label="Continuer vers la scène C"></button>
+
+<!-- INTERFACE SCÈNE C -->
+<div id="scene-c-ui" aria-label="Navigation de la scène C" hidden>
+  <div id="scene-c-layout">
+    <div class="scene-c-panel">
+      <svg class="scene-c-bubble-svg" viewBox="0 0 192 126" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 15 8.5 H 190 V 8.5 L 172 28.5 V 104.5 A 13 13 0 0 1 159 117.5 H 15 A 13 13 0 0 1 2 104.5 V 21.5 A 13 13 0 0 1 15 8.5 Z" fill="#1E0A0C" stroke="#F9F4E8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+        <line x1="190" y1="2" x2="190" y2="8.5" stroke="#F9F4E8" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 15 2 H 190 L 172 22 V 98 A 13 13 0 0 1 159 111 H 15 A 13 13 0 0 1 2 98 V 15 A 13 13 0 0 1 15 2 Z" fill="#E43B46" stroke="#F9F4E8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+      <div class="scene-c-bubble-content">
+        <button class="scene-c-action tactile-btn" data-action="episodes" type="button">EPISODES</button>
+        <button class="scene-c-action tactile-btn" data-action="lore" type="button">LORE (THE STORY)</button>
+        <button class="scene-c-action tactile-btn" data-action="store" type="button">NOD STORE</button>
+      </div>
+    </div>
+
+    <button type="button" id="nodsroom-trigger" data-action="open-room" class="scene-c-room tactile-btn" aria-label="Open NOD’S ROOM">
+      <span class="nodsroom-sub-top">POP UP</span>
+      <span class="nodsroom-title-main">NOD’S ROOM</span>
+      <span class="nodsroom-date-bottom">29/12/26</span>
+    </button>
+  </div>
+</div>
+
+<!-- PAGE LORE -->
+<div id="lore-image-page" class="image-page" aria-label="Lore The Story">
+  <img src="https://novanod6.github.io/NOVANOD/imep.png" alt="Lore — The Story">
+  <button type="button" data-action="close-image" class="lore-return-control tactile-btn" aria-label="Fermer LORE">RETOUR</button>
+</div>
+
+<!-- PAGE RESERVE -->
+<div id="reserve-image-page" class="image-page" aria-label="Réservation">
+  <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Réservation">
+  <div class="reserve-image-actions">
+    <button type="button" data-action="discover-map" class="reserve-map-button tactile-btn">DISCOVER POP UP MAP</button>
+    <button type="button" data-action="close-image" class="reserve-back-button tactile-btn">RETOUR</button>
+  </div>
+</div>
+
+<!-- FENÊTRE NOD'S ROOM -->
+<iframe id="nod-room-frame" title="NODS ROOM" srcdoc="<!DOCTYPE html>
+<html lang=&quot;fr&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+<title>POP UP NOD'S ROOM — NOVANOD™</title>
+<script src=&quot;https://cdn.tailwindcss.com&quot;></script>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<style>
+  :root {
+    --bg-plum: #4D1A27;
+    --bg-plum-deep: #38111B;
+    --shadow-dark: #1E0A0C;
+    --cream-border: #F9F4E8;
+    --pink-card: #FCEBEB;
+    --red-main: #E43B46;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--bg-plum);
+    color: var(--cream-border);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    user-select: none;
+  }
+  body.room-page {
+    padding: 12px 16px 18px !important;
+    gap: 18px;
+  }
+  .top-badge {
+    background-color: var(--pink-card);
+    border: 2px solid var(--cream-border);
+    border-radius: 8px;
+    box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream-border);
+    min-width: 220px !important;
+    padding: 12px 24px !important;
+  }
+  .retro-btn-red, .retro-btn-retour {
+    border: 2px solid var(--cream-border);
+    border-radius: 8px;
+    color: var(--cream-border);
+    box-shadow: 0 4.5px 0 var(--shadow-dark), 0 6.5px 0 var(--cream-border);
+    transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.08s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .retro-btn-red { background-color: var(--red-main); }
+  .retro-btn-retour { background-color: var(--bg-plum-deep); }
+  .retro-btn-red:active, .retro-btn-red.is-pressed,
+  .retro-btn-retour:active, .retro-btn-retour.is-pressed {
+    transform: translateY(4.5px);
+    box-shadow: 0 1px 0 var(--shadow-dark), 0 2.5px 0 var(--cream-border);
+  }
+  .room-main {
+    margin-top: clamp(20px, 4vh, 40px) !important;
+    margin-bottom: auto !important;
+    padding: 10px 0 !important;
+    gap: 20px !important;
+  }
+  .copy-en {
+    color: var(--cream-border);
+    font-size: clamp(19px, 2.8vw, 22px) !important;
+    line-height: 1.5 !important;
+    max-width: 390px !important;
+  }
+  .room-actions { gap: 18px !important; padding-top: 6px !important; }
+  .room-actions > div { width: 100%; gap: 12px !important; }
+  .room-actions > div > .room-action-btn {
+    flex: 1 1 0;
+    width: 50%;
+    min-width: 0;
+    min-height: 58px;
+    padding: 14px 10px !important;
+    font-size: clamp(11px, 1.7vw, 14px) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .room-actions > .retro-btn-retour.room-action-btn {
+    width: 100%;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+</head>
+<body class=&quot;room-page flex flex-col items-center justify-start min-h-screen px-4&quot;>
+  <header class=&quot;w-full flex flex-col items-center mt-2&quot;>
+    <div class=&quot;top-badge flex flex-col items-center justify-center text-center&quot;>
+      <span class=&quot;text-[10px] font-bold tracking-[0.14em] text-[#1E0A0C] uppercase leading-none&quot;>POP UP</span>
+      <h1 class=&quot;text-[21px] font-bold tracking-tight text-[#E43B46] uppercase leading-tight mt-0.5&quot;>NOD’S ROOM</h1>
+    </div>
+  </header>
+
+  <main class=&quot;room-main w-full max-w-[420px] flex flex-col items-center text-center&quot;>
+    <section aria-label=&quot;English description&quot; class=&quot;copy-en font-normal px-2&quot;>
+      <p>
+        Discover <strong class=&quot;font-bold text-[#F9F4E8]&quot;>NOVANOD</strong>, a utopia where everyone exists as they are. Lock in <strong class=&quot;font-bold text-[#F9F4E8]&quot;>December 29</strong> and dive straight into <strong class=&quot;font-bold text-[#F9F4E8]&quot;>NOD's room.</strong>
+      </p>
+    </section>
+
+    <section aria-label=&quot;Actions&quot; class=&quot;room-actions w-full flex flex-col items-center&quot;>
+      <div class=&quot;w-full flex items-center justify-center&quot;>
+        <button type=&quot;button&quot; data-room-action=&quot;reserve&quot; class=&quot;retro-btn-red room-action-btn font-bold tracking-wider uppercase&quot;>RESERVE</button>
+        <button type=&quot;button&quot; data-room-action=&quot;map&quot; class=&quot;retro-btn-red room-action-btn font-bold tracking-wider uppercase&quot;>DISCOVER POP UP MAP</button>
+      </div>
+      <button type=&quot;button&quot; data-room-action=&quot;back&quot; class=&quot;retro-btn-retour room-action-btn font-bold tracking-wider uppercase&quot;>RETOUR</button>
+    </section>
+  </main>
+
+  <footer class=&quot;text-center mb-1&quot;>
+    <p class=&quot;text-[9.5px] text-[#7D3A4A] font-medium tracking-wide&quot;>©2026 NOVANOD™, all rights reserved</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('pointerdown', () => btn.classList.add('is-pressed'));
+      const release = () => btn.classList.remove('is-pressed');
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointerleave', release);
+      btn.addEventListener('pointercancel', release);
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.roomAction;
+        if (act) parent.postMessage({ type: 'novanod-room', action: act }, '*');
+      });
+    });
+  </script>
+</body>
+</html>"></iframe>
+
+<script>
+(function() {
+  const video = document.getElementById('nod-video');
+  const source = document.getElementById('nod-source');
+  const hotspot = document.getElementById('nod-hotspot');
+  const sceneCUI = document.getElementById('scene-c-ui');
+  const sceneCLayout = document.getElementById('scene-c-layout');
+  const roomFrame = document.getElementById('nod-room-frame');
+  const lorePage = document.getElementById('lore-image-page');
+  const reservePage = document.getElementById('reserve-image-page');
+
+  const introLoader = document.getElementById('intro-loader');
+  const fillRect = document.getElementById('loading-fill-rect');
+  const barWrapper = document.getElementById('bracket-bar');
+  const loaderContainer = document.getElementById('loader-container');
+
+  let isSceneC = false;
+  let activeImagePage = null;
+
+  /* ================= 1. GESTION DU CHARGEMENT ================= */
+  let introProgressDone = false;
+  let introVideoReady = false;
+  let loaderStartTime = null;
+  let loaderRafId = null;
+
+  function hideIntroLoaderWhenReady() {
+    if (introProgressDone && introVideoReady) {
+      introLoader.classList.add('is-hidden');
+      introLoader.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function trackLoaderProgress(timestamp) {
+    if (loaderStartTime === null) loaderStartTime = timestamp;
+    const elapsed = timestamp - loaderStartTime;
+    const pct = Math.min(100, Math.round((elapsed / 3000) * 100));
+    loaderContainer.setAttribute('aria-valuenow', String(pct));
+    if (elapsed < 3000) {
+      loaderRafId = requestAnimationFrame(trackLoaderProgress);
+    } else {
+      introProgressDone = true;
+      hideIntroLoaderWhenReady();
+    }
+  }
+
+  function restartLoading() {
+    if (loaderRafId) cancelAnimationFrame(loaderRafId);
+    fillRect.classList.remove('is-animating');
+    fillRect.setAttribute('width', '0');
+    void fillRect.getBoundingClientRect().width;
+    fillRect.classList.add('is-animating');
+    loaderStartTime = null;
+    introProgressDone = false;
+    loaderContainer.setAttribute('aria-valuenow', '0');
+    loaderRafId = requestAnimationFrame(trackLoaderProgress);
+  }
+
+  function markVideoReady() {
+    introVideoReady = true;
+    hideIntroLoaderWhenReady();
+  }
+
+  restartLoading();
+  barWrapper.addEventListener('click', restartLoading);
+  if (video.readyState >= 3) markVideoReady();
+  else video.addEventListener('canplay', markVideoReady, { once: true });
+  setTimeout(markVideoReady, 5000);
+
+  /* ================= 2. ADAPTATION DES COULEURS & POSITIONS ================= */
+  function sampleElementEdgeColor(el, isVideo) {
+    try {
+      const w = isVideo ? el.videoWidth : el.naturalWidth;
+      const h = isVideo ? el.videoHeight : el.naturalHeight;
+      if (!w || !h) return null;
+      const canvas = document.createElement('canvas');
+      canvas.width = 64;
+      canvas.height = 64;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(el, 0, 0, 64, 64);
+      const data = ctx.getImageData(0, 0, 64, 64).data;
+      const channels = [[], [], []];
+      for (let p = 2; p < 62; p++) {
+        for (const [x, y] of [[p, 1], [p, 62], [1, p], [62, p]]) {
+          const i = (y * 64 + x) * 4;
+          for (let c = 0; c < 3; c++) channels[c].push(data[i + c]);
+        }
+      }
+      const rgb = channels.map(v => {
+        v.sort((a, b) => a - b);
+        return v[Math.floor(v.length / 2)];
+      });
+      return '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join('');
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function syncVideoBackground() {
+    const color = sampleElementEdgeColor(video, true);
+    if (color) {
+      document.documentElement.style.setProperty('--scene-bg', color);
+      document.body.style.backgroundColor = color;
+    }
+  }
+
+  function applyImageEdgeColor(page) {
+    const img = page.querySelector('img');
+    const run = () => {
+      const color = sampleElementEdgeColor(img, false) || '#4D1A27';
+      page.style.setProperty('--image-edge-color', color);
+      page.style.backgroundColor = color;
+      img.style.backgroundColor = color;
+    };
+    if (img.complete) run();
+    else img.addEventListener('load', run, { once: true });
+  }
+
+  applyImageEdgeColor(lorePage);
+  applyImageEdgeColor(reservePage);
+
+  // Placement Hotspot Scène D
+  const zone = { left: 0.775, top: 0.475, width: 0.21, height: 0.28 };
+  function placeHotspot() {
+    if (isSceneC || !video.videoWidth || !video.videoHeight) return;
+    const w = document.documentElement.clientWidth;
+    const h = document.documentElement.clientHeight;
+    const scale = Math.min(w / video.videoWidth, h / video.videoHeight);
+    const renderedW = video.videoWidth * scale;
+    const renderedH = video.videoHeight * scale;
+    const offsetX = (w - renderedW) / 2;
+    const offsetY = (h - renderedH) / 2;
+    hotspot.style.left = (offsetX + renderedW * zone.left) + 'px';
+    hotspot.style.top = (offsetY + renderedH * zone.top) + 'px';
+    hotspot.style.width = (renderedW * zone.width) + 'px';
+    hotspot.style.height = (renderedH * zone.height) + 'px';
+  }
+
+  // Placement UI Scène C calé exactement sur le rendu vidéo
+  function placeSceneCUI() {
+    if (!isSceneC || !video.videoWidth || !video.videoHeight) return;
+    const w = document.documentElement.clientWidth;
+    const h = document.documentElement.clientHeight;
+    const fit = getComputedStyle(video).objectFit;
+    const scale = fit === 'cover'
+      ? Math.max(w / video.videoWidth, h / video.videoHeight)
+      : Math.min(w / video.videoWidth, h / video.videoHeight);
+    const renderedW = video.videoWidth * scale;
+    const renderedH = video.videoHeight * scale;
+    sceneCLayout.style.left = ((w - renderedW) / 2) + 'px';
+    sceneCLayout.style.top = ((h - renderedH) / 2) + 'px';
+    sceneCLayout.style.width = renderedW + 'px';
+    sceneCLayout.style.height = renderedH + 'px';
+    sceneCUI.hidden = false;
+  }
+
+  video.addEventListener('loadedmetadata', () => {
+    placeHotspot();
+    placeSceneCUI();
+  });
+  video.addEventListener('loadeddata', syncVideoBackground);
+  window.addEventListener('resize', () => { placeHotspot(); placeSceneCUI(); }, { passive: true });
+  window.addEventListener('orientationchange', () => { placeHotspot(); placeSceneCUI(); }, { passive: true });
+
+  /* ================= 3. NAVIGATION ENTRE LES ÉCRANS ================= */
+  function openSceneC() {
+    if (isSceneC) return;
+    isSceneC = true;
+    document.body.classList.add('scene-c');
+    hotspot.hidden = true;
+    sceneCUI.hidden = false;
+    source.src = 'c.mp4';
+    video.loop = true;
+    video.load();
+    video.play().catch(() => {});
+    placeSceneCUI();
+    history.pushState({ view: 'scene-c' }, '', '#scene-c');
+  }
+
+  function backToSceneD() {
+    isSceneC = false;
+    document.body.classList.remove('scene-c');
+    sceneCUI.hidden = true;
+    hotspot.hidden = false;
+    source.src = 'd.mp4';
+    video.loop = true;
+    video.load();
+    video.play().catch(() => {});
+    placeHotspot();
+  }
+
+  function openNodsRoom() {
+    video.pause();
+    roomFrame.classList.add('is-open');
+    if (roomFrame.contentWindow) {
+      roomFrame.contentWindow.scrollTo(0, 0);
+    }
+    history.pushState({ view: 'room' }, '', '#room');
+  }
+
+  function closeNodsRoom() {
+    roomFrame.classList.remove('is-open');
+    video.play().catch(() => {});
+    placeSceneCUI();
+  }
+
+  function openImagePage(page, hashName) {
+    lorePage.classList.remove('is-open');
+    reservePage.classList.remove('is-open');
+    activeImagePage = page;
+    page.classList.add('is-open');
+    history.pushState({ view: hashName }, '', '#' + hashName);
+  }
+
+  function closeImagePage() {
+    if (!activeImagePage) return;
+    activeImagePage.classList.remove('is-open');
+    activeImagePage = null;
+  }
+
+  /* ================= 4. GESTION CENTRALISÉE DES BOUTONS ================= */
+  document.querySelectorAll('.tactile-btn').forEach(btn => {
+    btn.addEventListener('pointerdown', () => btn.classList.add('is-pressed'));
+    const release = () => btn.classList.remove('is-pressed');
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointerleave', release);
+    btn.addEventListener('pointercancel', release);
+  });
+
+  hotspot.addEventListener('click', openSceneC);
+
+  document.addEventListener('click', (event) => {
+    const target = event.target.closest('[data-action]');
+    if (!target) return;
+
+    const action = target.dataset.action;
+    if (action === 'open-room') {
+      openNodsRoom();
+    } else if (action === 'lore') {
+      openImagePage(lorePage, 'lore');
+    } else if (action === 'close-image') {
+      closeImagePage();
+    }
+  });
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== roomFrame.contentWindow) return;
+    const data = event.data;
+    if (!data || data.type !== 'novanod-room') return;
+
+    if (data.action === 'back') {
+      closeNodsRoom();
+    } else if (data.action === 'reserve') {
+      openImagePage(reservePage, 'reserve');
+    }
+  });
+
+  window.addEventListener('popstate', () => {
+    if (activeImagePage) {
+      closeImagePage();
+    } else if (roomFrame.classList.contains('is-open')) {
+      closeNodsRoom();
+    } else if (isSceneC) {
+      backToSceneD();
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (activeImagePage) closeImagePage();
+      else if (roomFrame.classList.contains('is-open')) closeNodsRoom();
+    }
+  });
+})();
+</script>
+</body>
+</html>
