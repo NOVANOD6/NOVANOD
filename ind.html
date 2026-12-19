@@ -1231,26 +1231,6 @@
       }
     }
 
-    function loginSocial(provider) {
-      if (!account) return;
-      try {
-        localStorage.setItem('novanod_pending_role', 'visitor');
-        localStorage.setItem('novanod_pending_provider', String(provider).toLowerCase());
-        account.createOAuth2Session(provider, REDIRECT_URL, REDIRECT_URL);
-      } catch (error) {
-        showToast("Erreur lors de la connexion via " + provider);
-      }
-    }
-
-    function loginSocialWithCheck(provider) {
-      const termsCheckbox = document.getElementById('terms-guest');
-      if (termsCheckbox && !termsCheckbox.checked) {
-        showToast("Veuillez accepter les conditions d'utilisation.");
-        return;
-      }
-      loginSocial(provider);
-    }
-
     async function handleSignup(event) {
       event.preventDefault();
       if (!account) return;
