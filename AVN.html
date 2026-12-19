@@ -2026,14 +2026,14 @@
           // Transmettre le JWT dans les en-têtes de la requête exécutée par la fonction,
           // et non dans les en-têtes de l'appel REST qui crée l'exécution.
           const functions = new Appwrite.Functions(client);
-          const execution = await functions.createExecution({
-            functionId: 'novanod-event-ticket',
-            body: '{}',
-            async: false,
-            xpath: '/',
-            method: 'POST',
-            headers: { 'x-appwrite-user-jwt': jwt.jwt }
-          });
+          const execution = await functions.createExecution(
+            'novanod-event-ticket',
+            '{}',
+            false,
+            '/',
+            'POST',
+            { 'x-appwrite-user-jwt': jwt.jwt }
+          );
           let result = {};
           try { result = JSON.parse(execution.responseBody || '{}'); } catch {}
           if (execution.responseStatusCode >= 400 || !result.ok) {
