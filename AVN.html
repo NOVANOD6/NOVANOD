@@ -2023,11 +2023,14 @@
             throw new Error('Votre session n’a pas pu être validée. Reconnectez-vous à votre compte NOVANOD.');
           }
 
-          // Définir le JWT sur le client Appwrite : le SDK ajoute lui-même
-          // l'en-tête d'authentification réservé. Ne pas le passer dans headers,
-          // car Appwrite interdit les en-têtes personnalisés commençant par x-appwrite.
-          client.setJWT(jwt.jwt);
-          const functions = new Appwrite.Functions(client);
+          // Utiliser un client séparé pour le JWT : le client principal conserve
+          // la session par cookie. Appwrite interdit cookie et JWT dans la même requête.
+          const ticketClient = new Appwrite.Client();
+          ticketClient
+            .setEndpoint(APPWRITE_ENDPOINT)
+            .setProject(APPWRITE_PROJECT_ID)
+            .setJWT(jwt.jwt);
+          const functions = new Appwrite.Functions(ticketClient);
           const execution = await functions.createExecution(
             'novanod-event-ticket',
             '{}',
