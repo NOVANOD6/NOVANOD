@@ -1979,7 +1979,7 @@
             headers: {
               'Content-Type': 'application/json',
               'X-Appwrite-Project': APPWRITE_PROJECT_ID,
-              'X-Appwrite-User-JWT': jwt.jwt
+              'X-Appwrite-JWT': jwt.jwt
             },
             body: JSON.stringify({ body: '{}', async: false, method: 'POST', path: '/' })
           });
