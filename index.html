@@ -2,39 +2,38 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WELCOME TO NOVANOD</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NOVANOD</title>
 
-  <!-- SEO : description standard pour les moteurs de recherche -->
   <meta name="description" content="NOVANOD — site e-commerce de vente de tenues béninoises de marque. Découvrez la collection et commandez en ligne.">
-  <!-- Couleur de la barre du navigateur mobile, assortie à la marque -->
   <meta name="theme-color" content="#E64A38">
 
-  <!-- FAVICON / LOGO DU SITE AVEC VERSIONING FORCÉ (?v=5) -->
   <link rel="icon" type="image/png" href="logo.png?v=5">
   <link rel="shortcut icon" type="image/png" href="logo.png?v=5">
   <link rel="apple-touch-icon" href="logo.png?v=5">
 
-  <!-- MÉTADONNÉES OPEN GRAPH POUR VALIDATION TIKTOK / RÉSEAUX SOCIAUX -->
   <meta property="og:title" content="NOVANOD">
   <meta property="og:description" content="Site e-commerce de vente de tenue de béninoise de marque NOVANOD">
   <meta property="og:image" content="https://novanod6.github.io/NOVANOD/logo.png?v=5">
-  <meta property="og:url" content="https://novanod6.github.io/NOVANOD/">
   <meta property="og:type" content="website">
 
-  <!-- Google Fonts : Fredoka & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* --- VARIABLES NOVANOD AVEC COULEUR CRÈME EXACTE ANALYSÉE --- */
     :root {
-      --red-primary: #E64A38;        /* Rouge corail boutons */
-      --dark-brown: #3B1420;         /* Bordeaux très foncé */
-      --text-red: #D94432;           /* Rouge des titres et textes */
-      --cream-bg: #FFFBD0;           /* Teinte crème exacte harmonisée avec la vidéo */
-      --cream-bg-landscape: #FFF9CC; /* Couleur de la vidéo donnée par l'utilisateur */
+      --red-primary: #E64A38;
+      --red-main: #E43B46;
+      --dark-brown: #3B1420;
+      --bg-plum: #4D1A27;
+      --bg-plum-deep: #3C121D;
+      --shadow-dark: #1E0A0C;
+      --text-red: #D94432;
+      --cream: #F9F4E8;
+      --cream-soft: #F7F2E4;
+      --cream-bg: #FFFBD0;
+      --cream-bg-landscape: #FFF9CC;
       --font-heading: 'Fredoka', sans-serif;
       --font-body: 'Plus Jakarta Sans', sans-serif;
     }
@@ -46,42 +45,46 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* La sélection de texte n'est bloquée que sur les éléments interactifs
-       (boutons, cases à cocher...), pas sur les textes informatifs : un visiteur
-       doit pouvoir copier son e-mail de confirmation, un message d'erreur, etc. */
     button, .btn-3d, .btn-light, .toggle-password, select,
-    input[type="checkbox"], .phone-prefix-select {
+    input[type="checkbox"], .scene-c-action, .scene-c-room {
       user-select: none;
     }
 
-    html {
+    html, body {
       width: 100%;
       height: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
-      background-color: var(--cream-bg);
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
     }
 
-    body {
+    /* ================= LAYER 1 : AUTHENTIFICATION (ind.html) ================= */
+    #auth-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
       width: 100%;
-      height: 100%;
-      min-height: 100vh;
-      min-height: 100dvh;
-      touch-action: manipulation;
-      background-color: transparent; /* Transparent pour laisser apparaître la vidéo en arrière-plan */
+      height: 100dvh;
+      background-color: var(--cream-bg);
       color: var(--text-red);
       font-family: var(--font-body);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end; /* Éléments alignés vers le bas */
+      justify-content: flex-end;
       padding: 6px 15px 10px 15px;
-      position: relative;
       overflow-x: hidden;
       overflow-y: auto;
+      touch-action: manipulation;
+      transition: opacity 280ms ease, visibility 0s linear 280ms;
     }
 
-    /* --- LOGO ROND PLACÉ TOUT EN HAUT SANS BORDURE --- */
+    #auth-layer.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
     .top-brand-logo-container {
       position: fixed;
       top: 8px;
@@ -90,14 +93,9 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      z-index: 10;
-      /* Fond uni "badge" : la vidéo tourne en continu derrière TOUS les
-         écrans (pas seulement l'accueil) et son propre texte "WELCOME TO
-         NOVANOD" peut donc passer à cet endroit sur n'importe quel écran.
-         Ce fond masque proprement la vidéo sous le logo, sur tous les écrans. */
+      z-index: 210;
       background-color: var(--cream-bg);
       border-radius: 50%;
-      box-shadow: none;
       padding: 4px;
     }
 
@@ -106,21 +104,13 @@
       height: 42px;
       border-radius: 50%;
       object-fit: cover;
-      border: none;
-      background: transparent;
       cursor: pointer;
       transition: transform 0.15s ease, width 0.2s ease, height 0.2s ease;
     }
 
-    .top-brand-logo:hover {
-      transform: scale(1.06);
-    }
+    .top-brand-logo:hover { transform: scale(1.06); }
+    .top-brand-logo:active { transform: translateY(2px) scale(0.95); }
 
-    .top-brand-logo:active {
-      transform: translateY(2px) scale(0.95);
-    }
-
-    /* --- VIDÉO DE FOND PLEIN ÉCRAN RESPONSIVE --- */
     .bg-video {
       position: fixed;
       top: 0;
@@ -129,61 +119,37 @@
       height: 100vh;
       object-fit: cover;
       background-color: var(--cream-bg);
-      z-index: 0; /* Visible au-dessus du fond html crème, mais derrière l'interface */
+      z-index: 201;
     }
 
-    /* Bandes invisibles qui masquent le pixel de jonction résiduel (propre à la
-       compression de la vidéo) en le recouvrant d'un trait de couleur identique,
-       positionné dynamiquement en JS (voir updateSeamCover). Masquées par défaut :
-       elles n'existent qu'en mode paysage, là où le letterboxing est utilisé. */
     .seam-cover {
       display: none;
       position: fixed;
       background-color: var(--cream-bg-landscape);
-      z-index: 1;
+      z-index: 202;
       pointer-events: none;
     }
 
-    /* Affichage intégral sans rognage en mode paysage avec fond crème exact */
     @media screen and (orientation: landscape) {
       .bg-video {
         object-fit: contain;
         background-color: var(--cream-bg-landscape);
       }
       .seam-cover { display: block; }
-      /* Téléphone horizontal (petite hauteur) */
-      .top-brand-logo-container {
-        top: 4px;
-      }
-      .top-brand-logo {
-        width: 30px;
-        height: 30px;
-      }
+      .top-brand-logo-container { top: 4px; }
+      .top-brand-logo { width: 30px; height: 30px; }
     }
 
-    /* Tablette (en portrait ou paysage avec hauteur suffisante) */
     @media screen and (min-width: 600px) and (min-height: 501px) {
-      .top-brand-logo-container {
-        top: 14px;
-      }
-      .top-brand-logo {
-        width: 58px;
-        height: 58px;
-      }
+      .top-brand-logo-container { top: 14px; }
+      .top-brand-logo { width: 58px; height: 58px; }
     }
 
-    /* PC & Grands écrans */
     @media screen and (min-width: 1025px) and (min-height: 600px) {
-      .top-brand-logo-container {
-        top: 18px;
-      }
-      .top-brand-logo {
-        width: 68px;
-        height: 68px;
-      }
+      .top-brand-logo-container { top: 18px; }
+      .top-brand-logo { width: 68px; height: 68px; }
     }
 
-    /* Container global Mobile */
     .app-viewport {
       width: 100%;
       max-width: 380px;
@@ -192,18 +158,16 @@
       align-items: center;
       text-align: center;
       position: relative;
-      z-index: 2; /* Placé au-dessus de la vidéo */
+      z-index: 205;
       margin-bottom: 2px;
       margin-top: 40px;
     }
 
-    /* --- TEXTE D'ACCUEIL SÉQUENTIEL CALIBRÉ --- */
     .welcome-text {
       font-family: var(--font-body);
       font-size: 13px;
       font-weight: 700;
       color: #D94432;
-      text-shadow: none;
       line-height: 1.45;
       margin-bottom: 16px;
       padding: 0 10px;
@@ -248,7 +212,6 @@
       94%, 100% { opacity: 0; transform: translateY(-4px); }
     }
 
-    /* Container spécifique pour les boutons d'accueil */
     .home-buttons-group {
       width: 100%;
       display: flex;
@@ -256,7 +219,6 @@
       gap: 0px;
     }
 
-    /* --- TITRES DE SECTION --- */
     .section-title {
       font-family: var(--font-body);
       font-size: 16px;
@@ -269,14 +231,6 @@
       text-align: center;
     }
 
-    .section-title span {
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 14px;
-      text-transform: lowercase;
-    }
-
-    /* --- BOUTONS 3D --- */
     .btn-3d {
       width: 100%;
       height: 44px;
@@ -315,10 +269,7 @@
       box-shadow: 0px 3px 0px var(--dark-brown);
     }
 
-    .btn-3d:active:not(:disabled),
-    .btn-red:active:not(:disabled),
-    .btn-dark:active:not(:disabled),
-    .btn-light:active:not(:disabled) {
+    .btn-3d:active:not(:disabled) {
       transform: translateY(3px) !important;
       box-shadow: 0px 0px 0px rgba(0,0,0,0) !important;
     }
@@ -330,7 +281,6 @@
       box-shadow: 0px 2px 0px var(--dark-brown);
     }
 
-    /* Loader Spinner */
     .btn-spinner {
       width: 16px;
       height: 16px;
@@ -340,11 +290,8 @@
       animation: spin 0.8s linear infinite;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* --- INPUTS --- */
     .input-group {
       width: 100%;
       margin-bottom: 8px;
@@ -377,49 +324,6 @@
       background-color: var(--cream-bg);
     }
 
-    .phone-input-group {
-      display: flex;
-      gap: 6px;
-      width: 100%;
-      margin-bottom: 8px;
-    }
-
-    .phone-prefix-select {
-      height: 40px;
-      border-radius: 12px;
-      border: 2px solid var(--red-primary);
-      background-color: rgba(255, 251, 208, 0.95);
-      padding: 0 12px 0 28px;
-      font-family: var(--font-body);
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--text-red);
-      outline: none;
-      cursor: pointer;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23D94432' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: left 6px center;
-      background-size: 12px;
-    }
-
-    .phone-number-field {
-      flex: 1;
-      height: 40px;
-      border-radius: 12px;
-      border: 2px solid var(--red-primary);
-      background-color: rgba(255, 251, 208, 0.95);
-      padding: 0 12px;
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-red);
-      text-align: center;
-      outline: none;
-    }
-
     .toggle-password {
       position: absolute;
       right: 10px;
@@ -440,7 +344,6 @@
       fill: currentColor;
     }
 
-    /* TERMS BOX */
     .terms-box {
       display: flex;
       align-items: flex-start;
@@ -478,14 +381,11 @@
       font-size: 11.5px;
       font-weight: 800;
       text-decoration: none;
-      margin-top: 0px;
       margin-bottom: 10px;
       cursor: pointer;
     }
 
-    .forgot-link:hover {
-      text-decoration: underline;
-    }
+    .forgot-link:hover { text-decoration: underline; }
 
     .footer-copy {
       font-size: 9.5px;
@@ -496,7 +396,7 @@
       font-weight: 700;
       text-align: center;
       flex-shrink: 0;
-      z-index: 2;
+      z-index: 205;
     }
 
     .view-screen {
@@ -516,7 +416,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* --- TOAST NOTIFICATIONS --- */
     .status-toast {
       position: fixed;
       bottom: 20px;
@@ -544,581 +443,918 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* ==========================================================================
-       AJUSTEMENTS ULTRA-COMPACTS POUR MOBILE PAYSAGE (< 500PX)
-       ========================================================================== */
     @media screen and (orientation: landscape) and (max-height: 500px) {
-      body {
-        justify-content: flex-end;
-        padding: 4px 10px 4px 10px;
-        min-height: 100vh;
-        overflow-y: auto;
-      }
-
-      .app-viewport {
-        max-width: 500px;
-        margin-bottom: 2px;
-        margin-top: 26px;
-      }
-
-      .welcome-text {
-        font-size: 10px;
-        line-height: 1.25;
-        min-height: auto;
-        margin-bottom: 4px;
-        padding: 0 4px;
-      }
-
-      .welcome-text p {
-        margin-bottom: 2px;
-      }
-
-      .section-title {
-        font-size: 11px;
-        margin-bottom: 4px;
-        width: 100% !important;
-        text-align: center;
-      }
-
-      .view-screen.active {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 4px;
-      }
-
-      .view-screen.active .btn-3d,
-      .home-buttons-group .btn-3d {
+      #auth-layer { padding: 4px 10px; }
+      .app-viewport { max-width: 500px; margin-top: 26px; }
+      .welcome-text { font-size: 10px; line-height: 1.25; min-height: auto; margin-bottom: 4px; }
+      .welcome-text p { margin-bottom: 2px; }
+      .section-title { font-size: 11px; margin-bottom: 4px; }
+      .view-screen.active { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px; }
+      .view-screen.active .btn-3d, .home-buttons-group .btn-3d {
         flex: 1 1 45%;
         margin-bottom: 0 !important;
         height: 28px;
         font-size: 10px;
         padding: 0 4px;
         border-radius: 8px;
-        box-shadow: 0px 2px 0px var(--dark-brown);
       }
-
-      .home-buttons-group {
-        display: flex;
-        flex-direction: row;
-        gap: 6px;
-        width: 100%;
-      }
-
-      .view-screen.active .btn-light {
-        flex: 1 1 100%;
-        height: 26px;
-        font-size: 10px;
-        margin-top: 2px !important;
-      }
-
-      form {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-        justify-content: center;
-        width: 100%;
-      }
-
-      .input-group, .phone-input-group {
-        margin-bottom: 0;
-        flex: 1 1 45%;
-      }
-
-      .input-field, .phone-prefix-select, .phone-number-field {
-        height: 28px;
-        font-size: 10px;
-        border-radius: 8px;
-      }
-
-      .terms-box {
-        font-size: 8px;
-        padding: 2px 4px;
-        margin-bottom: 2px;
-        flex: 1 1 100%;
-      }
-
-      .forgot-link {
-        font-size: 9px;
-        margin-top: 0;
-        margin-bottom: 2px;
-        flex: 1 1 100%;
-      }
-
-      .footer-copy {
-        font-size: 8.5px;
-        margin-top: 2px;
-        margin-bottom: 2px;
-      }
+      .home-buttons-group { flex-direction: row; gap: 6px; }
+      .view-screen.active .btn-light { flex: 1 1 100%; height: 26px; font-size: 10px; margin-top: 2px !important; }
+      #auth-layer form { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; width: 100%; }
+      .input-group { margin-bottom: 0; flex: 1 1 45%; }
+      .input-field { height: 28px; font-size: 10px; border-radius: 8px; }
+      .terms-box { font-size: 8px; padding: 2px 4px; margin-bottom: 2px; flex: 1 1 100%; }
+      .forgot-link { font-size: 9px; margin-bottom: 2px; flex: 1 1 100%; }
+      .footer-copy { font-size: 8.5px; margin-top: 2px; }
     }
 
     @media screen and (min-width: 1025px) and (orientation: landscape) {
-      .app-viewport {
-        max-width: 650px;
-      }
+      .app-viewport { max-width: 650px; }
+      .welcome-text { font-size: 14px; min-height: 50px; }
+      .welcome-text p { white-space: nowrap; }
+      .home-buttons-group { flex-direction: row; justify-content: center; gap: 16px; max-width: 520px; }
+      .home-buttons-group .btn-3d { flex: 1; height: 48px; margin-bottom: 0; }
+    }
 
-      .welcome-text {
-        font-size: 14px;
-        min-height: 50px;
-      }
+    /* ================= LAYER 2 : EXPÉRIENCE FUSION (SCÈNES D & C) ================= */
+    #fusion-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      width: 100vw;
+      height: 100dvh;
+      background: var(--bg-plum);
+      font-family: 'Space Grotesk', sans-serif;
+      display: none;
+    }
 
-      .welcome-text p {
-        white-space: nowrap;
+    /* Déconnexion : icône seule, révélée après la fin du chargement */
+    #fusion-logout {
+      display: none;
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      z-index: 180;
+      width: 42px;
+      height: 42px;
+      padding: 9px;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--cream);
+      border-radius: 12px;
+      background: var(--red-main);
+      color: var(--cream);
+      box-shadow: 0 4px 0 var(--shadow-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    #fusion-logout.is-visible { display: flex; }
+    #fusion-logout svg {
+      display: block;
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #fusion-logout:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--shadow-dark);
+    }
+    @media (max-width: 480px) {
+      #fusion-logout {
+        top: max(8px, env(safe-area-inset-top));
+        right: max(8px, env(safe-area-inset-right));
+        width: 38px;
+        height: 38px;
+        padding: 7px;
       }
+    }
 
-      .home-buttons-group {
+    #fusion-layer.is-active {
+      display: block;
+    }
+
+    #nod-video {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100vw;
+      height: 100dvh;
+      display: block;
+      object-fit: contain;
+      object-position: center center;
+      background: var(--scene-bg, #4D1A27);
+    }
+
+    @media (max-width: 1024px) and (orientation: portrait) {
+      #nod-video { object-fit: cover; }
+    }
+
+    #nod-hotspot {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      z-index: 5;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      opacity: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    #nod-hotspot[hidden] { display: none; }
+
+    /* Écran de chargement Fusion */
+    #intro-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: #FAF7D2 url("loarding.png") center center / cover no-repeat;
+      color: #E45440;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 320ms ease, visibility 0s linear 320ms;
+    }
+    #intro-loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #loader-container {
+      position: absolute;
+      left: 50%;
+      top: 49%;
+      transform: translate(-50%, -50%);
+      width: 226px;
+      max-width: calc(100vw - 32px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .loading-label {
+      margin: 0 0 clamp(12px, 2.2vh, 20px);
+      color: #E45440;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(18px, 4.5vw, 24px);
+      font-weight: 600;
+      letter-spacing: .08em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .bracket-loader-wrapper {
+      width: 226px;
+      height: 22px;
+      max-width: calc(100vw - 32px);
+      cursor: pointer;
+      transition: transform .15s ease;
+    }
+    .bracket-loader-wrapper svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      transform: scaleY(.725);
+      transform-origin: top center;
+    }
+    .bracket-loader-wrapper:active { transform: scale(.992); }
+    #loading-fill-rect.is-animating { animation: fillProgress3s 3s linear forwards; }
+    @keyframes fillProgress3s { from { width: 0; } to { width: 820px; } }
+    @media (max-width: 600px) and (orientation: landscape) {
+      #loader-container { margin-top: clamp(28px, 12vh, 90px); }
+      .loading-label { margin-bottom: 8px; }
+    }
+    @media (min-width: 601px) and (orientation: portrait) {
+      #loader-container { margin-top: clamp(120px, 24vh, 260px); }
+    }
+    @media (min-width: 601px) and (orientation: landscape) {
+      #loader-container { margin-top: clamp(36px, 13vh, 130px); }
+    }
+
+    /* Interface Scène C */
+    #scene-c-ui {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 180ms ease;
+    }
+    body.scene-c #scene-c-ui {
+      opacity: 1;
+      visibility: visible;
+    }
+    #scene-c-ui[hidden] { display: none; }
+
+    #scene-c-layout {
+      position: absolute;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      container-type: inline-size;
+    }
+
+    .scene-c-panel {
+      position: absolute;
+      left: 7.14%;
+      top: 42.2%;
+      width: 54.86%;
+      height: 26%;
+      pointer-events: none;
+    }
+    .scene-c-bubble-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .scene-c-bubble-content {
+      position: absolute;
+      left: 0;
+      top: 1.6%;
+      width: 89.583%;
+      height: 86.5%;
+      padding: 0 3.1429cqw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3.5cqw;
+      pointer-events: none;
+    }
+    .scene-c-action {
+      position: relative;
+      z-index: 2;
+      display: block;
+      width: 100%;
+      padding: 1.7143cqw 2.2857cqw;
+      border: 2px solid var(--cream);
+      border-radius: 10px;
+      background-color: var(--red-main);
+      color: var(--cream);
+      box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.7143cqw;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 1.5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      transition: transform .08s cubic-bezier(.22, 1, .36, 1), box-shadow .08s ease;
+    }
+    .scene-c-action:hover { filter: brightness(1.04); }
+    .scene-c-action:active,
+    .scene-c-action.is-pressed {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--shadow-dark), 0 3px 0 var(--cream);
+    }
+
+    .is-disabled-feature {
+      opacity: 0.52;
+      cursor: pointer;
+      filter: grayscale(0.15);
+    }
+    .is-disabled-feature:hover { filter: grayscale(0.15); }
+
+    .scene-c-room {
+      position: absolute;
+      left: 7.14%;
+      top: 75.2%;
+      transform: translateY(33.333%);
+      z-index: 15;
+      width: 50.2857cqw;
+      padding: 2.0277cqw 3.6497cqw;
+      background-color: var(--cream-soft);
+      border: 2px solid var(--shadow-dark);
+      border-radius: 8px;
+      box-shadow: 0 3.5px 0 var(--shadow-dark), 0 5px 0 var(--cream-soft);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Space Grotesk', sans-serif;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      transition: transform .08s cubic-bezier(.22, 1, .36, 1), box-shadow .08s ease;
+    }
+    .scene-c-room:hover { filter: brightness(1.02); }
+    .scene-c-room:active,
+    .scene-c-room.is-pressed {
+      transform: translateY(calc(33.333% + 4px));
+      box-shadow: 0 1px 0 var(--shadow-dark), 0 2px 0 var(--cream-soft);
+    }
+    .nodsroom-sub-top {
+      font-size: 2.2303cqw;
+      font-weight: 700;
+      letter-spacing: .09em;
+      line-height: 1.15;
+      color: #24090F;
+      text-transform: uppercase;
+    }
+    .nodsroom-title-main {
+      font-size: 4.0554cqw;
+      font-weight: 700;
+      letter-spacing: .01em;
+      line-height: 1.15;
+      color: var(--red-main);
+      text-transform: uppercase;
+      margin: .4054cqw 0;
+    }
+    .nodsroom-date-bottom {
+      font-size: 2.2303cqw;
+      font-weight: 700;
+      letter-spacing: .09em;
+      line-height: 1.15;
+      color: #24090F;
+    }
+
+    #nod-room-frame {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      width: 100vw;
+      height: 100dvh;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-plum);
+    }
+    #nod-room-frame.is-open { display: block; }
+
+    .ticket-confirmation {
+      position: fixed; inset: 0; z-index: 130; display: none; align-items: center; justify-content: center;
+      padding: 24px; background: rgba(30,10,12,.94); color: var(--cream); font-family: 'Space Grotesk', sans-serif;
+    }
+    .ticket-confirmation.is-visible { display: flex; }
+    .ticket-confirmation-card {
+      width: min(100%, 520px); padding: clamp(24px,5vw,42px); text-align: center;
+      background: var(--red-main); border: 3px solid var(--cream); border-radius: 20px;
+      box-shadow: 0 9px 0 var(--shadow-dark), 0 12px 0 var(--cream);
+    }
+    .ticket-confirmation-card h2 { font-family: var(--font-heading); font-size: clamp(28px,7vw,42px); margin-bottom: 14px; }
+    .ticket-confirmation-card p { font-size: clamp(14px,3.5vw,17px); line-height: 1.65; }
+    .ticket-confirmation-number { margin: 18px auto; padding: 12px; background: var(--cream); color: var(--dark-brown); border-radius: 10px; font-weight: 800; font-size: 22px; }
+    .ticket-confirmation-return {
+      margin-top: 22px; min-width: 180px; padding: 13px 26px; border: 2px solid var(--cream); border-radius: 10px;
+      background: var(--bg-plum-deep); color: var(--cream); box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream);
+      font: 700 13px 'Space Grotesk',sans-serif; letter-spacing: .08em; cursor: pointer;
+    }
+    .ticket-confirmation-return:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--shadow-dark), 0 3px 0 var(--cream); }
+
+    .image-page {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      width: 100vw;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--image-edge-color, #4D1A27);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 170ms ease, transform 170ms ease, visibility 0s linear 170ms;
+    }
+    .image-page.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition: opacity 170ms ease, transform 170ms ease, visibility 0s;
+    }
+    .image-page img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100vw;
+      max-height: 100dvh;
+      object-fit: contain;
+      object-position: center center;
+      background: var(--image-edge-color, #4D1A27);
+    }
+    @media (max-width: 1024px) and (orientation: portrait) {
+      .image-page img { object-fit: cover; }
+    }
+
+    #lore-image-page { align-items: flex-start; }
+    #lore-image-page img {
+      height: calc(100dvh - clamp(135px, 21vh, 180px));
+      max-height: calc(100dvh - clamp(135px, 21vh, 180px));
+    }
+    .lore-return-control {
+      position: fixed;
+      left: 50%;
+      bottom: calc(max(18px, env(safe-area-inset-bottom)) + 12px);
+      transform: translate(-50%, -150%);
+      z-index: 60;
+      width: clamp(210px, 30vw, 300px);
+      min-width: 210px;
+      min-height: 60px;
+      padding: 15px 34px;
+      border: 2px solid var(--cream);
+      border-radius: 10px;
+      background-color: var(--bg-plum-deep);
+      color: var(--cream);
+      box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      transition: transform .08s cubic-bezier(.22, 1, .36, 1), box-shadow .08s ease;
+    }
+    .lore-return-control:active,
+    .lore-return-control.is-pressed {
+      transform: translate(-50%, calc(-150% + 4.5px));
+      box-shadow: 0 1px 0 var(--shadow-dark), 0 2.5px 0 var(--cream);
+    }
+
+    @media (orientation: landscape), (min-width: 1025px) {
+      .lore-return-control {
+        width: clamp(120px, 15vw, 160px);
+        min-width: 120px;
+        min-height: 36px;
+        padding: 8px 20px;
+        font-size: 10px;
+        border-width: 1.5px;
+        border-radius: 7px;
+        box-shadow: 0 3px 0 var(--shadow-dark), 0 4.5px 0 var(--cream);
+      }
+    }
+
+    .reserve-image-actions {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(65px, 12vh, 105px);
+      transform: translateX(-50%);
+      width: min(88vw, 340px);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(10px, 2vh, 18px);
+      pointer-events: auto;
+    }
+    .reserve-image-actions button {
+      width: auto;
+      max-width: 100%;
+      padding: clamp(9px, 1.8vh, 12px) clamp(16px, 4vw, 24px);
+      border: 2px solid var(--cream);
+      border-radius: 9px;
+      color: var(--cream);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(10px, 2.7vw, 13px);
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .08s cubic-bezier(.22, 1, .36, 1), box-shadow .08s ease;
+    }
+    .reserve-map-button { background: var(--red-main); }
+    .reserve-back-button { background: var(--bg-plum-deep); }
+    .reserve-image-actions button:active,
+    .reserve-image-actions button.is-pressed {
+      transform: translateY(4.5px);
+      box-shadow: 0 1px 0 var(--shadow-dark), 0 2.5px 0 var(--cream);
+    }
+
+    @media (orientation: landscape) {
+      .reserve-image-actions {
         flex-direction: row;
+        flex-wrap: nowrap;
         justify-content: center;
-        gap: 16px;
-        width: 100%;
-        max-width: 520px;
+        bottom: clamp(32px, 8vh, 72px);
+        width: min(80vw, 640px);
+        gap: clamp(8px, 1.5vw, 18px);
       }
-
-      .home-buttons-group .btn-3d {
-        flex: 1;
-        height: 48px;
-        margin-bottom: 0;
+      .reserve-image-actions button {
+        padding: clamp(7px, 1.1vh, 10px) clamp(12px, 1.8vw, 20px);
+        font-size: clamp(9px, 1vw, 12px);
+        border-width: 1.5px;
+        border-radius: 8px;
+        box-shadow: 0 3.5px 0 var(--shadow-dark), 0 5px 0 var(--cream);
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- LOGO ROND TOUT EN HAUT CENTRÉ AVEC ?v=5 POUR FORCER LA MISE À JOUR -->
-  <div class="top-brand-logo-container">
-    <img src="logo.png?v=5" alt="Logo NOVANOD" class="top-brand-logo" onclick="navigateTo('screen-home')">
+  <!-- =====================================================================
+       SECTION 1 : PORTAIL DE CONNEXION & INSCRIPTION (ind.html)
+       ===================================================================== -->
+  <div id="auth-layer">
+    <div class="top-brand-logo-container">
+      <img src="logo.png?v=5" alt="Logo NOVANOD" class="top-brand-logo" onclick="navigateTo('screen-home')">
+    </div>
+
+    <video id="main-bg-video" class="bg-video" autoplay loop muted playsinline preload="metadata">
+      <source src="a.mp4?v=2" type="video/mp4" media="(orientation: portrait)">
+      <source src="b.mp4?v=2" type="video/mp4" media="(orientation: landscape)">
+      <source src="a.mp4?v=2" type="video/mp4">
+    </video>
+
+    <canvas id="bg-color-sampler" width="1" height="1" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none;"></canvas>
+
+    <div id="seam-cover-left" class="seam-cover"></div>
+    <div id="seam-cover-right" class="seam-cover"></div>
+    <div id="seam-cover-top" class="seam-cover"></div>
+    <div id="seam-cover-bottom" class="seam-cover"></div>
+
+    <div class="app-viewport">
+      <!-- ÉCRAN ACCUEIL -->
+      <div id="screen-home" class="view-screen active">
+        <div class="welcome-text" aria-label="Présentation NOVANOD">
+          <p>Enter the space of NOD, a utopian world where you exist as you are.</p>
+          <p>Adopt his pace, take a breath, catch his rhythm, and make yourself at home.</p>
+          <p>In NOD's world, there's always a place for you.</p>
+        </div>
+        <div class="home-buttons-group">
+          <button class="btn-3d btn-dark" onclick="navigateTo('screen-signup')">S'inscrire</button>
+          <button class="btn-3d btn-dark" onclick="navigateTo('screen-login')">Se connecter</button>
+        </div>
+      </div>
+
+      <!-- ÉCRAN INSCRIPTION -->
+      <div id="screen-signup" class="view-screen">
+        <div class="section-title">INSCRIPTION</div>
+        <form id="signup-form" style="width: 100%;" onsubmit="handleSignup(event)">
+          <div class="input-group">
+            <input type="text" id="signup-username" class="input-field" placeholder="username" aria-label="Nom d'utilisateur" required>
+          </div>
+          <div class="input-group">
+            <input type="email" id="signup-email" class="input-field" placeholder="adresse mail" aria-label="Adresse e-mail" required>
+          </div>
+          <div class="input-group">
+            <input type="password" id="signup-password" class="input-field" placeholder="mot de passe (min. 8 car.)" aria-label="Mot de passe" required minlength="8">
+            <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('signup-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('signup-password', this);}">
+              <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </span>
+          </div>
+          <div class="input-group">
+            <input type="password" id="signup-password-confirm" class="input-field" placeholder="confirmer le mot de passe" aria-label="Confirmer le mot de passe" required minlength="8">
+            <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('signup-password-confirm', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('signup-password-confirm', this);}">
+              <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </span>
+          </div>
+          <div class="terms-box">
+            <input type="checkbox" id="terms-signup" required>
+            <label for="terms-signup">
+              J'ai lu et j'accepte les <a href="terms.html" target="_blank">Conditions d'utilisation</a> et la <a href="privacy.html" target="_blank">Politique de confidentialité</a>.
+            </label>
+          </div>
+          <button type="submit" id="btn-submit-signup" class="btn-3d btn-dark">
+            <span class="btn-text">S'inscrire</span>
+          </button>
+        </form>
+        <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
+      </div>
+
+      <!-- ÉCRAN CONNEXION -->
+      <div id="screen-login" class="view-screen">
+        <div class="section-title">CONNEXION</div>
+        <form id="login-form" style="width: 100%;" onsubmit="handleLogin(event)">
+          <div class="input-group">
+            <input type="email" id="login-identifier" class="input-field" placeholder="adresse mail" aria-label="Adresse e-mail" required autocomplete="username">
+          </div>
+          <div class="input-group">
+            <input type="password" id="login-password" class="input-field" placeholder="mot de passe" aria-label="Mot de passe" required minlength="6" autocomplete="current-password">
+            <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('login-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('login-password', this);}">
+              <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </span>
+          </div>
+          <a class="forgot-link" href="#screen-forgot" onclick="event.preventDefault(); navigateTo('screen-forgot')">mot de passe oublié ?</a>
+          <button type="submit" id="btn-submit-login" class="btn-3d btn-dark">
+            <span class="btn-text">Se connecter</span>
+          </button>
+        </form>
+        <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
+      </div>
+
+      <!-- ÉCRAN MOT DE PASSE OUBLIÉ -->
+      <div id="screen-forgot" class="view-screen">
+        <div class="section-title">RÉCUPÉRATION</div>
+        <form id="forgot-email-form" style="width: 100%;" onsubmit="handleSendRecoveryEmail(event)">
+          <p style="font-size: 11.5px; margin-bottom: 12px; width: 100%;">
+            Entrez votre adresse e-mail pour recevoir un lien de réinitialisation.
+          </p>
+          <div class="input-group">
+            <input type="email" id="forgot-email-input" class="input-field" placeholder="Adresse e-mail du compte" aria-label="Adresse e-mail du compte" required>
+          </div>
+          <button type="submit" id="btn-forgot-submit" class="btn-3d btn-dark">
+            <span class="btn-text">Envoyer le lien E-mail</span>
+          </button>
+        </form>
+        <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
+      </div>
+
+      <!-- ÉCRAN NOUVEAU MOT DE PASSE -->
+      <div id="screen-reset-password" class="view-screen">
+        <div class="section-title">NOUVEAU MOT DE PASSE</div>
+        <form id="reset-password-form" style="width: 100%;" onsubmit="handleResetPasswordSubmit(event)">
+          <p style="font-size: 11.5px; margin-bottom: 12px; width: 100%;">
+            Veuillez saisir votre nouveau mot de passe pour finaliser la réinitialisation.
+          </p>
+          <div class="input-group">
+            <input type="password" id="reset-new-password" class="input-field" placeholder="Nouveau mot de passe (min 8 car.)" aria-label="Nouveau mot de passe" required minlength="8">
+            <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('reset-new-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('reset-new-password', this);}">
+              <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            </span>
+          </div>
+          <button type="submit" id="btn-reset-submit" class="btn-3d btn-red">
+            <span class="btn-text">Changer le mot de passe</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- ÉCRAN CONFIRMATION LIEN -->
+      <div id="screen-link-sent" class="view-screen">
+        <div class="section-title">LIEN ENVOYÉ !</div>
+        <div class="welcome-text" style="margin-bottom: 15px;">
+          <p id="link-sent-message" style="opacity: 1; animation: none;">Un lien a été envoyé sur votre adresse e-mail. Veuillez cliquer dessus pour poursuivre.</p>
+        </div>
+        <button class="btn-3d btn-dark" onclick="navigateTo('screen-login')">Retour à la connexion</button>
+      </div>
+
+      <!-- ÉCRAN FÉLICITATIONS -->
+      <div id="screen-welcome-success" class="view-screen">
+        <div class="section-title">FÉLICITATIONS !</div>
+        <div class="welcome-text" style="margin-bottom: 18px;">
+          <p style="font-size: 14px; color: var(--text-red); font-weight:800; opacity: 1; animation: none;">Bienvenue à NOVANOD !</p>
+          <p style="font-size: 12px; margin-top: 6px; opacity: 1; animation: none;">Nous vous remercions chaleureusement pour votre inscription. Votre compte a été vérifié avec succès.</p>
+        </div>
+        <button class="btn-3d btn-red" onclick="handleSuccessAccountAccess()">Entrer dans l'univers NOVANOD</button>
+      </div>
+
+      <!-- ÉCRAN PROFIL & NOTIFICATIONS -->
+      <div id="screen-profile" class="view-screen">
+        <div class="welcome-text" style="margin-bottom: 12px; min-height: auto;">
+          <p style="opacity: 1; animation: none;">Bienvenue dans l'univers NOVANOD !</p>
+          <p style="opacity: 1; animation: none;"><strong id="user-display-name" style="font-size: 15px;"></strong></p>
+          <p id="user-email-display" style="opacity: 1; animation: none; font-size: 11.5px; margin-top: 4px;"></p>
+          <p id="user-phone-display" style="opacity: 1; animation: none; font-size: 11.5px; margin-top: 2px;"></p>
+        </div>
+
+        <button class="btn-3d btn-red" onclick="enterFusionUniverse()">Retourner dans l'univers NOVANOD</button>
+
+        <section id="novanod-notifications" aria-live="polite" style="width:100%;margin:10px 0;padding:12px;border:1px solid rgba(59,20,32,.18);border-radius:16px;background:rgba(255,255,255,.72);box-shadow:0 8px 18px rgba(59,20,32,.12);">
+          <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;color:var(--dark-brown,#3B1420);">Messages et notifications</h3>
+          <button id="btn-enable-push" class="btn-3d btn-red" type="button" style="margin-bottom:8px;">Activer les notifications NOVANOD</button>
+          <p id="push-connection-status" style="font-size:11px;opacity:.75;margin-bottom:8px;">Connectez-vous puis activez les notifications.</p>
+          <div id="push-notification-list" style="display:grid;gap:8px;">
+            <p style="font-size:12px;opacity:.7;">Aucun message reçu pour le moment.</p>
+          </div>
+        </section>
+
+        <button class="btn-3d btn-dark" onclick="handleLogout()">Se déconnecter</button>
+      </div>
+    </div>
+
+    <footer class="footer-copy">©2026 NOVANOD™, all rights reserved</footer>
   </div>
 
-  <!-- VIDÉO ARRIÈRE-PLAN DYNAMIQUE PORTRAIT / PAYSAGE / PC -->
-  <video id="main-bg-video" class="bg-video" autoplay loop muted playsinline preload="metadata">
-    <source src="a.mp4?v=2" type="video/mp4" media="(orientation: portrait)">
-    <source src="b.mp4?v=2" type="video/mp4" media="(orientation: landscape)">
-    <source src="a.mp4?v=2" type="video/mp4">
-  </video>
+  <!-- =====================================================================
+       SECTION 2 : UNIVERS INTERACTIF FUSION (SCÈNES D & C, NOD'S ROOM, LORE)
+       ===================================================================== -->
+  <div id="fusion-layer">
+    <button id="fusion-logout" type="button" onclick="handleLogout()" aria-label="Se déconnecter de NOVANOD" title="Se déconnecter">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+    </button>
+    <video id="nod-video" muted loop playsinline preload="metadata">
+      <source id="nod-source" src="d.mp4" type="video/mp4">
+    </video>
 
-  <!-- Canvas invisible utilisé uniquement pour lire la couleur réelle de la vidéo (voir syncVideoBackgroundColor) -->
-  <canvas id="bg-color-sampler" width="1" height="1" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none;"></canvas>
-
-  <!-- Bandes de masquage de la jonction vidéo/fond, positionnées dynamiquement en JS (voir updateSeamCover) -->
-  <div id="seam-cover-left" class="seam-cover"></div>
-  <div id="seam-cover-right" class="seam-cover"></div>
-  <div id="seam-cover-top" class="seam-cover"></div>
-  <div id="seam-cover-bottom" class="seam-cover"></div>
-
-  <div class="app-viewport">
-
-    <!-- ================= ÉCRAN 1 : ACCUEIL PRINCIPAL ================= -->
-    <div id="screen-home" class="view-screen active">
-      <div class="welcome-text" aria-label="Présentation NOVANOD">
-        <p>Enter the space of NOD, a utopian world where you exist as you are.</p>
-        <p>Adopt his pace, take a breath, catch his rhythm, and make yourself at home.</p>
-        <p>In NOD's world, there's always a place for you.</p>
-      </div>
-      <div class="home-buttons-group">
-        <button class="btn-3d btn-dark" onclick="navigateTo('screen-role')">S'inscrire</button>
-        <button class="btn-3d btn-dark" onclick="navigateTo('screen-login-options')">Se connecter</button>
-      </div>
+    <div id="intro-loader" role="status">
+      <main id="loader-container" title="Cliquer pour relancer le chargement" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="LOADING._.">
+        <h1 class="loading-label">LOADING._.</h1>
+        <div id="bracket-bar" class="bracket-loader-wrapper">
+          <svg viewBox="0 0 820 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <clipPath id="bracket-inner-clip">
+                <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z"/>
+              </clipPath>
+            </defs>
+            <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z" fill="#FFFDF2"/>
+            <g clip-path="url(#bracket-inner-clip)">
+              <rect id="loading-fill-rect" x="0" y="0" width="0" height="110" fill="#471520"/>
+            </g>
+            <path d="M 60 12 H 760 C 760 34 780 51 808 55 C 780 59 760 76 760 98 H 60 C 60 76 40 59 12 55 C 40 51 60 34 60 12 Z" fill="none" stroke="#E45440" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="10" stroke-linecap="square"/>
+          </svg>
+        </div>
+      </main>
     </div>
 
+    <button id="nod-hotspot" type="button" aria-label="Continuer vers la scène C"></button>
 
-    <!-- ================= ÉCRAN DE CHOIX DES OPTIONS DE CONNEXION ================= -->
-    <div id="screen-login-options" class="view-screen">
-      <div class="section-title">SE CONNECTER EN TANT QUE :</div>
-
-      <button class="btn-3d btn-red" onclick="navigateTo('screen-guest-login')">GUEST (visiteur)</button>
-      <button class="btn-3d btn-red" onclick="navigateTo('screen-login')">BUYER (acheteur)</button>
-      <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
-    </div>
-
-
-    <!-- ================= ÉCRAN CONNEXION VISITEUR / GUEST ================= -->
-    <div id="screen-guest-login" class="view-screen">
-      <div class="section-title">GUEST <span>(visiteur)</span></div>
-
-      <button class="btn-3d btn-red" onclick="loginSocial('google')">compte google</button>
-      <button class="btn-3d btn-red" onclick="loginSocial('tiktok')">compte tiktok</button>
-      <button class="btn-3d btn-red" onclick="loginSocial('facebook')">compte facebook</button>
-
-      <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
-    </div>
-
-
-    <!-- ================= ÉCRAN 2 : CHOIX DU RÔLE D'INSCRIPTION ================= -->
-    <div id="screen-role" class="view-screen">
-      <div class="section-title">ENTER AS :</div>
-
-      <button class="btn-3d btn-red" onclick="navigateTo('screen-guest')">GUEST (visiteur)</button>
-      <button class="btn-3d btn-red" onclick="navigateTo('screen-buyer')">BUYER (acheteur)</button>
-      <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
-    </div>
-
-
-    <!-- ================= ÉCRAN 3 : GUEST (INSCRIPTION) ================= -->
-    <div id="screen-guest" class="view-screen">
-      <div class="section-title">GUEST <span>(visiteur)</span></div>
-
-      <div class="terms-box">
-        <input type="checkbox" id="terms-guest" required>
-        <label for="terms-guest">
-          J'ai lu et j'accepte les <a href="terms.html" target="_blank">Conditions d'utilisation</a> et la <a href="privacy.html" target="_blank">Politique de confidentialité</a>.
-        </label>
-      </div>
-
-      <button class="btn-3d btn-red" onclick="loginSocialWithCheck('google')">compte google</button>
-      <button class="btn-3d btn-red" onclick="loginSocialWithCheck('tiktok')">compte tiktok</button>
-      <button class="btn-3d btn-red" onclick="loginSocialWithCheck('facebook')">compte facebook</button>
-
-      <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
-    </div>
-
-
-    <!-- ================= ÉCRAN 4 : BUYER (INSCRIPTION CLIENT) ================= -->
-    <div id="screen-buyer" class="view-screen">
-      <div class="section-title">BUYER <span>(acheteur)</span></div>
-
-      <form id="buyer-signup-form" style="width: 100%;" onsubmit="handleBuyerSignup(event)">
-        <div class="input-group">
-          <input type="text" id="buyer-username" class="input-field" placeholder="username" aria-label="Nom d'utilisateur" required>
+    <div id="scene-c-ui" aria-label="Navigation de la scène C" hidden>
+      <div id="scene-c-layout">
+        <div class="scene-c-panel">
+          <svg class="scene-c-bubble-svg" viewBox="0 0 192 126" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 15 8.5 H 190 V 8.5 L 172 28.5 V 104.5 A 13 13 0 0 1 159 117.5 H 15 A 13 13 0 0 1 2 104.5 V 21.5 A 13 13 0 0 1 15 8.5 Z" fill="#1E0A0C" stroke="#F9F4E8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <line x1="190" y1="2" x2="190" y2="8.5" stroke="#F9F4E8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M 15 2 H 190 L 172 22 V 98 A 13 13 0 0 1 159 111 H 15 A 13 13 0 0 1 2 98 V 15 A 13 13 0 0 1 15 2 Z" fill="#E43B46" stroke="#F9F4E8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+          <div class="scene-c-bubble-content">
+            <button class="scene-c-action tactile-btn is-disabled-feature" data-action="episodes" type="button" aria-disabled="true">EPISODES</button>
+            <button class="scene-c-action tactile-btn" data-action="lore" type="button">LORE (THE STORY)</button>
+            <button class="scene-c-action tactile-btn is-disabled-feature" data-action="store" type="button" aria-disabled="true">NOD STORE</button>
+          </div>
         </div>
 
-        <div class="input-group">
-          <input type="email" id="buyer-email" class="input-field" placeholder="adresse mail" aria-label="Adresse e-mail" required>
-        </div>
-
-        <div class="phone-input-group">
-          <select id="buyer-country-code" class="phone-prefix-select" aria-label="Indicatif téléphonique du pays">
-            <option value="+93">AF +93</option>
-            <option value="+355">AL +355</option>
-            <option value="+213">DZ +213</option>
-            <option value="+376">AD +376</option>
-            <option value="+244">AO +244</option>
-            <option value="+54">AR +54</option>
-            <option value="+374">AM +374</option>
-            <option value="+61">AU +61</option>
-            <option value="+43">AT +43</option>
-            <option value="+994">AZ +994</option>
-            <option value="+973">BH +973</option>
-            <option value="+880">BD +880</option>
-            <option value="+375">BY +375</option>
-            <option value="+32">BE +32</option>
-            <option value="+501">BZ +501</option>
-            <option value="+229" selected>BJ +229</option>
-            <option value="+975">BT +975</option>
-            <option value="+591">BO +591</option>
-            <option value="+387">BA +387</option>
-            <option value="+267">BW +267</option>
-            <option value="+55">BR +55</option>
-            <option value="+673">BN +673</option>
-            <option value="+359">BG +359</option>
-            <option value="+226">BF +226</option>
-            <option value="+257">BI +257</option>
-            <option value="+855">KH +855</option>
-            <option value="+237">CM +237</option>
-            <option value="+1">CA +1</option>
-            <option value="+235">TD +235</option>
-            <option value="+56">CL +56</option>
-            <option value="+86">CN +86</option>
-            <option value="+57">CO +57</option>
-            <option value="+269">KM +269</option>
-            <option value="+242">CG +242</option>
-            <option value="+506">CR +506</option>
-            <option value="+385">HR +385</option>
-            <option value="+53">CU +53</option>
-            <option value="+357">CY +357</option>
-            <option value="+420">CZ +420</option>
-            <option value="+243">CD +243</option>
-            <option value="+45">DK +45</option>
-            <option value="+253">DJ +253</option>
-            <option value="+593">EC +593</option>
-            <option value="+20">EG +20</option>
-            <option value="+503">SV +503</option>
-            <option value="+240">GQ +240</option>
-            <option value="+291">ER +291</option>
-            <option value="+372">EE +372</option>
-            <option value="+251">ET +251</option>
-            <option value="+679">FJ +679</option>
-            <option value="+358">FI +358</option>
-            <option value="+33">FR +33</option>
-            <option value="+241">GA +241</option>
-            <option value="+220">GM +220</option>
-            <option value="+995">GE +995</option>
-            <option value="+49">DE +49</option>
-            <option value="+233">GH +233</option>
-            <option value="+30">GR +30</option>
-            <option value="+502">GT +502</option>
-            <option value="+224">GN +224</option>
-            <option value="+245">GW +245</option>
-            <option value="+509">HT +509</option>
-            <option value="+504">HN +504</option>
-            <option value="+36">HU +36</option>
-            <option value="+354">IS +354</option>
-            <option value="+91">IN +91</option>
-            <option value="+62">ID +62</option>
-            <option value="+98">IR +98</option>
-            <option value="+964">IQ +964</option>
-            <option value="+353">IE +353</option>
-            <option value="+972">IL +972</option>
-            <option value="+39">IT +39</option>
-            <option value="+225">CI +225</option>
-            <option value="+81">JP +81</option>
-            <option value="+962">JO +962</option>
-            <option value="+7">KZ +7</option>
-            <option value="+254">KE +254</option>
-            <option value="+965">KW +965</option>
-            <option value="+996">KG +996</option>
-            <option value="+856">LA +856</option>
-            <option value="+371">LV +371</option>
-            <option value="+961">LB +961</option>
-            <option value="+266">LS +266</option>
-            <option value="+231">LR +231</option>
-            <option value="+218">LY +218</option>
-            <option value="+423">LI +423</option>
-            <option value="+370">LT +370</option>
-            <option value="+352">LU +352</option>
-            <option value="+261">MG +261</option>
-            <option value="+265">MW +265</option>
-            <option value="+60">MY +60</option>
-            <option value="+223">ML +223</option>
-            <option value="+356">MT +356</option>
-            <option value="+222">MR +222</option>
-            <option value="+230">MU +230</option>
-            <option value="+52">MX +52</option>
-            <option value="+373">MD +373</option>
-            <option value="+377">MC +377</option>
-            <option value="+976">MN +976</option>
-            <option value="+382">ME +382</option>
-            <option value="+212">MA +212</option>
-            <option value="+258">MZ +258</option>
-            <option value="+95">MM +95</option>
-            <option value="+264">NA +264</option>
-            <option value="+977">NP +977</option>
-            <option value="+31">NL +31</option>
-            <option value="+64">NZ +64</option>
-            <option value="+505">NI +505</option>
-            <option value="+227">NE +227</option>
-            <option value="+234">NG +234</option>
-            <option value="+47">NO +47</option>
-            <option value="+968">OM +968</option>
-            <option value="+92">PK +92</option>
-            <option value="+507">PA +507</option>
-            <option value="+675">PG +675</option>
-            <option value="+595">PY +595</option>
-            <option value="+51">PE +51</option>
-            <option value="+63">PH +63</option>
-            <option value="+48">PL +48</option>
-            <option value="+351">PT +351</option>
-            <option value="+974">QA +974</option>
-            <option value="+40">RO +40</option>
-            <option value="+7">RU +7</option>
-            <option value="+250">RW +250</option>
-            <option value="+966">SA +966</option>
-            <option value="+221">SN +221</option>
-            <option value="+381">RS +381</option>
-            <option value="+248">SC +248</option>
-            <option value="+232">SL +232</option>
-            <option value="+65">SG +65</option>
-            <option value="+421">SK +421</option>
-            <option value="+386">SI +386</option>
-            <option value="+252">SO +252</option>
-            <option value="+27">ZA +27</option>
-            <option value="+82">KR +82</option>
-            <option value="+34">ES +34</option>
-            <option value="+94">LK +94</option>
-            <option value="+249">SD +249</option>
-            <option value="+46">SE +46</option>
-            <option value="+41">CH +41</option>
-            <option value="+963">SY +963</option>
-            <option value="+886">TW +886</option>
-            <option value="+992">TJ +992</option>
-            <option value="+255">TZ +255</option>
-            <option value="+66">TH +66</option>
-            <option value="+228">TG +228</option>
-            <option value="+216">TN +216</option>
-            <option value="+90">TR +90</option>
-            <option value="+993">TM +993</option>
-            <option value="+256">UG +256</option>
-            <option value="+380">UA +380</option>
-            <option value="+971">AE +971</option>
-            <option value="+44">GB +44</option>
-            <option value="+1">US +1</option>
-            <option value="+598">UY +598</option>
-            <option value="+998">UZ +998</option>
-            <option value="+58">VE +58</option>
-            <option value="+84">VN +84</option>
-            <option value="+967">YE +967</option>
-            <option value="+260">ZM +260</option>
-            <option value="+263">ZW +263</option>
-          </select>
-          <input type="tel" id="buyer-phone" class="phone-number-field" placeholder="numéro de téléphone" aria-label="Numéro de téléphone" required oninput="this.value = this.value.replace(/[^0-9]/g, '')">
-        </div>
-
-        <div class="input-group">
-          <input type="password" id="buyer-password" class="input-field" placeholder="mot de passe (min. 8 car.)" aria-label="Mot de passe" required minlength="8">
-          <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('buyer-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('buyer-password', this);}">
-            <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-          </span>
-        </div>
-
-        <div class="input-group">
-          <input type="password" id="buyer-password-confirm" class="input-field" placeholder="confirmer le mot de passe" aria-label="Confirmer le mot de passe" required minlength="8">
-          <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('buyer-password-confirm', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('buyer-password-confirm', this);}">
-            <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-          </span>
-        </div>
-
-        <div class="terms-box">
-          <input type="checkbox" id="terms-buyer" required>
-          <label for="terms-buyer">
-            J'ai lu et j'accepte les <a href="terms.html" target="_blank">Conditions d'utilisation</a> et la <a href="privacy.html" target="_blank">Politique de confidentialité</a>.
-          </label>
-        </div>
-
-        <button type="submit" id="btn-submit-signup" class="btn-3d btn-dark">
-          <span class="btn-text">S'inscrire</span>
+        <button type="button" id="nodsroom-trigger" data-action="open-room" class="scene-c-room tactile-btn" aria-label="Open NOD’S ROOM">
+          <span class="nodsroom-sub-top">POP UP</span>
+          <span class="nodsroom-title-main">NOD’S ROOM</span>
+          <span class="nodsroom-date-bottom">29/12/26</span>
         </button>
-      </form>
-
-      <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
-    </div>
-
-
-    <!-- ================= ÉCRAN 5 : CONNEXION BUYER ================= -->
-    <div id="screen-login" class="view-screen">
-      <div class="section-title">CONNEXION</div>
-
-      <form id="login-form" style="width: 100%;" onsubmit="handleLogin(event)">
-        <div class="input-group">
-          <input type="email" id="login-identifier" class="input-field" placeholder="adresse mail" aria-label="Adresse e-mail" required autocomplete="username">
-        </div>
-        <div class="input-group">
-          <input type="password" id="login-password" class="input-field" placeholder="mot de passe" aria-label="Mot de passe" required minlength="6" autocomplete="current-password">
-          <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('login-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('login-password', this);}">
-            <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-          </span>
-        </div>
-
-        <a class="forgot-link" href="#screen-forgot" onclick="event.preventDefault(); navigateTo('screen-forgot')">mot de passe oublié ?</a>
-
-        <button type="submit" id="btn-submit-login" class="btn-3d btn-dark">
-          <span class="btn-text">Se connecter</span>
-        </button>
-      </form>
-
-      <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
-    </div>
-
-
-    <!-- ================= ÉCRAN 6 : MOT DE PASSE OUBLIÉ ================= -->
-    <div id="screen-forgot" class="view-screen">
-      <div class="section-title">RÉCUPÉRATION</div>
-
-      <form id="forgot-email-form" style="width: 100%;" onsubmit="handleSendRecoveryEmail(event)">
-        <p style="font-size: 11.5px; margin-bottom: 12px; width: 100%;">
-          Entrez votre adresse e-mail pour recevoir un lien de réinitialisation.
-        </p>
-
-        <div class="input-group">
-          <input type="email" id="forgot-email-input" class="input-field" placeholder="Adresse e-mail du compte" aria-label="Adresse e-mail du compte" required>
-        </div>
-
-        <button type="submit" id="btn-forgot-submit" class="btn-3d btn-dark">
-          <span class="btn-text">Envoyer le lien E-mail</span>
-        </button>
-      </form>
-
-      <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
-    </div>
-
-
-    <!-- ================= ÉCRAN : SAISIE DU NOUVEAU MOT DE PASSE ================= -->
-    <div id="screen-reset-password" class="view-screen">
-      <div class="section-title">NOUVEAU MOT DE PASSE</div>
-
-      <form id="reset-password-form" style="width: 100%;" onsubmit="handleResetPasswordSubmit(event)">
-        <p style="font-size: 11.5px; margin-bottom: 12px; width: 100%;">
-          Veuillez saisir votre nouveau mot de passe pour finaliser la réinitialisation.
-        </p>
-
-        <div class="input-group">
-          <input type="password" id="reset-new-password" class="input-field" placeholder="Nouveau mot de passe (min 8 car.)" aria-label="Nouveau mot de passe" required minlength="8">
-          <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('reset-new-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('reset-new-password', this);}">
-            <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-          </span>
-        </div>
-
-        <button type="submit" id="btn-reset-submit" class="btn-3d btn-red">
-          <span class="btn-text">Changer le mot de passe</span>
-        </button>
-      </form>
-    </div>
-
-
-    <!-- ================= ÉCRAN 7 : CONFIRMATION D'ENVOI DE LIEN ================= -->
-    <div id="screen-link-sent" class="view-screen">
-      <div class="section-title">LIEN ENVOYÉ !</div>
-
-      <div class="welcome-text" style="margin-bottom: 15px;">
-        <p id="link-sent-message">Un lien a été envoyé sur votre adresse e-mail. Veuillez cliquer dessus pour poursuivre.</p>
       </div>
-
-      <button class="btn-3d btn-dark" onclick="navigateTo('screen-login')">Retour à la connexion</button>
     </div>
 
+    <div id="lore-image-page" class="image-page" aria-label="Lore The Story">
+      <img src="https://novanod6.github.io/NOVANOD/imep.png" alt="Lore — The Story">
+      <button type="button" data-action="close-image" class="lore-return-control tactile-btn" aria-label="Fermer LORE">RETOUR</button>
+    </div>
 
-    <!-- ================= ÉCRAN 8 : FÉLICITATIONS ET VALIDATION DU COMPTE ================= -->
-    <div id="screen-welcome-success" class="view-screen">
-      <div class="section-title">FÉLICITATIONS !</div>
-
-      <div class="welcome-text" style="margin-bottom: 18px;">
-        <p style="font-size: 14px; color: var(--text-red); font-weight:800;">
-          Bienvenue à NOVANOD !
-        </p>
-        <p style="font-size: 12px; margin-top: 6px;">
-          Nous vous remercions chaleureusement pour votre inscription. Votre compte a été vérifié avec succès.
-        </p>
+    <div id="reserve-image-page" class="image-page" aria-label="Réservation">
+      <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Réservation">
+      <div class="reserve-image-actions">
+        <button type="button" data-action="reserve-ticket" class="reserve-map-button tactile-btn">RÉSERVER MON TICKET</button>
+        <button type="button" data-action="close-image" class="reserve-back-button tactile-btn">RETOUR</button>
       </div>
-
-      <button class="btn-3d btn-red" onclick="handleSuccessAccountAccess()">Valider et Accéder au Compte</button>
     </div>
 
-
-    <!-- ================= ÉCRAN 9 : ESPACE CONNECTÉ (PROFIL) ================= -->
-    <div id="screen-profile" class="view-screen">
-      <div class="welcome-text" style="margin-bottom: 15px;">
-        <p>Bienvenue dans l'univers NOVANOD !</p>
-        <p><strong id="user-display-name" style="font-size: 15px;"></strong></p>
-        <p id="user-email-display" style="font-size: 11.5px; opacity: 0.85; margin-top: 4px;"></p>
-        <p id="user-phone-display" style="font-size: 11.5px; opacity: 0.85; margin-top: 2px;"></p>
+    <section id="ticket-confirmation" class="ticket-confirmation" role="dialog" aria-modal="true" aria-labelledby="ticket-confirmation-title" aria-hidden="true">
+      <div class="ticket-confirmation-card">
+        <h2 id="ticket-confirmation-title">TICKET REÇU !</h2>
+        <p id="ticket-confirmation-message">Votre ticket pour l'événement NOVANOD vous a été envoyé par e-mail. Veuillez vérifier votre boîte de réception.</p>
+        <div id="ticket-confirmation-number" class="ticket-confirmation-number" hidden></div>
+        <button type="button" id="ticket-confirmation-return" class="ticket-confirmation-return">RETOUR</button>
       </div>
+    </section>
 
-      <section id="novanod-notifications" aria-live="polite" style="margin:14px 0;padding:14px;border:1px solid rgba(59,20,32,.18);border-radius:16px;background:rgba(255,255,255,.72);box-shadow:0 8px 18px rgba(59,20,32,.12);">
-        <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;color:var(--dark-brown,#3B1420);">Messages et notifications</h3>
-        <button id="btn-enable-push" class="btn-3d btn-red" type="button" style="margin-bottom:8px;">Activer les notifications NOVANOD</button>
-        <p id="push-connection-status" style="font-size:11px;opacity:.75;margin-bottom:8px;">Connectez-vous puis activez les notifications.</p>
-        <div id="push-notification-list" style="display:grid;gap:8px;">
-          <p style="font-size:12px;opacity:.7;">Aucun message reçu pour le moment.</p>
-        </div>
-      </section>
-
-      <button class="btn-3d btn-dark" onclick="handleLogout()">Se déconnecter</button>
+    <iframe id="nod-room-frame" title="NODS ROOM" srcdoc="<!DOCTYPE html>
+<html lang=&quot;fr&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+<title>POP UP NOD'S ROOM — NOVANOD™</title>
+<script src=&quot;https://cdn.tailwindcss.com&quot;></script>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<style>
+  :root {
+    --bg-plum: #4D1A27;
+    --bg-plum-deep: #38111B;
+    --shadow-dark: #1E0A0C;
+    --cream-border: #F9F4E8;
+    --pink-card: #FCEBEB;
+    --red-main: #E43B46;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--bg-plum);
+    color: var(--cream-border);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+    user-select: none;
+  }
+  body.room-page { padding: 12px 16px 18px !important; gap: 18px; }
+  .top-badge {
+    background-color: var(--pink-card);
+    border: 2px solid var(--cream-border);
+    border-radius: 8px;
+    box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream-border);
+    min-width: 220px !important;
+    padding: 12px 24px !important;
+  }
+  .retro-btn-red, .retro-btn-retour {
+    border: 2px solid var(--cream-border);
+    border-radius: 8px;
+    color: var(--cream-border);
+    box-shadow: 0 4.5px 0 var(--shadow-dark), 0 6.5px 0 var(--cream-border);
+    transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.08s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .retro-btn-red { background-color: var(--red-main); }
+  .retro-btn-retour { background-color: var(--bg-plum-deep); }
+  .retro-btn-red:active, .retro-btn-red.is-pressed,
+  .retro-btn-retour:active, .retro-btn-retour.is-pressed {
+    transform: translateY(4.5px);
+    box-shadow: 0 1px 0 var(--shadow-dark), 0 2.5px 0 var(--cream-border);
+  }
+  .is-disabled-feature { opacity: 0.52; cursor: pointer; filter: grayscale(0.15); }
+  .room-main { margin-top: clamp(20px, 4vh, 40px) !important; margin-bottom: auto !important; padding: 10px 0 !important; gap: 20px !important; }
+  .copy-en { color: var(--cream-border); font-size: clamp(19px, 2.8vw, 22px) !important; line-height: 1.5 !important; max-width: 390px !important; }
+  .room-actions { gap: 18px !important; padding-top: 6px !important; }
+  .room-actions > div { width: 100%; gap: 12px !important; }
+  .room-actions > div > .room-action-btn {
+    flex: 1 1 0; width: 50%; min-width: 0; min-height: 58px;
+    padding: 14px 10px !important; font-size: clamp(11px, 1.7vw, 14px) !important;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .room-actions > .retro-btn-retour.room-action-btn {
+    width: 100%; min-height: 58px; display: flex; align-items: center; justify-content: center;
+  }
+</style>
+</head>
+<body class=&quot;room-page flex flex-col items-center justify-start min-h-screen px-4&quot;>
+  <header class=&quot;w-full flex flex-col items-center mt-2&quot;>
+    <div class=&quot;top-badge flex flex-col items-center justify-center text-center&quot;>
+      <span class=&quot;text-[10px] font-bold tracking-[0.14em] text-[#1E0A0C] uppercase leading-none&quot;>POP UP</span>
+      <h1 class=&quot;text-[21px] font-bold tracking-tight text-[#E43B46] uppercase leading-tight mt-0.5&quot;>NOD’S ROOM</h1>
     </div>
+  </header>
 
+  <main class=&quot;room-main w-full max-w-[420px] flex flex-col items-center text-center&quot;>
+    <section aria-label=&quot;English description&quot; class=&quot;copy-en font-normal px-2&quot;>
+      <p>
+        Discover <strong class=&quot;font-bold text-[#F9F4E8]&quot;>NOVANOD</strong>, a utopia where everyone exists as they are. Lock in <strong class=&quot;font-bold text-[#F9F4E8]&quot;>December 29</strong> and dive straight into <strong class=&quot;font-bold text-[#F9F4E8]&quot;>NOD's room.</strong>
+      </p>
+    </section>
+
+    <section aria-label=&quot;Actions&quot; class=&quot;room-actions w-full flex flex-col items-center&quot;>
+      <div class=&quot;w-full flex items-center justify-center&quot;>
+        <button type=&quot;button&quot; data-room-action=&quot;reserve&quot; class=&quot;retro-btn-red room-action-btn font-bold tracking-wider uppercase&quot;>RESERVE</button>
+        <button type=&quot;button&quot; data-room-action=&quot;map&quot; class=&quot;retro-btn-red room-action-btn is-disabled-feature font-bold tracking-wider uppercase&quot; aria-disabled=&quot;true&quot;>DISCOVER POP UP MAP</button>
+      </div>
+      <button type=&quot;button&quot; data-room-action=&quot;back&quot; class=&quot;retro-btn-retour room-action-btn font-bold tracking-wider uppercase&quot;>RETOUR</button>
+    </section>
+  </main>
+
+  <footer class=&quot;text-center mb-1&quot;>
+    <p class=&quot;text-[9.5px] text-[#7D3A4A] font-medium tracking-wide&quot;>©2026 NOVANOD™, all rights reserved</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('pointerdown', () => btn.classList.add('is-pressed'));
+      const release = () => btn.classList.remove('is-pressed');
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointerleave', release);
+      btn.addEventListener('pointercancel', release);
+      btn.addEventListener('click', () => {
+        if (btn.classList.contains('is-disabled-feature')) return;
+        const act = btn.dataset.roomAction;
+        if (act) parent.postMessage({ type: 'novanod-room', action: act }, '*');
+      });
+    });
+  </script>
+</body>
+</html>"></iframe>
   </div>
 
-  <!-- PIED DE PAGE FIXE -->
-  <footer class="footer-copy">©2026 NOVANOD™, all rights reserved</footer>
-
-  <!-- TOAST NOTIFICATION -->
   <div id="toast" class="status-toast"></div>
 
-  <!-- Appwrite SDK : chargé ici (fin de page) pour ne plus bloquer l'affichage initial -->
   <script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
 
   <script>
+    /* =====================================================================
+       SCRIPT UNIFIÉ : AUTHENTIFICATION + EXPÉRIENCE FUSION
+       ===================================================================== */
+    const authLayer = document.getElementById('auth-layer');
+    const fusionLayer = document.getElementById('fusion-layer');
     const bgVideo = document.getElementById('main-bg-video');
+
     window.addEventListener('orientationchange', () => {
       setTimeout(() => {
-        if (bgVideo) {
+        if (bgVideo && !authLayer.classList.contains('is-hidden')) {
           bgVideo.load();
           bgVideo.play().catch(() => {});
           setTimeout(() => { syncVideoBackgroundColor(); updateSeamCover(); }, 250);
@@ -1126,31 +1362,16 @@
       }, 200);
     });
 
-    // ------------------------------------------------------------------
-    // RACCORD AUTOMATIQUE DE COULEUR (anti-ligne) :
-    // Plutôt que de fixer une couleur de fond "au jugé" (qui varie légèrement
-    // d'un téléphone à l'autre selon comment il décode la vidéo), on lit la
-    // vraie couleur du bord de la vidéo EN DIRECT sur l'appareil du visiteur,
-    // via un minuscule canvas invisible, et on l'applique au fond. Résultat :
-    // un raccord pixel-perfect garanti, sur n'importe quel téléphone/navigateur.
-    // Si cette technique échoue (navigateur restrictif), la couleur de secours
-    // définie en CSS (--cream-bg-landscape) prend le relais automatiquement.
-    // ------------------------------------------------------------------
     function syncVideoBackgroundColor() {
       if (!bgVideo || !bgVideo.videoWidth) return;
       try {
         const canvas = document.getElementById('bg-color-sampler');
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        // On échantillonne un petit coin du cadre vidéo (zone de fond unie,
-        // jamais recouverte par le personnage ni les décorations centrales)
-        // et on le réduit à 1 pixel pour en obtenir la couleur moyenne exacte.
         const cropSize = Math.max(20, Math.floor(bgVideo.videoWidth * 0.02));
         ctx.drawImage(bgVideo, 0, 0, cropSize, cropSize, 0, 0, 1, 1);
         const p = ctx.getImageData(0, 0, 1, 1).data;
         document.documentElement.style.setProperty('--cream-bg-landscape', `rgb(${p[0]}, ${p[1]}, ${p[2]})`);
-      } catch (e) {
-        // Lecture impossible : on garde la couleur de secours du CSS, sans bloquer le site.
-      }
+      } catch (e) {}
     }
     if (bgVideo) {
       bgVideo.addEventListener('loadeddata', syncVideoBackgroundColor);
@@ -1158,16 +1379,7 @@
       if (bgVideo.readyState >= 2) syncVideoBackgroundColor();
     }
 
-    // ------------------------------------------------------------------
-    // MASQUAGE DE LA JONCTION (anti-ligne, étape 2) :
-    // En mode paysage (object-fit: contain), la vidéo est centrée avec des
-    // bandes de couleur sur les côtés (pilier) ou en haut/bas (lettrage),
-    // selon que l'écran est plus large ou plus étroit que la vidéo. On calcule
-    // ici la position exacte de cette frontière, puis on y pose une fine bande
-    // (même couleur, via la variable déjà synchronisée) qui recouvre le pixel
-    // de transition résiduel propre à la compression de la vidéo.
-    // ------------------------------------------------------------------
-    const SEAM_STRIP_WIDTH = 10; // px — large tolérance de sécurité, invisible car même couleur
+    const SEAM_STRIP_WIDTH = 10;
     function updateSeamCover() {
       const left = document.getElementById('seam-cover-left');
       const right = document.getElementById('seam-cover-right');
@@ -1179,10 +1391,6 @@
       [left, right, top, bottom].forEach(el => el.style.display = 'none');
       if (!isLandscape || !bgVideo || !bgVideo.videoWidth || !bgVideo.videoHeight) return;
 
-      // On lit la taille RÉELLEMENT utilisée par le navigateur pour la vidéo
-      // (et non window.innerWidth/innerHeight, qui peuvent différer de 100vw/100vh
-      // sur mobile à cause de la barre d'adresse) — on colle ainsi exactement au
-      // calcul interne de "object-fit: contain" fait par le navigateur lui-même.
       const rect = bgVideo.getBoundingClientRect();
       const vw = rect.width;
       const vh = rect.height;
@@ -1191,7 +1399,6 @@
       const half = SEAM_STRIP_WIDTH / 2;
 
       if (boxAspect > videoAspect) {
-        // Écran plus large que la vidéo : bandes verticales à gauche/droite (effet "pilier")
         const contentWidth = vh * videoAspect;
         const gap = (vw - contentWidth) / 2;
         left.style.display = 'block';
@@ -1201,7 +1408,6 @@
         right.style.top = rect.top + 'px'; right.style.height = vh + 'px'; right.style.width = SEAM_STRIP_WIDTH + 'px';
         right.style.left = (rect.left + vw - gap - half) + 'px';
       } else {
-        // Écran plus étroit/haut que la vidéo : bandes horizontales en haut/bas ("lettrage")
         const contentHeight = vw / videoAspect;
         const gap = (vh - contentHeight) / 2;
         top.style.display = 'block';
@@ -1223,6 +1429,7 @@
       seamResizeTimeout = setTimeout(updateSeamCover, 150);
     });
 
+    /* ================= APPWRITE AUTH ================= */
     const APPWRITE_ENDPOINT = 'https://fra.cloud.appwrite.io/v1';
     const APPWRITE_PROJECT_ID = '6ad4bd7b0036d37d3561';
     const REDIRECT_URL = window.location.origin + window.location.pathname;
@@ -1232,9 +1439,7 @@
 
     try {
       client = new Appwrite.Client();
-      client
-        .setEndpoint(APPWRITE_ENDPOINT)
-        .setProject(APPWRITE_PROJECT_ID);
+      client.setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT_ID);
       account = new Appwrite.Account(client);
     } catch (err) {
       console.error("Erreur d'initialisation Appwrite:", err);
@@ -1246,25 +1451,16 @@
 
     function getInitialScreen() {
       const hash = window.location.hash.replace('#', '');
-      if (hash && document.getElementById(hash)) {
-        return hash;
-      }
+      if (hash && document.getElementById(hash)) return hash;
       return 'screen-home';
     }
 
     let screenHistory = [getInitialScreen()];
 
     function renderScreen(screenId) {
-      document.querySelectorAll('.view-screen').forEach(s => {
-        s.classList.remove('active');
-      });
+      document.querySelectorAll('.view-screen').forEach(s => s.classList.remove('active'));
       const target = document.getElementById(screenId);
-      if (target) {
-        target.classList.add('active');
-      }
-      // Le petit logo rond fait double emploi avec le "WELCOME TO NOVANOD"
-      // déjà intégré à la vidéo de fond sur l'accueil (et peut le chevaucher
-      // selon l'écran) : on ne l'affiche donc que sur les AUTRES écrans.
+      if (target) target.classList.add('active');
       const logoContainer = document.querySelector('.top-brand-logo-container');
       if (logoContainer) {
         logoContainer.style.display = (screenId === 'screen-home') ? 'none' : 'flex';
@@ -1275,9 +1471,7 @@
       if (screenHistory[screenHistory.length - 1] !== screenId) {
         screenHistory.push(screenId);
       }
-      if (pushToState) {
-        window.location.hash = screenId;
-      }
+      if (pushToState) window.location.hash = screenId;
       renderScreen(screenId);
     }
 
@@ -1293,28 +1487,15 @@
       }
     }
 
-    window.addEventListener('popstate', () => {
-      const currentHash = window.location.hash.replace('#', '');
-      if (currentHash && document.getElementById(currentHash)) {
-        renderScreen(currentHash);
-      } else {
-        renderScreen('screen-home');
-      }
-    });
-
     function showToast(message) {
       const toast = document.getElementById('toast');
       if (!toast) return;
       if (toastTimeout) clearTimeout(toastTimeout);
       toast.textContent = message;
       toast.classList.add('show');
-      toastTimeout = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 4000);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 4000);
     }
 
-    // Traduit les erreurs techniques Appwrite en messages clairs, en français,
-    // compréhensibles par un visiteur (au lieu d'afficher error.message brut).
     function getFriendlyErrorMessage(error) {
       const type = error && error.type ? error.type : '';
       const messages = {
@@ -1361,6 +1542,31 @@
       }
     }
 
+    /* ================= BASCULE VERS L'UNIVERS FUSION ================= */
+    let fusionBooted = false;
+
+    function enterFusionUniverse() {
+      if (bgVideo) bgVideo.pause();
+      authLayer.classList.add('is-hidden');
+      fusionLayer.classList.add('is-active');
+      if (!fusionBooted) {
+        fusionBooted = true;
+        initFusionExperience();
+      } else {
+        const nodVideo = document.getElementById('nod-video');
+        if (nodVideo) nodVideo.play().catch(() => {});
+      }
+    }
+
+    function openProfilePanel() {
+      const nodVideo = document.getElementById('nod-video');
+      if (nodVideo) nodVideo.pause();
+      fusionLayer.classList.remove('is-active');
+      authLayer.classList.remove('is-hidden');
+      if (bgVideo) bgVideo.play().catch(() => {});
+      navigateTo('screen-profile');
+    }
+
     async function syncNovaNodProfile(user, fallbackRole = '', fallbackProvider = '') {
       const pendingRole = localStorage.getItem('novanod_pending_role') || fallbackRole;
       const pendingProvider = localStorage.getItem('novanod_pending_provider') || fallbackProvider;
@@ -1382,7 +1588,6 @@
         localStorage.removeItem('novanod_pending_provider');
       } catch (error) {
         console.warn('NOVANOD profil utilisateur non synchronisé :', error);
-        showToast('Connexion réussie, mais le profil client n’a pas pu être synchronisé. Réessaie plus tard.');
       }
     }
 
@@ -1396,9 +1601,7 @@
         const action = urlParams.get('action');
 
         if (secret && userId && action === 'verify') {
-          try {
-            await account.updateVerification(userId, secret);
-          } catch(e) {}
+          try { await account.updateVerification(userId, secret); } catch (e) {}
           navigateTo('screen-welcome-success');
           return;
         }
@@ -1418,90 +1621,63 @@
           showToast("Veuillez d'abord vérifier votre e-mail via le lien reçu dans votre boîte de réception.");
           return;
         }
+
         await syncNovaNodProfile(user);
         displayUserData(user);
-        navigateTo('screen-profile');
-        window.dispatchEvent(new CustomEvent('novanod:authenticated', { detail:{ userId:user.$id } }));
+        window.dispatchEvent(new CustomEvent('novanod:authenticated', { detail: { userId: user.$id } }));
+
+        if (window.location.hash === '#screen-profile') {
+          navigateTo('screen-profile');
+        } else {
+          enterFusionUniverse();
+        }
       } catch (err) {
         navigateTo(getInitialScreen());
       }
     }
 
     function displayUserData(user) {
-      if (!user.email && !user.phone) {
-        document.getElementById('user-display-name').textContent = "Visiteur Anonyme";
-        document.getElementById('user-email-display').textContent = "Mode Guest Actif";
-        document.getElementById('user-phone-display').textContent = "";
-      } else {
-        document.getElementById('user-display-name').textContent = user.name || user.email || user.phone || "Utilisateur";
-        document.getElementById('user-email-display').textContent = user.email ? `Email: ${user.email}` : "";
-        document.getElementById('user-phone-display').textContent = user.phone ? `Tél: ${user.phone}` : "";
-      }
+      document.getElementById('user-display-name').textContent = user.name || user.email || user.phone || "Utilisateur";
+      document.getElementById('user-email-display').textContent = user.email ? `Email: ${user.email}` : "";
+      document.getElementById('user-phone-display').textContent = user.phone ? `Tél: ${user.phone}` : "";
     }
 
     async function handleSuccessAccountAccess() {
       try {
         const user = await account.get();
+        await syncNovaNodProfile(user);
         displayUserData(user);
-        navigateTo('screen-profile');
+        enterFusionUniverse();
       } catch (err) {
         navigateTo('screen-login');
       }
     }
 
-    function loginSocial(provider) {
-      if (!account) return;
-      try {
-        localStorage.setItem('novanod_pending_role', 'visitor');
-        localStorage.setItem('novanod_pending_provider', String(provider).toLowerCase());
-        account.createOAuth2Session(provider, REDIRECT_URL, REDIRECT_URL);
-      } catch (error) {
-        showToast("Erreur lors de la connexion via " + provider);
-      }
-    }
-
-    function loginSocialWithCheck(provider) {
-      const termsCheckbox = document.getElementById('terms-guest');
-      if (termsCheckbox && !termsCheckbox.checked) {
-        showToast("Veuillez accepter les conditions d'utilisation.");
-        return;
-      }
-      loginSocial(provider);
-    }
-
-    async function handleBuyerSignup(event) {
+    async function handleSignup(event) {
       event.preventDefault();
       if (!account) return;
 
-      const termsCheckbox = document.getElementById('terms-buyer');
+      const termsCheckbox = document.getElementById('terms-signup');
       if (termsCheckbox && !termsCheckbox.checked) {
         showToast("Veuillez cocher la case des conditions.");
         return;
       }
 
-      const username = document.getElementById('buyer-username').value.trim();
-      const email = document.getElementById('buyer-email').value.trim();
-      const phoneRaw = document.getElementById('buyer-phone').value.trim();
-      const password = document.getElementById('buyer-password').value;
-      const passwordConfirm = document.getElementById('buyer-password-confirm').value;
-
-      if (phoneRaw.length < 8 || phoneRaw.length > 12) {
-        showToast("Le numéro de téléphone doit contenir entre 8 et 12 chiffres.");
-        return;
-      }
+      const username = document.getElementById('signup-username').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const passwordConfirm = document.getElementById('signup-password-confirm').value;
 
       if (password.length < 8) {
         showToast("Le mot de passe doit comporter au moins 8 caractères.");
         return;
       }
-
       if (password !== passwordConfirm) {
         showToast("Les deux mots de passe ne correspondent pas.");
         return;
       }
 
-      setButtonLoading('btn-submit-signup', true, 'S\'inscrire');
-
+      setButtonLoading('btn-submit-signup', true, "S'inscrire");
       try {
         await account.deleteSession('current').catch(() => {});
         await account.create(Appwrite.ID.unique(), email, password, username);
@@ -1513,9 +1689,6 @@
 
         const verificationUrl = REDIRECT_URL + (REDIRECT_URL.includes('?') ? '&' : '?') + 'action=verify';
         await account.createVerification(verificationUrl);
-
-        // Pas d'accès tant que l'e-mail n'est pas vérifié : on déconnecte
-        // immédiatement et on affiche l'écran "lien envoyé" à la place.
         await account.deleteSession('current').catch(() => {});
 
         document.getElementById('link-sent-message').textContent = `Un lien de confirmation a été envoyé à l'adresse ${email}. Veuillez cliquer sur ce lien dans votre boîte mail pour valider votre compte.`;
@@ -1523,17 +1696,15 @@
       } catch (error) {
         showToast(getFriendlyErrorMessage(error));
       } finally {
-        setButtonLoading('btn-submit-signup', false, 'S\'inscrire');
+        setButtonLoading('btn-submit-signup', false, "S'inscrire");
       }
     }
 
     async function handleSendRecoveryEmail(event) {
       event.preventDefault();
       if (!account) return;
-
       const email = document.getElementById('forgot-email-input').value.trim();
       setButtonLoading('btn-forgot-submit', true, 'Envoyer le lien E-mail');
-
       try {
         await account.createRecovery(email, REDIRECT_URL);
         document.getElementById('link-sent-message').textContent = `Un lien de réinitialisation a été envoyé à ${email}. Veuillez vérifier votre boîte de réception.`;
@@ -1551,15 +1722,12 @@
         showToast("Session de réinitialisation invalide ou expirée.");
         return;
       }
-
       const newPassword = document.getElementById('reset-new-password').value;
       if (newPassword.length < 8) {
         showToast("Le mot de passe doit comporter au moins 8 caractères.");
         return;
       }
-
       setButtonLoading('btn-reset-submit', true, 'Changer le mot de passe');
-
       try {
         await account.updateRecovery(resetUserId, resetSecret, newPassword);
         showToast("Mot de passe mis à jour ! Veuillez vous connecter.");
@@ -1574,12 +1742,9 @@
     async function handleLogin(event) {
       event.preventDefault();
       if (!account) return;
-
-      let identifier = document.getElementById('login-identifier').value.trim();
+      const identifier = document.getElementById('login-identifier').value.trim();
       const password = document.getElementById('login-password').value;
-
       setButtonLoading('btn-submit-login', true, 'Se connecter');
-
       try {
         await account.deleteSession('current').catch(() => {});
         localStorage.setItem('novanod_pending_role', 'buyer');
@@ -1594,8 +1759,10 @@
         }
 
         await syncNovaNodProfile(user, 'buyer', 'email');
+        displayUserData(user);
+        window.dispatchEvent(new CustomEvent('novanod:authenticated', { detail: { userId: user.$id } }));
         showToast("Connexion réussie !");
-        await checkSession();
+        enterFusionUniverse();
       } catch (error) {
         showToast(getFriendlyErrorMessage(error));
       } finally {
@@ -1608,6 +1775,9 @@
       try {
         await window.NOVANODPush?.stop?.();
         await account.deleteSession('current');
+        fusionLayer.classList.remove('is-active');
+        authLayer.classList.remove('is-hidden');
+        if (bgVideo) bgVideo.play().catch(() => {});
         showToast("Vous avez été déconnecté.");
         navigateTo('screen-home');
       } catch (error) {
@@ -1615,12 +1785,340 @@
       }
     }
 
+    /* ================= EXPÉRIENCE FUSION (INITIALISATION) ================= */
+    function initFusionExperience() {
+      const video = document.getElementById('nod-video');
+      const source = document.getElementById('nod-source');
+      const hotspot = document.getElementById('nod-hotspot');
+      const sceneCUI = document.getElementById('scene-c-ui');
+      const sceneCLayout = document.getElementById('scene-c-layout');
+      const roomFrame = document.getElementById('nod-room-frame');
+      const lorePage = document.getElementById('lore-image-page');
+      const reservePage = document.getElementById('reserve-image-page');
+
+      const introLoader = document.getElementById('intro-loader');
+      const fillRect = document.getElementById('loading-fill-rect');
+      const barWrapper = document.getElementById('bracket-bar');
+      const loaderContainer = document.getElementById('loader-container');
+
+      let isSceneC = false;
+      let activeImagePage = null;
+
+      let introProgressDone = false;
+      let introVideoReady = false;
+      let loaderStartTime = null;
+      let loaderRafId = null;
+
+      function hideIntroLoaderWhenReady() {
+        if (introProgressDone && introVideoReady) {
+          introLoader.classList.add('is-hidden');
+          introLoader.setAttribute('aria-hidden', 'true');
+          const logoutButton = document.getElementById('fusion-logout');
+          if (logoutButton) logoutButton.classList.add('is-visible');
+        }
+      }
+
+      function trackLoaderProgress(timestamp) {
+        if (loaderStartTime === null) loaderStartTime = timestamp;
+        const elapsed = timestamp - loaderStartTime;
+        const pct = Math.min(100, Math.round((elapsed / 3000) * 100));
+        loaderContainer.setAttribute('aria-valuenow', String(pct));
+        if (elapsed < 3000) {
+          loaderRafId = requestAnimationFrame(trackLoaderProgress);
+        } else {
+          introProgressDone = true;
+          hideIntroLoaderWhenReady();
+        }
+      }
+
+      function restartLoading() {
+        if (loaderRafId) cancelAnimationFrame(loaderRafId);
+        fillRect.classList.remove('is-animating');
+        fillRect.setAttribute('width', '0');
+        void fillRect.getBoundingClientRect().width;
+        fillRect.classList.add('is-animating');
+        loaderStartTime = null;
+        introProgressDone = false;
+        loaderContainer.setAttribute('aria-valuenow', '0');
+        loaderRafId = requestAnimationFrame(trackLoaderProgress);
+      }
+
+      function markVideoReady() {
+        introVideoReady = true;
+        hideIntroLoaderWhenReady();
+      }
+
+      video.load();
+      video.play().catch(() => {});
+      restartLoading();
+      barWrapper.addEventListener('click', restartLoading);
+      if (video.readyState >= 3) markVideoReady();
+      else video.addEventListener('canplay', markVideoReady, { once: true });
+      setTimeout(markVideoReady, 5000);
+
+      function sampleElementEdgeColor(el, isVideo) {
+        try {
+          const w = isVideo ? el.videoWidth : el.naturalWidth;
+          const h = isVideo ? el.videoHeight : el.naturalHeight;
+          if (!w || !h) return null;
+          const canvas = document.createElement('canvas');
+          canvas.width = 64;
+          canvas.height = 64;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(el, 0, 0, 64, 64);
+          const data = ctx.getImageData(0, 0, 64, 64).data;
+          const channels = [[], [], []];
+          for (let p = 2; p < 62; p++) {
+            for (const [x, y] of [[p, 1], [p, 62], [1, p], [62, p]]) {
+              const i = (y * 64 + x) * 4;
+              for (let c = 0; c < 3; c++) channels[c].push(data[i + c]);
+            }
+          }
+          const rgb = channels.map(v => {
+            v.sort((a, b) => a - b);
+            return v[Math.floor(v.length / 2)];
+          });
+          return '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join('');
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function syncVideoBackground() {
+        const color = sampleElementEdgeColor(video, true);
+        if (color) {
+          document.documentElement.style.setProperty('--scene-bg', color);
+          fusionLayer.style.backgroundColor = color;
+        }
+      }
+
+      function applyImageEdgeColor(page) {
+        const img = page.querySelector('img');
+        const run = () => {
+          const color = sampleElementEdgeColor(img, false) || '#4D1A27';
+          page.style.setProperty('--image-edge-color', color);
+          page.style.backgroundColor = color;
+          img.style.backgroundColor = color;
+        };
+        if (img.complete) run();
+        else img.addEventListener('load', run, { once: true });
+      }
+
+      applyImageEdgeColor(lorePage);
+      applyImageEdgeColor(reservePage);
+
+      const zone = { left: 0.775, top: 0.475, width: 0.21, height: 0.28 };
+      function placeHotspot() {
+        if (isSceneC || !video.videoWidth || !video.videoHeight) return;
+        const w = document.documentElement.clientWidth;
+        const h = document.documentElement.clientHeight;
+        const scale = Math.min(w / video.videoWidth, h / video.videoHeight);
+        const renderedW = video.videoWidth * scale;
+        const renderedH = video.videoHeight * scale;
+        const offsetX = (w - renderedW) / 2;
+        const offsetY = (h - renderedH) / 2;
+        hotspot.style.left = (offsetX + renderedW * zone.left) + 'px';
+        hotspot.style.top = (offsetY + renderedH * zone.top) + 'px';
+        hotspot.style.width = (renderedW * zone.width) + 'px';
+        hotspot.style.height = (renderedH * zone.height) + 'px';
+      }
+
+      function placeSceneCUI() {
+        if (!isSceneC || !video.videoWidth || !video.videoHeight) return;
+        const w = document.documentElement.clientWidth;
+        const h = document.documentElement.clientHeight;
+        const fit = getComputedStyle(video).objectFit;
+        const scale = fit === 'cover'
+          ? Math.max(w / video.videoWidth, h / video.videoHeight)
+          : Math.min(w / video.videoWidth, h / video.videoHeight);
+        const renderedW = video.videoWidth * scale;
+        const renderedH = video.videoHeight * scale;
+        sceneCLayout.style.left = ((w - renderedW) / 2) + 'px';
+        sceneCLayout.style.top = ((h - renderedH) / 2) + 'px';
+        sceneCLayout.style.width = renderedW + 'px';
+        sceneCLayout.style.height = renderedH + 'px';
+        sceneCUI.hidden = false;
+      }
+
+      video.addEventListener('loadedmetadata', () => {
+        placeHotspot();
+        placeSceneCUI();
+      });
+      video.addEventListener('loadeddata', syncVideoBackground);
+      window.addEventListener('resize', () => { placeHotspot(); placeSceneCUI(); }, { passive: true });
+      window.addEventListener('orientationchange', () => { placeHotspot(); placeSceneCUI(); }, { passive: true });
+
+      function openSceneC() {
+        if (isSceneC) return;
+        isSceneC = true;
+        document.body.classList.add('scene-c');
+        hotspot.hidden = true;
+        sceneCUI.hidden = false;
+        source.src = 'c.mp4';
+        video.loop = true;
+        video.load();
+        video.play().catch(() => {});
+        placeSceneCUI();
+        history.pushState({ view: 'scene-c' }, '', '#scene-c');
+      }
+
+      function backToSceneD() {
+        isSceneC = false;
+        document.body.classList.remove('scene-c');
+        sceneCUI.hidden = true;
+        hotspot.hidden = false;
+        source.src = 'd.mp4';
+        video.loop = true;
+        video.load();
+        video.play().catch(() => {});
+        placeHotspot();
+      }
+
+      function openNodsRoom() {
+        video.pause();
+        roomFrame.classList.add('is-open');
+        if (roomFrame.contentWindow) roomFrame.contentWindow.scrollTo(0, 0);
+        history.pushState({ view: 'room' }, '', '#room');
+      }
+
+      function closeNodsRoom() {
+        roomFrame.classList.remove('is-open');
+        video.play().catch(() => {});
+        placeSceneCUI();
+      }
+
+      function openImagePage(page, hashName) {
+        lorePage.classList.remove('is-open');
+        reservePage.classList.remove('is-open');
+        activeImagePage = page;
+        page.classList.add('is-open');
+        history.pushState({ view: hashName }, '', '#' + hashName);
+      }
+
+      function closeImagePage() {
+        if (!activeImagePage) return;
+        activeImagePage.classList.remove('is-open');
+        activeImagePage = null;
+      }
+
+      document.querySelectorAll('.tactile-btn').forEach(btn => {
+        btn.addEventListener('pointerdown', () => btn.classList.add('is-pressed'));
+        const release = () => btn.classList.remove('is-pressed');
+        btn.addEventListener('pointerup', release);
+        btn.addEventListener('pointerleave', release);
+        btn.addEventListener('pointercancel', release);
+      });
+
+      hotspot.addEventListener('click', openSceneC);
+
+      const ticketConfirmation = document.getElementById('ticket-confirmation');
+      const ticketConfirmationNumber = document.getElementById('ticket-confirmation-number');
+      const ticketConfirmationMessage = document.getElementById('ticket-confirmation-message');
+      const ticketReserveButton = reservePage.querySelector('[data-action="reserve-ticket"]');
+      const ticketReturnButton = document.getElementById('ticket-confirmation-return');
+
+      async function reserveEventTicket() {
+        if (!account || !ticketReserveButton) return;
+        ticketReserveButton.disabled = true;
+        const originalLabel = ticketReserveButton.textContent;
+        ticketReserveButton.textContent = 'RÉSERVATION EN COURS…';
+        try {
+          // Vérifier la session Appwrite réellement active avant de demander le JWT.
+          // Cela fonctionne aussi pour une session déjà ouverte (sans reconnexion).
+          const currentUser = await account.get();
+          if (!currentUser || !currentUser.$id) {
+            throw new Error('Connectez-vous à votre compte NOVANOD pour réserver.');
+          }
+          if (!currentUser.emailVerification) {
+            throw new Error('Vérifiez votre adresse e-mail avant de réserver votre ticket.');
+          }
+
+          const jwt = await account.createJWT();
+          if (!jwt || !jwt.jwt) {
+            throw new Error('Votre session n’a pas pu être validée. Reconnectez-vous à votre compte NOVANOD.');
+          }
+
+          // Utiliser un client séparé pour le JWT : le client principal conserve
+          // la session par cookie. Appwrite interdit cookie et JWT dans la même requête.
+          const ticketClient = new Appwrite.Client();
+          ticketClient
+            .setEndpoint(APPWRITE_ENDPOINT)
+            .setProject(APPWRITE_PROJECT_ID)
+            .setJWT(jwt.jwt);
+          const functions = new Appwrite.Functions(ticketClient);
+          const execution = await functions.createExecution(
+            'novanod-event-ticket',
+            '{}',
+            false,
+            '/',
+            'POST'
+          );
+          let result = {};
+          try { result = JSON.parse(execution.responseBody || '{}'); } catch {}
+          if (execution.responseStatusCode >= 400 || !result.ok) {
+            throw new Error(result.message || execution.errors || 'La réservation n’a pas abouti. Réessayez.');
+          }
+          closeImagePage();
+          ticketConfirmationNumber.textContent = result.ticketNumber || '';
+          ticketConfirmationNumber.hidden = !result.ticketNumber;
+          ticketConfirmationMessage.textContent = 'Votre ticket pour l’événement NOVANOD vous a été envoyé à ' + (result.email || 'votre adresse e-mail') + '. Veuillez vérifier votre boîte de réception.';
+          ticketConfirmation.classList.add('is-visible');
+          ticketConfirmation.setAttribute('aria-hidden', 'false');
+          history.pushState({ view: 'ticket-confirmation' }, '', '#ticket-confirmation');
+        } catch (err) {
+          showToast(err.message || 'Impossible de réserver pour le moment.');
+        } finally {
+          ticketReserveButton.disabled = false;
+          ticketReserveButton.textContent = originalLabel;
+        }
+      }
+
+      function closeTicketConfirmation() {
+        ticketConfirmation.classList.remove('is-visible');
+        ticketConfirmation.setAttribute('aria-hidden', 'true');
+        if (window.location.hash === '#ticket-confirmation') history.replaceState({ view: 'reserve' }, '', '#reserve');
+        openImagePage(reservePage, 'reserve');
+      }
+      ticketReserveButton?.addEventListener('click', reserveEventTicket);
+      ticketReturnButton?.addEventListener('click', closeTicketConfirmation);
+
+      fusionLayer.addEventListener('click', (event) => {
+        const target = event.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.dataset.action;
+        if (action === 'open-room') openNodsRoom();
+        else if (action === 'lore') openImagePage(lorePage, 'lore');
+        else if (action === 'close-image') closeImagePage();
+      });
+
+      window.addEventListener('message', (event) => {
+        if (event.source !== roomFrame.contentWindow) return;
+        const data = event.data;
+        if (!data || data.type !== 'novanod-room') return;
+        if (data.action === 'back') closeNodsRoom();
+        else if (data.action === 'reserve') openImagePage(reservePage, 'reserve');
+      });
+
+      window.addEventListener('popstate', () => {
+        if (activeImagePage) closeImagePage();
+        else if (roomFrame.classList.contains('is-open')) closeNodsRoom();
+        else if (isSceneC) backToSceneD();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (activeImagePage) closeImagePage();
+          else if (roomFrame.classList.contains('is-open')) closeNodsRoom();
+        }
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       checkSession();
     });
-
   </script>
 
+  <!-- NOTIFICATIONS PUSH APPWRITE -->
   <script type="module">
     import { Client, Push } from 'https://cdn.jsdelivr.net/npm/appwrite@29.0.0/+esm';
 
@@ -1628,8 +2126,6 @@
       .setEndpoint('https://fra.cloud.appwrite.io/v1')
       .setProject('6ad4bd7b0036d37d3561');
 
-    // Identifiant stable par navigateur : permet de récupérer les notifications manquées
-    // à la prochaine ouverture (la rétention dépend de la configuration Appwrite).
     let pushClientId = localStorage.getItem('novanod_push_client_id');
     if (!pushClientId) {
       pushClientId = crypto.randomUUID();
@@ -1684,22 +2180,22 @@
       try {
         push = new Push(pushClient);
         push.onOpen(() => { if (status) status.textContent = 'Connexion Appwrite Push active sur cet appareil.'; });
-        push.onClose(() => { active = false; if (status) status.textContent = 'Connexion Push interrompue. Elle sera rétablie à la prochaine ouverture du site.'; });
+        push.onClose(() => { active = false; if (status) status.textContent = 'Connexion Push interrompue.'; });
         push.onError((error) => { if (status) status.textContent = 'Erreur de connexion Push : ' + (error?.message || error); });
         await push.subscribe((message) => {
           let payload = {};
-          try { payload = JSON.parse(message.data || '{}'); } catch { payload = { notification:{ body:message.data || '' } }; }
+          try { payload = JSON.parse(message.data || '{}'); } catch { payload = { notification: { body: message.data || '' } }; }
           const notification = payload.notification || {};
           const item = {
-            id:payload.messageId || crypto.randomUUID(),
-            title:notification.title || 'Message NOVANOD',
-            body:notification.body || payload.body || payload.message || 'Vous avez reçu une notification.',
-            receivedAt:new Date().toISOString()
+            id: payload.messageId || crypto.randomUUID(),
+            title: notification.title || 'Message NOVANOD',
+            body: notification.body || payload.body || payload.message || 'Vous avez reçu une notification.',
+            receivedAt: new Date().toISOString()
           };
           const history = JSON.parse(localStorage.getItem('novanod_push_history') || '[]');
           if (!history.some(existing => existing.id === item.id)) {
             history.unshift(item);
-            localStorage.setItem('novanod_push_history', JSON.stringify(history.slice(0,20)));
+            localStorage.setItem('novanod_push_history', JSON.stringify(history.slice(0, 20)));
           }
           renderPushHistory();
           showPushToast(item.title, item.body);
@@ -1707,8 +2203,7 @@
         active = true;
         if (status) status.textContent = 'Notifications connectées : les messages envoyés à ce compte apparaîtront ici.';
       } catch (error) {
-        if (status) status.textContent = 'Notifications non connectées. Ouvre le site après connexion et vérifie le fournisseur Appwrite Push : ' + (error?.message || error);
-        console.warn('NOVANOD Push:', error);
+        if (status) status.textContent = 'Notifications non connectées : ' + (error?.message || error);
         try { push?.close(); } catch {}
         push = null;
       } finally {
@@ -1718,22 +2213,21 @@
 
     async function stopPush() {
       if (!push) return;
-      try { await push.close(); } catch (error) { console.warn('Fermeture Push:', error); }
+      try { await push.close(); } catch {}
       push = null;
       active = false;
       const status = document.getElementById('push-connection-status');
       if (status) status.textContent = 'Notifications déconnectées.';
     }
 
-    window.NOVANODPush = { start:startPush, stop:stopPush };
+    window.NOVANODPush = { start: startPush, stop: stopPush };
     document.getElementById('btn-enable-push')?.addEventListener('click', startPush);
     window.addEventListener('novanod:authenticated', () => {
       const status = document.getElementById('push-connection-status');
       if (status && !active) status.textContent = 'Compte connecté. Connexion au service de notifications…';
-      startPush().catch(error => { if (status) status.textContent = 'Notifications non connectées : ' + (error?.message || error); });
+      startPush().catch(() => {});
     });
     renderPushHistory();
   </script>
-
 </body>
 </html>
