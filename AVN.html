@@ -2023,16 +2023,17 @@
             throw new Error('Votre session n’a pas pu être validée. Reconnectez-vous à votre compte NOVANOD.');
           }
 
-          // Transmettre le JWT dans les en-têtes de la requête exécutée par la fonction,
-          // et non dans les en-têtes de l'appel REST qui crée l'exécution.
+          // Définir le JWT sur le client Appwrite : le SDK ajoute lui-même
+          // l'en-tête d'authentification réservé. Ne pas le passer dans headers,
+          // car Appwrite interdit les en-têtes personnalisés commençant par x-appwrite.
+          client.setJWT(jwt.jwt);
           const functions = new Appwrite.Functions(client);
           const execution = await functions.createExecution(
             'novanod-event-ticket',
             '{}',
             false,
             '/',
-            'POST',
-            { 'x-appwrite-user-jwt': jwt.jwt }
+            'POST'
           );
           let result = {};
           try { result = JSON.parse(execution.responseBody || '{}'); } catch {}
