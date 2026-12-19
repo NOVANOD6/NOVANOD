@@ -525,33 +525,6 @@
     }
     #nod-hotspot[hidden] { display: none; }
 
-    /* Bouton discret de gestion de compte / déconnexion dans l'univers */
-    #account-pill-btn {
-      position: fixed;
-      top: max(12px, env(safe-area-inset-top));
-      right: max(12px, env(safe-area-inset-right));
-      z-index: 25;
-      padding: 7px 14px;
-      border: 2px solid var(--cream);
-      border-radius: 10px;
-      background-color: var(--bg-plum-deep);
-      color: var(--cream);
-      box-shadow: 0 3.5px 0 var(--shadow-dark), 0 5px 0 var(--cream);
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform .08s cubic-bezier(.22, 1, .36, 1), box-shadow .08s ease;
-    }
-    #account-pill-btn:active,
-    #account-pill-btn.is-pressed {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--shadow-dark), 0 2px 0 var(--cream);
-    }
-
     /* Écran de chargement Fusion */
     #intro-loader {
       position: fixed;
@@ -1112,8 +1085,6 @@
        SECTION 2 : UNIVERS INTERACTIF FUSION (SCÈNES D & C, NOD'S ROOM, LORE)
        ===================================================================== -->
   <div id="fusion-layer">
-    <button id="account-pill-btn" class="tactile-btn" type="button" onclick="openProfilePanel()">COMPTE</button>
-
     <video id="nod-video" muted loop playsinline preload="metadata">
       <source id="nod-source" src="d.mp4" type="video/mp4">
     </video>
