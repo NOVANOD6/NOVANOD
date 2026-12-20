@@ -1377,7 +1377,7 @@
             <span class="profile-status-pill"><i></i> Personal space</span>
           </section>
           <div class="profile-feature-grid">
-            <section class="profile-feature-card profile-language-card" aria-label="Paramètres de langue">
+            <section class="profile-feature-card profile-language-card" aria-label="Language settings">
               <div class="profile-feature-icon" aria-hidden="true">文</div><p class="profile-card-kicker">AT YOUR OWN PACE</p><h3>Website language</h3>
               <p class="profile-feature-description">Choose the language you want to browse NOVANOD in.</p>
               <label for="novanod-language-select" class="profile-field-label">Display language</label>
@@ -1940,7 +1940,7 @@
         localStorage.removeItem('novanod_pending_role');
         localStorage.removeItem('novanod_pending_provider');
       } catch (error) {
-        console.warn('NOVANOD profil utilisateur non synchronisé :', error);
+        console.warn('NOVANOD user profile could not be synchronized:', error);
       }
     }
 
@@ -2084,7 +2084,7 @@
       }
       const newPassword = document.getElementById('reset-new-password').value;
       if (newPassword.length < 8) {
-        showToast("Le mot de passe doit comporter au moins 8 caractères.");
+        showToast("Your password must contain at least 8 characters.");
         return;
       }
       setButtonLoading('btn-reset-submit', true, 'Update password');
@@ -2564,7 +2564,7 @@
           const item = {
             id: payload.messageId || crypto.randomUUID(),
             title: notification.title || 'Message NOVANOD',
-            body: notification.body || payload.body || payload.message || 'Vous avez reçu une notification.',
+            body: notification.body || payload.body || payload.message || 'You have received a notification.',
             receivedAt: new Date().toISOString()
           };
           const history = JSON.parse(localStorage.getItem('novanod_push_history') || '[]');
