@@ -16,24 +16,6 @@
   <meta property="og:description" content="Site e-commerce de vente de tenue de béninoise de marque NOVANOD">
   <meta property="og:image" content="https://novanod6.github.io/NOVANOD/logo.png?v=5">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="NOVANOD">
-  <meta property="og:url" content="https://novanod6.github.io/NOVANOD/">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="googlebot" content="index, follow, max-image-preview:large">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="NOVANOD">
-  <meta name="twitter:description" content="NOVANOD, marque béninoise. Découvrez l’univers, les collections et les actualités de la marque.">
-  <link rel="canonical" href="https://novanod6.github.io/NOVANOD/">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "NOVANOD",
-    "alternateName": "NOVANOD Benin",
-    "url": "https://novanod6.github.io/NOVANOD/"
-  }
-  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1144,7 +1126,7 @@
     .profile-section-heading .profile-eyebrow { margin-bottom:6px; }
     .profile-section-heading h2 { margin:0; color:#261014; font:800 22px Archivo,sans-serif; letter-spacing:-.03em; }
     .profile-section-heading > span { color:#9B8986; font:500 10px Archivo,sans-serif; }
-    .profile-feature-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .profile-feature-grid { display:grid; grid-template-columns:1fr; gap:18px; }
     .profile-feature-card { min-width:0; padding:25px; border:1px solid rgba(49,19,25,.08); border-radius:18px; background:#FFFDF9; box-shadow:0 10px 28px rgba(58,24,27,.045); }
     .profile-feature-icon { width:42px; height:42px; display:grid; place-items:center; margin-bottom:18px; border-radius:13px; background:#FCE8EB; color:#D83C4A; font:700 19px Archivo,sans-serif; }
     .profile-feature-card .profile-card-kicker { margin-bottom:6px; }
@@ -1387,36 +1369,11 @@
         </header>
         <main class="profile-main">
           <section class="profile-intro">
-            <div><p class="profile-eyebrow">VOTRE ESPACE</p><h1>Profil &amp; paramètres</h1>
-              <p class="profile-lead">Retrouvez vos informations, gérez vos notifications et personnalisez votre expérience NOVANOD.</p></div>
+            <div><p class="profile-eyebrow">VOTRE ESPACE</p><h1>Langue</h1>
+              <p class="profile-lead">Choisissez la langue dans laquelle vous souhaitez parcourir NOVANOD.</p></div>
             <span class="profile-status-pill"><i></i> Espace personnel</span>
           </section>
-          <section class="profile-identity-card" aria-label="Informations du profil">
-            <div class="profile-avatar-wrap">
-              <img id="novanod-profile-photo" alt="Photo de profil" hidden>
-              <div id="novanod-profile-photo-placeholder" aria-hidden="true">N</div>
-              <span class="profile-avatar-edit" aria-hidden="true">+</span>
-            </div>
-            <div class="profile-identity-copy">
-              <p class="profile-card-kicker">VOTRE PROFIL</p><h2 id="user-display-name">Bienvenue</h2>
-              <p id="user-email-display" class="profile-contact-line"></p><p id="user-phone-display" class="profile-contact-line"></p>
-              <div class="profile-photo-actions">
-                <label for="novanod-profile-photo-input" class="profile-primary-button">Ajouter une photo</label>
-                <input id="novanod-profile-photo-input" type="file" accept="image/*" hidden>
-                <button id="novanod-profile-photo-remove" class="profile-text-button" type="button">Supprimer la photo</button>
-              </div>
-              <p class="profile-privacy-note">Votre photo reste enregistrée dans le navigateur de cet appareil. Elle n’est pas envoyée à Appwrite.</p>
-            </div>
-          </section>
-          <div class="profile-section-heading"><div><p class="profile-eyebrow">PERSONNALISATION</p><h2>Gérez votre expérience</h2></div><span>Préférences &amp; services</span></div>
           <div class="profile-feature-grid">
-            <section class="profile-feature-card profile-notifications-card" id="novanod-notifications" aria-live="polite">
-              <div class="profile-feature-icon" aria-hidden="true">♧</div><p class="profile-card-kicker">RESTEZ INFORMÉ</p><h3>Notifications</h3>
-              <p class="profile-feature-description">Recevez les actualités et les messages importants de NOVANOD sur cet appareil.</p>
-              <button id="btn-enable-push" class="profile-primary-button profile-wide-button" type="button">Activer les notifications</button>
-              <p id="push-connection-status" class="profile-feature-status">Connectez-vous puis activez les notifications.</p>
-              <div id="push-notification-list" class="profile-notification-list"><p>Aucun message reçu pour le moment.</p></div>
-            </section>
             <section class="profile-feature-card profile-language-card" aria-label="Paramètres de langue">
               <div class="profile-feature-icon" aria-hidden="true">文</div><p class="profile-card-kicker">À VOTRE RYTHME</p><h3>Langue du site</h3>
               <p class="profile-feature-description">Choisissez la langue dans laquelle vous souhaitez parcourir NOVANOD.</p>
@@ -1428,10 +1385,6 @@
               <p class="profile-language-hint">Votre préférence est mémorisée sur cet appareil.</p>
             </section>
           </div>
-          <section class="profile-account-footer">
-            <div><h3>Vous souhaitez quitter votre compte ?</h3><p>Votre session NOVANOD sera fermée sur cet appareil.</p></div>
-            <button class="profile-logout-button" type="button" onclick="handleLogout()">Se déconnecter <span aria-hidden="true">↗</span></button>
-          </section>
         </main>
         <footer class="profile-page-footer"><span>NOVANOD™</span> — EXIST AS YOU ARE <span>© 2026</span></footer>
       </div>
@@ -1444,7 +1397,7 @@
        SECTION 2 : UNIVERS INTERACTIF FUSION (SCÈNES D & C, NOD'S ROOM, LORE)
        ===================================================================== -->
   <div id="fusion-layer">
-    <button id="fusion-logout" type="button" onclick="openProfilePanel()" aria-label="Profil et paramètres" title="Profil et paramètres">
+    <button id="fusion-logout" type="button" onclick="openProfilePanel()" aria-label="Langue" title="Changer la langue">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
     </button>
     <video id="nod-video" muted loop playsinline preload="metadata">
@@ -2025,10 +1978,13 @@
     }
 
     function displayUserData(user) {
-      document.getElementById('user-display-name').textContent = user.name || user.email || user.phone || "Utilisateur";
-      document.getElementById('user-email-display').textContent = user.email ? `Email: ${user.email}` : "";
+      const nameEl = document.getElementById('user-display-name');
+      if (nameEl) nameEl.textContent = user.name || user.email || user.phone || "Utilisateur";
+      const emailEl = document.getElementById('user-email-display');
+      if (emailEl) emailEl.textContent = user.email ? `Email: ${user.email}` : "";
       const profilePhone = user.phone || user.prefs?.novanodPhone || "";
-      document.getElementById('user-phone-display').textContent = profilePhone ? `Tél: ${profilePhone}` : "";
+      const phoneEl = document.getElementById('user-phone-display');
+      if (phoneEl) phoneEl.textContent = profilePhone ? `Tél: ${profilePhone}` : "";
       loadLocalProfilePhoto();
       const languageSelect = document.getElementById("novanod-language-select");
       if (languageSelect) languageSelect.value = localStorage.getItem("novanod_language") || "fr";
