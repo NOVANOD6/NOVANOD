@@ -1063,8 +1063,10 @@
       .profile-logout-button { width:100%; }
     }
     @media(max-width:380px) {
-      .profile-identity-card { flex-direction:column; align-items:center; text-align:center; }
-      .profile-photo-actions { justify-content:center; }
+      /* Garder l’avatar à son emplacement latéral, comme sur la mise en page précédente. */
+      .profile-identity-card { flex-direction:row; align-items:flex-start; text-align:left; gap:12px; }
+      .profile-avatar-wrap,#novanod-profile-photo,#novanod-profile-photo-placeholder { width:76px; height:76px; flex:0 0 76px; }
+      .profile-photo-actions { justify-content:flex-start; }
       .profile-privacy-note { max-width:250px; }
     }
     @media(min-width:1100px) { .profile-main { padding-top:66px; } .profile-feature-card { padding:30px; } }
@@ -1081,6 +1083,19 @@
     .goog-te-menu-frame, .goog-te-balloon-frame, .goog-te-spinner-pos,
     iframe.goog-te-banner-frame, .goog-te-banner-frame {
       display:none !important; visibility:hidden !important;
+    }
+
+    /* Google Translate injecte parfois une barre fixe au-dessus de la page.
+       Masquer uniquement son interface flottante, sans masquer le contenu traduit. */
+    body > .skiptranslate,
+    body > iframe.goog-te-banner-frame,
+    iframe.goog-te-banner-frame,
+    .goog-te-banner-frame,
+    #goog-gt-tt, .goog-tooltip, .goog-text-highlight {
+      display:none !important;
+      visibility:hidden !important;
+      height:0 !important;
+      max-height:0 !important;
     }
     html, body { top:0 !important; margin-top:0 !important; }
 </style>
@@ -2464,7 +2479,32 @@
   </script>
 <script>
 window.googleTranslateElementInit=function(){if(window.google&&google.translate)new google.translate.TranslateElement({pageLanguage:"fr",includedLanguages:"fr,en,es,pt,de,it",autoDisplay:false},"google_translate_element");};
-(function(){var lang=localStorage.getItem("novanod_language")||"fr";if(lang!=="fr")document.cookie="googtrans=/fr/"+lang+";path=/;max-age=31536000;SameSite=Lax";var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";s.async=true;document.head.appendChild(s);})();
+(function(){
+  var lang=localStorage.getItem("novanod_language")||"fr";
+  if(lang!=="fr")document.cookie="googtrans=/fr/"+lang+";path=/;max-age=31536000;SameSite=Lax";
+  var s=document.createElement("script");
+  s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+  s.async=true;
+  document.head.appendChild(s);
+
+  function hideTranslateBar(){
+    document.querySelectorAll("iframe.goog-te-banner-frame,.goog-te-banner-frame,#goog-gt-tt,.goog-tooltip,.goog-text-highlight").forEach(function(el){
+      el.style.setProperty("display","none","important");
+      el.style.setProperty("visibility","hidden","important");
+    });
+    document.querySelectorAll("body > .skiptranslate").forEach(function(el){
+      if(el.id!=="google_translate_element"){
+        el.style.setProperty("display","none","important");
+        el.style.setProperty("visibility","hidden","important");
+      }
+    });
+    if(document.body && document.body.style.top!=="0px")document.body.style.setProperty("top","0px","important");
+    if(document.documentElement && document.documentElement.style.top!=="0px")document.documentElement.style.setProperty("top","0px","important");
+  }
+  hideTranslateBar();
+  new MutationObserver(hideTranslateBar).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["style","class"]});
+  window.addEventListener("load",hideTranslateBar);
+})();
 </script>
 </body>
 </html>
