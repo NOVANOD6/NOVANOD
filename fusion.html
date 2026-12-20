@@ -1053,13 +1053,17 @@ body.scene-c #scene-c-ui {
   applyImageEdgeColor(lorePage);
   applyImageEdgeColor(reservePage);
 
-  // Placement Hotspot Scène D
+  // Zone de clic invisible de la Scène D : recalée sur le rendu réel de la vidéo.
+  // Les proportions de la zone restent celles du personnage ciblé dans l'image source.
   const zone = { left: 0.775, top: 0.475, width: 0.21, height: 0.28 };
   function placeHotspot() {
     if (isSceneC || !video.videoWidth || !video.videoHeight) return;
     const w = document.documentElement.clientWidth;
     const h = document.documentElement.clientHeight;
-    const scale = Math.min(w / video.videoWidth, h / video.videoHeight);
+    const fit = getComputedStyle(video).objectFit;
+    const scale = fit === 'cover'
+      ? Math.max(w / video.videoWidth, h / video.videoHeight)
+      : Math.min(w / video.videoWidth, h / video.videoHeight);
     const renderedW = video.videoWidth * scale;
     const renderedH = video.videoHeight * scale;
     const offsetX = (w - renderedW) / 2;
@@ -1068,6 +1072,7 @@ body.scene-c #scene-c-ui {
     hotspot.style.top = (offsetY + renderedH * zone.top) + 'px';
     hotspot.style.width = (renderedW * zone.width) + 'px';
     hotspot.style.height = (renderedH * zone.height) + 'px';
+    hotspot.hidden = false;
   }
 
   // Placement UI Scène C calé exactement sur le rendu vidéo
@@ -1092,7 +1097,14 @@ body.scene-c #scene-c-ui {
     placeHotspot();
     placeSceneCUI();
   });
-  video.addEventListener('loadeddata', syncVideoBackground);
+  video.addEventListener('loadeddata', () => {
+    syncVideoBackground();
+    placeHotspot();
+    placeSceneCUI();
+  });
+  video.addEventListener('canplay', placeHotspot);
+  // Couvre aussi le cas où les métadonnées sont déjà en cache au démarrage.
+  if (video.videoWidth && video.videoHeight) requestAnimationFrame(placeHotspot);
   window.addEventListener('resize', () => { placeHotspot(); placeSceneCUI(); }, { passive: true });
   window.addEventListener('orientationchange', () => { placeHotspot(); placeSceneCUI(); }, { passive: true });
 
