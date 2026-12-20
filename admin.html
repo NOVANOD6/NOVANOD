@@ -1225,6 +1225,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
         <button class="dash-tab" data-pane="pane-storage"><svg class="nav-illustration" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 7h18v13H3zM3 7l3-4h12l3 4'/><path d='M8 12h8M8 16h5'/></svg><span class="dash-label">Stockage</span></button>
         <button class="dash-tab" data-pane="pane-functions"><svg class="nav-illustration" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h8"/></svg><span class="dash-label">Fonctions</span></button>
         <button class="dash-tab" data-pane="pane-messaging"><svg class="nav-illustration" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='5' width='18' height='14' rx='3'/><path d='m4 7 8 6 8-6'/></svg><span class="dash-label">Messagerie</span></button>
+        <button class="dash-tab" data-pane="pane-tickets-sent"><span class="dash-label">Tickets envoyés</span></button>
         <button class="dash-tab" data-pane="pane-analytics"><svg class="nav-illustration" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 19V5M4 19h17'/><path d='m7 15 4-4 3 2 6-7'/><circle cx='20' cy='6' r='1'/></svg><span class="dash-label">Analyses IA</span></button>
         <button class="dash-tab" data-pane="pane-assistant"><svg class="nav-illustration" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18 12h3M16.3 7.7l2.1-2.1'/><rect x='5' y='10' width='14' height='10' rx='3'/><path d='M9 14h.01M15 14h.01M9 17h6'/></svg><span class="dash-label">Assistant</span></button>
       </div>
@@ -1357,12 +1358,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
           <div id="feature-test-results" class="feature-test-results"></div>
           <div class="admin-note">Le test des preuves vérifie l’accès au stockage et la présence de preuves dans les rapports disponibles. Il ne crée pas de fausses captures. Le basculement entre modèles Gemini doit être exécuté par nova.ai côté serveur ; la console lui transmet la demande de reprise sur modèle alternatif.</div>
           <div class="divider"></div>
-          <h3 class="card-title">Notifications Appwrite</h3>
-          <p class="hint">La console se connecte au broker Appwrite Push avec ton compte. Les messages reçus pendant que cette page reste ouverte s’affichent ci-dessous. Sur navigateur mobile, l’affichage système en arrière-plan n’est pas garanti ; un fournisseur FCM/PWA est nécessaire pour une vraie notification native persistante.</p>
-          <div id="admin-push-status" class="status-msg" role="status" aria-live="polite"></div>
-          <div id="admin-push-inbox" class="user-list" aria-live="polite"><div class="hint">Les notifications reçues pendant que cette console est ouverte apparaîtront ici.</div></div>
-          <button id="btn-test-admin-push" class="btn-3d btn-secondary" type="button">Envoyer une notification test à mon compte</button>
-          <button class="btn-3d btn-dark" id="btn-logout" type="button">Se déconnecter de NOVANOD</button>
+<button class="btn-3d btn-dark" id="btn-logout" type="button">Se déconnecter de NOVANOD</button>
           <div class="admin-note">La déconnexion est volontairement regroupée ici : ce bouton est l'unique bouton de déconnexion de la console administrateur.</div>
         </div>
         <div class="glass-card">
@@ -1530,7 +1526,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
           <h3 class="card-title">Envoyer un message</h3>
           <label class="form-label">Canal</label>
           <select id="message-channel" class="input-field">
-            <option value="email">E-mail</option><option value="sms">SMS</option><option value="push">Notification Push</option>
+            <option value="email">E-mail</option><option value="sms">SMS</option>
           </select>
           <div class="admin-note">Sélectionne un ou plusieurs comptes dans la liste des utilisateurs NOVANOD. L’envoi sera effectué uniquement aux comptes cochés.</div>
           <div class="admin-toolbar" style="margin-bottom:8px">
@@ -1569,15 +1565,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
             <textarea id="message-content" class="input-field" placeholder="Texte ou HTML de l’e-mail"></textarea>
             <label class="hint" style="display:flex;align-items:center;gap:8px"><input id="message-html-mode" type="checkbox"> HTML — cocher uniquement si Content contient du HTML</label>
           </div>
-          <div id="message-push-compose" hidden>
-            <div class="admin-note"><strong>Procédure Appwrite — Push.</strong> Appwrite attend un titre et un corps de notification. Ce formulaire n’utilise ni objet d’e-mail, ni CC/BCC, ni cible e-mail.</div>
-            <label class="form-label" for="message-push-title">Title — Titre de la notification *</label>
-            <input id="message-push-title" class="input-field" maxlength="100" placeholder="Titre affiché dans la notification">
-            <label class="form-label" for="message-push-body">Body — Texte de la notification *</label>
-            <textarea id="message-push-body" class="input-field" maxlength="1000" placeholder="Message affiché sur l’appareil"></textarea>
-            <div class="admin-note">Destinataires : comptes cochés (users) ou Topic Appwrite. Un envoi direct à un utilisateur Appwrite Push ne nécessite pas de cible e-mail. Les Topics nécessitent des abonnements Push configurés.</div>
-          </div>
-          <div id="message-sms-compose" hidden>
+<div id="message-sms-compose" hidden>
             <label class="form-label" for="message-content-sms">Content — Contenu SMS *</label>
             <textarea id="message-content-sms" class="input-field" maxlength="1600" placeholder="Texte du SMS"></textarea>
           </div>
@@ -1587,6 +1575,15 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
           <div class="admin-note">Tous les canaux utilisent le Topic Appwrite sélectionné : nova_admin, nova_security ou nova_clients. Un message accepté n’est pas une preuve de livraison : contrôle deliveredAt, deliveredTotal et deliveryErrors dans le résultat. La réception dépend des abonnements actifs et des fournisseurs configurés dans Appwrite Messaging.</div>
         </div>
       </div>
+
+      <!-- ===== TICKETS ENVOYÉS ===== -->
+      <div id="pane-tickets-sent" class="dash-pane"><div class="glass-card">
+        <h3 class="card-title">Personnes ayant reçu leur ticket</h3>
+        <p class="hint">Seuls les envois confirmés sont listés. La signature est extraite du QR code signé ; la clé secrète reste confidentielle.</p>
+        <div class="admin-toolbar"><button id="btn-refresh-sent-tickets" class="btn-3d btn-secondary" type="button">Actualiser la liste</button><button id="btn-export-sent-tickets" class="btn-3d" type="button" disabled>Télécharger la liste CSV</button><span id="sent-tickets-count" class="hint">0 ticket confirmé</span></div>
+        <div id="sent-tickets-status" class="status-msg" role="status" aria-live="polite"></div>
+        <div id="sent-tickets-list" class="admin-table-wrap"><div class="admin-note">Ouvre cet onglet pour charger les tickets confirmés.</div></div>
+      </div></div>
 
       <!-- ===== FONCTIONS APPWRITE ===== -->
       <div id="pane-functions" class="dash-pane">
@@ -1724,9 +1721,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
 <script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
 
   <script type="module">
-        import { Client as AppwritePushClient, Push as AppwritePush } from 'https://cdn.jsdelivr.net/npm/appwrite@29.0.0/+esm';
-
-    const APPWRITE_ENDPOINT = 'https://fra.cloud.appwrite.io/v1';
+        const APPWRITE_ENDPOINT = 'https://fra.cloud.appwrite.io/v1';
     const APPWRITE_PROJECT_ID = '6ad4bd7b0036d37d3561';
     const NOVA_FUNCTION_ID = '6af9c951003622f41d2a';
 
@@ -1740,43 +1735,6 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
     const account = new Appwrite.Account(client);
     const functions = new Appwrite.Functions(client);
     const storage = new Appwrite.Storage(client);
-    const adminPushClient = new AppwritePushClient().setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT_ID);
-    let adminPush = null;
-    let adminPushStarting = false;
-    const adminPushStatus = document.getElementById('admin-push-status');
-    const adminPushInbox = document.getElementById('admin-push-inbox');
-    async function startAdminPush() {
-      if (adminPush || adminPushStarting) return;
-      adminPushStarting = true;
-      try {
-        let pushClientId = localStorage.getItem('novanod_push_client_id');
-        if (!pushClientId) { pushClientId = crypto.randomUUID(); localStorage.setItem('novanod_push_client_id', pushClientId); }
-        adminPushClient.setPushClientId(pushClientId);
-        adminPush = new AppwritePush(adminPushClient);
-        adminPush.onOpen(() => setStatus(adminPushStatus, 'Connexion Appwrite Push active sur cette console.', 'success'));
-        adminPush.onClose(() => setStatus(adminPushStatus, 'Connexion Push interrompue. Réessaie en actualisant la console.', 'info'));
-        adminPush.onError(error => setStatus(adminPushStatus, 'Erreur Push : ' + (error?.message || error), 'error'));
-        await adminPush.subscribe(message => {
-          let payload = {};
-          try { payload = JSON.parse(message.data || '{}'); } catch { payload = { body:message.data || '' }; }
-          const notification = payload.notification || {};
-          const card = document.createElement('article'); card.className = 'user-row';
-          const title = document.createElement('strong'); title.className = 'u-name'; title.textContent = notification.title || 'Notification NOVANOD';
-          const body = document.createElement('p'); body.style.whiteSpace = 'pre-wrap'; body.textContent = notification.body || payload.body || payload.message || 'Message reçu.';
-          const time = document.createElement('small'); time.className = 'hint'; time.textContent = new Date().toLocaleString('fr-FR');
-          card.append(title, body, time); adminPushInbox.prepend(card);
-          while (adminPushInbox.children.length > 20) adminPushInbox.lastElementChild.remove();
-          setStatus(adminPushStatus, 'Notification reçue sur cette console.', 'success');
-        });
-        setStatus(adminPushStatus, 'Abonnement Push connecté. Les messages adressés à ton compte apparaîtront ici tant que cette console reste ouverte.', 'success');
-      } catch (error) {
-        try { adminPush?.close(); } catch {}
-        adminPush = null;
-        setStatus(adminPushStatus, 'Connexion Push impossible : ' + (error?.message || error) + '. Vérifie le fournisseur Appwrite Push et la session du compte.', 'error');
-      } finally { adminPushStarting = false; }
-    }
-    function stopAdminPush() { try { adminPush?.close(); } catch {} adminPush = null; }
-
     const screenLogin = document.getElementById('screen-login');
     const screenAdmin = document.getElementById('screen-admin');
     const screenPending = document.getElementById('screen-pending');
@@ -1881,7 +1839,6 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
           screenLogin.classList.add('hidden');
           screenAdmin.classList.remove('hidden');
           await refreshMessageUsers();
-          await startAdminPush();
         } else {
           setStatus(loginStatus, `Accès refusé. Ton ID (${user.$id}) n'est pas autorisé dans ADMIN_USER_IDS.`, "error");
           await account.deleteSession('current').catch(() => {});
@@ -1911,7 +1868,6 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
     });
 
     document.getElementById('btn-logout').addEventListener('click', async () => {
-      stopAdminPush();
       try { await account.deleteSession('current'); } catch (e) {}
       screenAdmin.classList.add('hidden');
       screenLogin.classList.remove('hidden');
@@ -1926,6 +1882,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
         tab.classList.add('active');
         document.getElementById(tab.dataset.pane).classList.add('active');
         if (tab.dataset.pane === 'pane-users' && !usersLoadedOnce) refreshUsers();
+        if (tab.dataset.pane === 'pane-tickets-sent') refreshSentTickets();
         if (tab.dataset.pane === 'pane-reports') {
           const prefs = JSON.parse(localStorage.getItem('novanod_admin_preferences') || '{}');
           if (!reportsLoadedOnce || prefs.autoRefreshReports !== false) refreshReports();
@@ -2637,6 +2594,49 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
       catch(e){out('tablesdb-rows-output','Erreur : '+e.message);}
     });
 
+
+    // Tickets envoyés : signature extraite du QR signé, jamais la clé secrète.
+    let sentTicketRows = [];
+    function getQrSignature(qrPayload) {
+      try { const value = typeof qrPayload === 'string' ? JSON.parse(qrPayload) : qrPayload; return typeof value?.signature === 'string' ? value.signature : ''; }
+      catch { return ''; }
+    }
+    function csvCell(value) {
+      let v = String(value ?? '');
+      if (/^[=+@\\-\\t\\r]/.test(v)) v = "'" + v;
+      return '"' + v.replace(/"/g, '""') + '"';
+    }
+    function renderSentTickets(rows) {
+      sentTicketRows = rows;
+      document.getElementById('sent-tickets-count').textContent = rows.length + (rows.length === 1 ? ' ticket confirmé' : ' tickets confirmés');
+      document.getElementById('btn-export-sent-tickets').disabled = !rows.length;
+      const host = document.getElementById('sent-tickets-list');
+      if (!rows.length) { host.innerHTML = '<div class="admin-note">Aucun ticket dont l’envoi est confirmé pour le moment.</div>'; return; }
+      const body = rows.map(row => '<tr><td><b>' + escapeHtml([row.firstName,row.lastName].filter(Boolean).join(' ') || '—') + '</b></td><td>' + escapeHtml(row.email || '—') + '</td><td>' + escapeHtml(row.ticketNumber || '—') + '</td><td>' + escapeHtml(formatDate(row.createdAt || row.$createdAt) || '—') + '</td><td><code style="white-space:normal;overflow-wrap:anywhere">' + escapeHtml(getQrSignature(row.qrPayload) || 'Signature absente') + '</code></td></tr>').join('');
+      host.innerHTML = '<table class="admin-table"><thead><tr><th>Nom et prénom</th><th>E-mail</th><th>N° ticket</th><th>Date</th><th>Signature QR (HMAC-SHA256)</th></tr></thead><tbody>' + body + '</tbody></table>';
+    }
+    async function refreshSentTickets() {
+      const status = document.getElementById('sent-tickets-status');
+      setStatus(status, 'Chargement des tickets confirmés…', 'info');
+      try {
+        const result = await adminCall('tablesdb_list_rows', { databaseId:'6afc3afd003916eaca86', tableId:'novanod_event_tickets' });
+        const all = Array.isArray(result.rows) ? result.rows : Array.isArray(result.documents) ? result.documents : [];
+        const confirmed = all.filter(row => row.emailSent === true && (!row.emailStatus || row.emailStatus === 'sent'));
+        confirmed.sort((a,b) => new Date(b.createdAt || b.$createdAt || 0) - new Date(a.createdAt || a.$createdAt || 0));
+        renderSentTickets(confirmed);
+        setStatus(status, confirmed.length + ' ticket(s) avec envoi confirmé chargé(s).', 'success');
+      } catch (e) { renderSentTickets([]); setStatus(status, 'Impossible de charger la liste : ' + e.message, 'error'); }
+    }
+    document.getElementById('btn-refresh-sent-tickets')?.addEventListener('click', refreshSentTickets);
+    document.getElementById('btn-export-sent-tickets')?.addEventListener('click', () => {
+      if (!sentTicketRows.length) return;
+      const header = ['Nom','Prénom','E-mail','Numéro de ticket','Date de création','Statut e-mail','Signature QR HMAC-SHA256'];
+      const rows = sentTicketRows.map(r => [r.lastName || '',r.firstName || '',r.email || '',r.ticketNumber || '',r.createdAt || r.$createdAt || '',r.emailStatus || 'sent',getQrSignature(r.qrPayload)]);
+      const csv = [header,...rows].map(row => row.map(csvCell).join(';')).join('\\r\\n');
+      const url = URL.createObjectURL(new Blob(['\\uFEFF' + csv], {type:'text/csv;charset=utf-8'}));
+      const a = document.createElement('a'); a.href = url; a.download = 'NOVANOD-tickets-envoyes-' + new Date().toISOString().slice(0,10) + '.csv';
+      document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
     // Appwrite Functions: réponses validées, erreurs explicites, aucune exposition des secrets.
     const monitorFunctionId=()=>document.getElementById('monitor-function-id')?.value.trim()||'';
     document.getElementById('btn-functions-list')?.addEventListener('click',async()=>{
@@ -2710,19 +2710,6 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
     });
 
     // Messaging
-    document.getElementById('btn-test-admin-push')?.addEventListener('click', async () => {
-      const button = document.getElementById('btn-test-admin-push');
-      const status = document.getElementById('admin-push-status');
-      if (!currentAdminUserId) return setStatus(status, 'Connecte-toi à ton compte administrateur avant le test.', 'error');
-      button.disabled = true; setStatus(status, 'Envoi du test Push vers ton compte Appwrite…', 'info');
-      try {
-        const result = await adminCall('message_send', { channel:'push', userId:currentAdminUserId, subject:'NOVANOD — Test de notification', content:'Test de notification NOVANOD. Si tu reçois ce message, la connexion Push est active sur cet appareil.' });
-        setStatus(status, result.acceptedByAppwrite ? 'Appwrite a accepté le message (' + (result.messageId || 'ID non retourné') + '). Vérifie la réception sur un appareil connecté au Push.' : 'Le serveur n’a pas confirmé l’acceptation du message.', result.acceptedByAppwrite ? 'success' : 'error');
-        out('messaging-output', result);
-      } catch (error) { setStatus(status, 'Échec du test Push : ' + error.message, 'error'); }
-      finally { button.disabled = false; }
-    });
-
     // Sélection multi-destinataires depuis la liste Appwrite déjà utilisée par le module Utilisateurs.
     const selectedMessageUserIds = new Set();
     function getSelectedMessageUsers() {
@@ -2810,25 +2797,17 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
       try {
         const channel=document.getElementById('message-channel').value;
         const topicId=document.getElementById('message-topic-id').value;
-        const subject=channel==='push'
-          ? document.getElementById('message-push-title').value.trim()
-          : document.getElementById('message-subject').value.trim();
-        const content=channel==='push'
-          ? document.getElementById('message-push-body').value.trim()
-          : channel==='sms'
-            ? document.getElementById('message-content-sms').value.trim()
-            : document.getElementById('message-content').value.trim();
+        const subject=channel==='email' ? document.getElementById('message-subject').value.trim() : '';
+        const content=channel==='sms' ? document.getElementById('message-content-sms').value.trim() : document.getElementById('message-content').value.trim();
         const html=channel==='email' && document.getElementById('message-html-mode').checked;
         const topicLabels={nova_admin:'administrateurs',nova_security:'sécurité',nova_clients:'clients'};
         const selectedUsers=getSelectedMessageUsers();
         const userIds=selectedUsers.map(user=>String(user.$id||user.id||user.userId||'')).filter(Boolean);
         if(!currentAdminUserId) throw new Error('Connecte-toi avec un compte administrateur.');
         if(!content) throw new Error('Le contenu du message est obligatoire.');
-        if((channel==='email' || channel==='push') && !subject) throw new Error(channel==='push'?'Le titre de la notification Push est obligatoire.':'L’objet de l’e-mail est obligatoire.');
-        if(channel==='push' && subject.length>100) throw new Error('Le titre Push ne doit pas dépasser 100 caractères.');
-        if(channel==='push' && content.length>1000) throw new Error('Le corps Push ne doit pas dépasser 1000 caractères.');
+        if(channel==='email' && !subject) throw new Error('L’objet de l’e-mail est obligatoire.');
         if(channel==='sms' && content.length>1600) throw new Error('Le SMS ne doit pas dépasser 1600 caractères.');
-        const useTopic=channel!=='email' && !!topicId;
+        const useTopic=channel==='sms' && !!topicId;
         if(useTopic && !topicLabels[topicId]) throw new Error('Sélectionne un Topic NOVANOD valide.');
         if(!useTopic && !userIds.length) throw new Error(channel==='email'?'Pour envoyer un e-mail, coche au moins un utilisateur dans la liste. Les Topics ne sont pas utilisés pour les e-mails.':'Sélectionne au moins un utilisateur ou un Topic.');
         const targetLabel=useTopic?'Topic '+topicId+' ('+topicLabels[topicId]+')':userIds.length+' utilisateur(s) sélectionné(s)';
@@ -2872,10 +2851,9 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
     });
     function updateMessagingComposer() {
       const channel=document.getElementById('message-channel').value;
-      const email=channel==='email', push=channel==='push', sms=channel==='sms';
+      const email=channel==='email', sms=channel==='sms';
       document.getElementById('message-email-fields').hidden=!email;
       document.getElementById('message-email-compose').hidden=!email;
-      document.getElementById('message-push-compose').hidden=!push;
       document.getElementById('message-sms-compose').hidden=!sms;
       document.getElementById('message-html-mode').disabled=!email;
       const topicSelect=document.getElementById('message-topic-id');
@@ -2883,7 +2861,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
       if(topicSelect){topicSelect.disabled=email;if(email)topicSelect.value='';}
       if(topicNote)topicNote.textContent=email
         ? 'E-mail : sélectionne les comptes cochés ci-dessus. Le serveur crée ou réutilise automatiquement une cible e-mail Appwrite pour chaque compte. Les Topics ne sont pas utilisés pour les e-mails.'
-        : 'Push / SMS : choisis un Topic Appwrite ou laisse « Utilisateurs cochés ci-dessus » pour cibler les comptes sélectionnés. Pour Push, chaque appareil doit être abonné.';
+        : 'SMS : choisis un Topic Appwrite ou laisse « Utilisateurs cochés ci-dessus » pour cibler les comptes sélectionnés.';
     }
     document.getElementById('message-channel')?.addEventListener('change', updateMessagingComposer);
     updateMessagingComposer();
