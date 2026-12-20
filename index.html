@@ -1244,10 +1244,10 @@
       <img src="logo.png?v=5" alt="NOVANOD logo" class="top-brand-logo" onclick="navigateTo('screen-home')">
     </div>
 
-    <video id="main-bg-video" class="bg-video" autoplay loop muted playsinline preload="metadata">
-      <source src="a.mp4?v=2" type="video/mp4" media="(orientation: portrait)">
-      <source src="b.mp4?v=2" type="video/mp4" media="(orientation: landscape)">
-      <source src="a.mp4?v=2" type="video/mp4">
+    <video id="main-bg-video" class="bg-video" loop muted playsinline preload="none" aria-hidden="true">
+      <source data-src="a.mp4?v=2" type="video/mp4" media="(orientation: portrait)">
+      <source data-src="b.mp4?v=2" type="video/mp4" media="(orientation: landscape)">
+      <source data-src="a.mp4?v=2" type="video/mp4">
     </video>
 
     <canvas id="bg-color-sampler" width="1" height="1" style="position:fixed; width:1px; height:1px; opacity:0; pointer-events:none;"></canvas>
@@ -1688,9 +1688,19 @@
     const fusionLayer = document.getElementById('fusion-layer');
     const bgVideo = document.getElementById('main-bg-video');
 
+    function startBackgroundVideo() {
+      if (!bgVideo || bgVideo.dataset.started === 'true') return;
+      bgVideo.dataset.started = 'true';
+      bgVideo.querySelectorAll('source[data-src]').forEach(source => { source.src = source.dataset.src; });
+      bgVideo.load();
+      bgVideo.play().catch(() => {});
+    }
+    // Afficher d’abord l’interface; charger la vidéo décorative après le premier rendu.
+    window.addEventListener('load', () => setTimeout(startBackgroundVideo, 900), { once: true });
+
     window.addEventListener('orientationchange', () => {
       setTimeout(() => {
-        if (bgVideo && !authLayer.classList.contains('is-hidden')) {
+        if (bgVideo && bgVideo.dataset.started === 'true' && !authLayer.classList.contains('is-hidden')) {
           bgVideo.load();
           bgVideo.play().catch(() => {});
           setTimeout(() => { syncVideoBackgroundColor(); updateSeamCover(); }, 250);
@@ -2725,7 +2735,8 @@ window.googleTranslateElementInit=function(){if(window.google&&google.translate)
   var s=document.createElement("script");
   s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
   s.async=true;
-  document.head.appendChild(s);
+  // Ne pas bloquer le premier affichage avec le service externe de traduction.
+  window.addEventListener("load",function(){setTimeout(function(){document.head.appendChild(s);},1800);},{once:true});
 
   function hideTranslateBar(){
     document.querySelectorAll("iframe.goog-te-banner-frame,.goog-te-banner-frame,#goog-gt-tt,.goog-tooltip,.goog-text-highlight").forEach(function(el){
