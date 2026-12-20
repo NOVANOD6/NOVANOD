@@ -1268,7 +1268,7 @@
           </div>
           <div class="input-group">
             <input type="password" id="signup-password-confirm" class="input-field" placeholder="Confirm password" aria-label="Confirm password" required minlength="8">
-            <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('signup-password-confirm', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('signup-password-confirm', this);}">
+            <span class="toggle-password" role="button" tabindex="0" aria-label="Show or hide password" onclick="togglePasswordVisibility('signup-password-confirm', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('signup-password-confirm', this);}">
               <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
             </span>
           </div>
@@ -1294,7 +1294,7 @@
           </div>
           <div class="input-group">
             <input type="password" id="login-password" class="input-field" placeholder="Password" aria-label="Password" required minlength="6" autocomplete="current-password">
-            <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('login-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('login-password', this);}">
+            <span class="toggle-password" role="button" tabindex="0" aria-label="Show or hide password" onclick="togglePasswordVisibility('login-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('login-password', this);}">
               <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
             </span>
           </div>
@@ -1332,7 +1332,7 @@
           </p>
           <div class="input-group">
             <input type="password" id="reset-new-password" class="input-field" placeholder="New password (at least 8 characters)" aria-label="New password" required minlength="8">
-            <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('reset-new-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('reset-new-password', this);}">
+            <span class="toggle-password" role="button" tabindex="0" aria-label="Show or hide password" onclick="togglePasswordVisibility('reset-new-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('reset-new-password', this);}">
               <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
             </span>
           </div>
@@ -1408,8 +1408,8 @@
     </video>
 
     <div id="intro-loader" role="status">
-      <main id="loader-container" title="Click to restart loading" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="LOADING._.">
-        <h1 class="loading-label">LOADING._.</h1>
+      <main id="loader-container" title="Click to restart loading" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading">
+        <h1 class="loading-label">LOADING...</h1>
         <div id="bracket-bar" class="bracket-loader-wrapper">
           <svg viewBox="0 0 820 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
@@ -1750,7 +1750,7 @@
       client.setEndpoint(APPWRITE_ENDPOINT).setProject(APPWRITE_PROJECT_ID);
       account = new Appwrite.Account(client);
     } catch (err) {
-      console.error("Erreur d'initialisation Appwrite:", err);
+      console.error("Appwrite initialization error:", err);
     }
 
     let resetUserId = null;
@@ -2072,7 +2072,7 @@
       } catch (error) {
         showToast(getFriendlyErrorMessage(error));
       } finally {
-        setButtonLoading('btn-forgot-submit', false, 'Envoyer le lien E-mail');
+        setButtonLoading('btn-forgot-submit', false, 'Send reset link');
       }
     }
 
@@ -2095,7 +2095,7 @@
       } catch (error) {
         showToast(getFriendlyErrorMessage(error));
       } finally {
-        setButtonLoading('btn-reset-submit', false, 'Changer le mot de passe');
+        setButtonLoading('btn-reset-submit', false, 'Update password');
       }
     }
 
@@ -2527,7 +2527,7 @@
         card.style.cssText = 'padding:10px;border-radius:12px;background:#fff;border:1px solid rgba(59,20,32,.12);box-shadow:0 4px 10px rgba(59,20,32,.08);';
         const title = document.createElement('strong');
         title.style.cssText = 'display:block;font-size:12px;color:#3B1420;margin-bottom:3px;';
-        title.textContent = item.title || 'Message NOVANOD';
+        title.textContent = item.title || 'NOVANOD message';
         const body = document.createElement('p');
         body.style.cssText = 'font-size:12px;line-height:1.45;color:#3B1420;white-space:pre-wrap;';
         body.textContent = item.body || 'You have received a notification.';
@@ -2563,7 +2563,7 @@
           const notification = payload.notification || {};
           const item = {
             id: payload.messageId || crypto.randomUUID(),
-            title: notification.title || 'Message NOVANOD',
+            title: notification.title || 'NOVANOD message',
             body: notification.body || payload.body || payload.message || 'You have received a notification.',
             receivedAt: new Date().toISOString()
           };
