@@ -548,9 +548,23 @@ body.scene-c #scene-c-ui {
 </div>
 
 <!-- PAGE LORE -->
-<div id="lore-image-page" class="image-page" aria-label="Lore The Story">
-  <img src="https://novanod6.github.io/NOVANOD/imep.png" alt="Lore — The Story">
-  <button type="button" data-action="close-image" class="lore-return-control tactile-btn" aria-label="Fermer LORE">RETOUR</button>
+<div id="lore-image-page" class="image-page lore-page" aria-label="Lore The Story">
+  <main class="lore-wrapper">
+    <section class="lore-card" aria-label="Lore The Story">
+      <div class="lore-badge">LORE (THE STORY)</div>
+      <p class="lore-text">
+        <strong>NOVANOD</strong> is a utopian brand from <strong>Benin</strong> born around an <strong>animated universe</strong>, the District. Each numbered archive brings <strong>limited pieces from the episodes</strong> into your world. Step inside and explore the narrative
+        <span class="lore-symbol" aria-hidden="true">
+          <svg width="20" height="22" viewBox="0 0 22 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.5 3.5L7.8 14.5H10.5L7.2 3.5H3.5Z" fill="#E43346" stroke="#F5E9B8" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M18.5 3.5L14.2 14.5H11.5L14.8 3.5H18.5Z" fill="#E43346" stroke="#F5E9B8" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="11" cy="19.3" r="2.7" fill="#E43346" stroke="#F5E9B8" stroke-width="1.6"/>
+          </svg>
+        </span>
+      </p>
+    </section>
+    <button type="button" data-action="close-image" class="btn-retour tactile-btn" aria-label="Fermer LORE">RETOUR</button>
+  </main>
 </div>
 
 <!-- PAGE RESERVE -->
@@ -660,6 +674,140 @@ body.scene-c #scene-c-ui {
     align-items: center;
     justify-content: center;
   }
+
+/* ================= LORE STORY — RESPONSIVE ================= */
+#lore-image-page.lore-page {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: max(22px, env(safe-area-inset-top)) 20px max(30px, env(safe-area-inset-bottom));
+  background: #230B10;
+  color: #F9F4E8;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-overflow-scrolling: touch;
+}
+#lore-image-page .lore-wrapper {
+  width: 100%;
+  max-width: 390px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+}
+#lore-image-page .lore-card {
+  width: 100%;
+  padding: 28px 22px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #230B10;
+  border: 2px solid #F5E9B8;
+  border-radius: 14px;
+  box-shadow: 0 7px 0 #E43346;
+}
+#lore-image-page .lore-badge {
+  width: 100%;
+  max-width: 270px;
+  margin-bottom: 26px;
+  padding: 12px 18px;
+  background: #E43346;
+  border: 2px solid #F5E9B8;
+  border-radius: 9px;
+  box-shadow: 0 4px 0 #140508, 0 6px 0 #F5E9B8;
+  color: #F9F4E8;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  user-select: none;
+}
+#lore-image-page .lore-text {
+  color: #F9F4E8;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: -.01em;
+}
+#lore-image-page .lore-text strong { color: #fff; font-weight: 800; }
+#lore-image-page .lore-symbol {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 3px;
+  transform: translateY(-1px);
+}
+#lore-image-page .btn-retour {
+  width: 100%;
+  max-width: 230px;
+  min-height: 54px;
+  padding: 10px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #F5E9B8;
+  border-radius: 12px;
+  background: #36121A;
+  box-shadow: 0 5px 0 #140508, 0 7px 0 #F5E9B8;
+  color: #F9F4E8;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .08s cubic-bezier(.22,1,.36,1), box-shadow .08s ease;
+}
+#lore-image-page .btn-retour:active,
+#lore-image-page .btn-retour.is-pressed {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 #140508, 0 2px 0 #F5E9B8;
+}
+/* Téléphone portrait : carte compacte, texte lisible et retour visible. */
+@media (max-width: 600px) and (orientation: portrait) {
+  #lore-image-page.lore-page { padding: max(18px,env(safe-area-inset-top)) 16px max(26px,env(safe-area-inset-bottom)); }
+  #lore-image-page .lore-wrapper { max-width: 390px; gap: clamp(24px,6vh,44px); }
+  #lore-image-page .lore-card { padding: clamp(22px,5vh,28px) 18px clamp(25px,6vh,34px); }
+  #lore-image-page .lore-text { font-size: clamp(15px,4.2vw,18px); }
+}
+/* Téléphone et tablette en paysage : mise en page horizontale plus courte. */
+@media (orientation: landscape) and (max-height: 600px) {
+  #lore-image-page.lore-page { padding: 12px max(20px,env(safe-area-inset-left)) 16px; }
+  #lore-image-page .lore-wrapper { max-width: min(760px,94vw); gap: 16px; }
+  #lore-image-page .lore-card { padding: 16px 24px 19px; }
+  #lore-image-page .lore-badge { max-width: 270px; margin-bottom: 12px; padding: 8px 14px; font-size: 13px; }
+  #lore-image-page .lore-text { max-width: 680px; font-size: clamp(13px,2.2vh,16px); line-height: 1.4; }
+  #lore-image-page .btn-retour { max-width: 190px; min-height: 42px; font-size: 13px; }
+}
+/* Tablettes portrait et écrans moyens. */
+@media (min-width: 601px) and (max-width: 1024px) and (orientation: portrait) {
+  #lore-image-page .lore-wrapper { max-width: 520px; gap: 40px; }
+  #lore-image-page .lore-card { padding: 38px 36px 42px; }
+  #lore-image-page .lore-text { font-size: 21px; }
+  #lore-image-page .btn-retour { max-width: 250px; min-height: 58px; }
+}
+/* Tablettes paysage et PC. */
+@media (min-width: 1025px), (min-width: 601px) and (orientation: landscape) and (min-height: 601px) {
+  #lore-image-page.lore-page { padding: 36px; }
+  #lore-image-page .lore-wrapper { max-width: 560px; gap: 42px; }
+  #lore-image-page .lore-card { padding: 42px 46px 48px; }
+  #lore-image-page .lore-text { font-size: 22px; line-height: 1.55; }
+  #lore-image-page .btn-retour { max-width: 230px; min-height: 56px; }
+}
+@media (max-height: 420px) {
+  #lore-image-page.lore-page { align-items: flex-start; }
+}
+
 </style>
 </head>
 <body class=&quot;room-page flex flex-col items-center justify-start min-h-screen px-4&quot;>
