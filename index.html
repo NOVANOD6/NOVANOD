@@ -577,6 +577,7 @@
       background: transparent;
       opacity: 0;
       cursor: pointer;
+      pointer-events: auto;
       touch-action: manipulation;
     }
     #nod-hotspot[hidden] { display: none; }
@@ -2572,17 +2573,24 @@
       const zone = { left: 0.775, top: 0.475, width: 0.21, height: 0.28 };
       function placeHotspot() {
         if (isSceneC || !video.videoWidth || !video.videoHeight) return;
+
         const w = document.documentElement.clientWidth;
         const h = document.documentElement.clientHeight;
-        const scale = Math.min(w / video.videoWidth, h / video.videoHeight);
+        const fit = getComputedStyle(video).objectFit;
+        const scale = fit === 'cover'
+          ? Math.max(w / video.videoWidth, h / video.videoHeight)
+          : Math.min(w / video.videoWidth, h / video.videoHeight);
+
         const renderedW = video.videoWidth * scale;
         const renderedH = video.videoHeight * scale;
         const offsetX = (w - renderedW) / 2;
         const offsetY = (h - renderedH) / 2;
+
         hotspot.style.left = (offsetX + renderedW * zone.left) + 'px';
         hotspot.style.top = (offsetY + renderedH * zone.top) + 'px';
         hotspot.style.width = (renderedW * zone.width) + 'px';
         hotspot.style.height = (renderedH * zone.height) + 'px';
+        hotspot.hidden = false;
       }
 
       function placeSceneCUI() {
@@ -2606,7 +2614,14 @@
         placeHotspot();
         placeSceneCUI();
       });
-      video.addEventListener('loadeddata', syncVideoBackground);
+      video.addEventListener('loadeddata', () => {
+        syncVideoBackground();
+        placeHotspot();
+        placeSceneCUI();
+      });
+      video.addEventListener('canplay', placeHotspot);
+      // Repositionne aussi la zone si la vidéo est déjà chargée depuis le cache.
+      if (video.videoWidth && video.videoHeight) requestAnimationFrame(placeHotspot);
       window.addEventListener('resize', () => { placeHotspot(); placeSceneCUI(); }, { passive: true });
       window.addEventListener('orientationchange', () => { placeHotspot(); placeSceneCUI(); }, { passive: true });
 
