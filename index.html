@@ -19,7 +19,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fredoka:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -475,6 +475,17 @@
       .home-buttons-group { flex-direction: row; justify-content: center; gap: 16px; max-width: 520px; }
       .home-buttons-group .btn-3d { flex: 1; height: 48px; margin-bottom: 0; }
     }
+
+    #screen-profile { max-height:calc(100dvh - 36px); overflow-y:auto; overscroll-behavior:contain; padding:8px 4px 18px; }
+    .profile-photo-card,.profile-settings-card { width:100%; margin:10px 0; padding:14px; border:1px solid rgba(59,20,32,.18); border-radius:16px; background:rgba(255,255,255,.76); color:var(--dark-brown); display:flex; flex-direction:column; align-items:center; gap:9px; text-align:center; }
+    #novanod-profile-photo,#novanod-profile-photo-placeholder { width:92px; height:92px; border-radius:50%; object-fit:cover; border:3px solid var(--cream); box-shadow:0 4px 0 var(--shadow-dark); }
+    #novanod-profile-photo-placeholder { display:grid; place-items:center; background:var(--red-main); color:var(--cream); font:800 38px Archivo,sans-serif; }
+    .profile-photo-label,.profile-photo-remove { display:inline-flex; align-items:center; justify-content:center; width:auto; min-height:38px; padding:8px 14px; cursor:pointer; font:700 11px Archivo,sans-serif; }
+    .profile-photo-card p,.profile-settings-card p { margin:0; font-size:11px; opacity:.72; }
+    .profile-settings-card h3 { margin:0; font-size:14px; font-weight:800; }
+    .profile-settings-card label { align-self:flex-start; font-size:12px; font-weight:700; }
+    #novanod-language-select { width:100%; min-height:42px; padding:8px 12px; border:1.5px solid var(--red-primary); border-radius:10px; background:#fff; color:var(--dark-brown); font:600 14px Archivo,sans-serif; }
+    #google_translate_element { position:absolute; left:-10000px; top:-10000px; }
 
     /* ================= LAYER 2 : EXPÉRIENCE FUSION (SCÈNES D & C) ================= */
     #fusion-layer {
@@ -1131,6 +1142,14 @@
           <p id="user-phone-display" style="opacity: 1; animation: none; font-size: 11.5px; margin-top: 2px;"></p>
         </div>
 
+        <section class="profile-photo-card" aria-label="Photo de profil">
+          <img id="novanod-profile-photo" alt="Photo de profil" hidden>
+          <div id="novanod-profile-photo-placeholder">N</div>
+          <label for="novanod-profile-photo-input" class="btn-3d btn-red profile-photo-label">Ajouter une photo</label>
+          <input id="novanod-profile-photo-input" type="file" accept="image/*" hidden>
+          <button id="novanod-profile-photo-remove" class="btn-3d btn-dark profile-photo-remove" type="button">Supprimer la photo</button>
+          <p>Photo conservée uniquement dans le navigateur de cet appareil.</p>
+        </section>
         <button class="btn-3d btn-red" onclick="enterFusionUniverse()">Retourner dans l'univers NOVANOD</button>
 
         <section id="novanod-notifications" aria-live="polite" style="width:100%;margin:10px 0;padding:12px;border:1px solid rgba(59,20,32,.18);border-radius:16px;background:rgba(255,255,255,.72);box-shadow:0 8px 18px rgba(59,20,32,.12);">
@@ -1142,6 +1161,16 @@
           </div>
         </section>
 
+        <section class="profile-settings-card" aria-label="Paramètres">
+          <h3>Paramètres du site</h3>
+          <label for="novanod-language-select">Langue du site</label>
+          <select id="novanod-language-select">
+            <option value="fr">Français</option><option value="en">English</option>
+            <option value="es">Español</option><option value="pt">Português</option>
+            <option value="de">Deutsch</option><option value="it">Italiano</option>
+          </select>
+          <p>La langue choisie est mémorisée sur cet appareil.</p>
+        </section>
         <button class="btn-3d btn-dark" onclick="handleLogout()">Se déconnecter</button>
       </div>
     </div>
@@ -1153,8 +1182,8 @@
        SECTION 2 : UNIVERS INTERACTIF FUSION (SCÈNES D & C, NOD'S ROOM, LORE)
        ===================================================================== -->
   <div id="fusion-layer">
-    <button id="fusion-logout" type="button" onclick="handleLogout()" aria-label="Se déconnecter de NOVANOD" title="Se déconnecter">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+    <button id="fusion-logout" type="button" onclick="openProfilePanel()" aria-label="Profil et paramètres" title="Profil et paramètres">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg>
     </button>
     <video id="nod-video" muted loop playsinline preload="metadata">
       <source id="nod-source" src="d.mp4" type="video/mp4">
@@ -1236,7 +1265,7 @@
 <script src=&quot;https://cdn.tailwindcss.com&quot;></script>
 <link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
 <link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin>
-<link href=&quot;https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=Fredoka:wght@700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
 <style>
   :root {
     --bg-plum: #4D1A27;
@@ -1284,7 +1313,8 @@
   }
   .is-disabled-feature { opacity: 0.52; cursor: pointer; filter: grayscale(0.15); }
   .room-main { margin-top: clamp(20px, 4vh, 40px) !important; margin-bottom: auto !important; padding: 10px 0 !important; gap: 20px !important; }
-  .copy-en { color: var(--cream-border); font-size: clamp(19px, 2.8vw, 22px) !important; line-height: 1.5 !important; max-width: 390px !important; }
+  .copy-en {
+    font-family: 'Archivo', sans-serif; color: var(--cream-border); font-size: clamp(19px, 2.8vw, 22px) !important; line-height: 1.5 !important; max-width: 390px !important; }
   .room-actions { gap: 18px !important; padding-top: 6px !important; }
   .room-actions > div { width: 100%; gap: 12px !important; }
   .room-actions > div > .room-action-btn {
@@ -1343,6 +1373,7 @@
 </html>"></iframe>
   </div>
 
+  <div id="google_translate_element" aria-hidden="true"></div>
   <div id="toast" class="status-toast"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
@@ -1570,6 +1601,44 @@
       navigateTo('screen-profile');
     }
 
+    function loadLocalProfilePhoto() {
+      const data=localStorage.getItem("novanod_profile_photo_v1");
+      const img=document.getElementById("novanod-profile-photo");
+      const placeholder=document.getElementById("novanod-profile-photo-placeholder");
+      if(!img||!placeholder)return;
+      img.hidden=!data; placeholder.hidden=!!data;
+      if(data)img.src=data; else img.removeAttribute("src");
+    }
+    function setupLocalProfilePhoto() {
+      const input=document.getElementById("novanod-profile-photo-input");
+      const remove=document.getElementById("novanod-profile-photo-remove");
+      if(input&&!input.dataset.bound){input.dataset.bound="1";input.addEventListener("change",()=>{
+        const file=input.files&&input.files[0];if(!file)return;
+        if(!file.type.startsWith("image/")){showToast("Choisissez une image.");return;}
+        const reader=new FileReader();reader.onload=()=>{
+          const img=new Image();img.onload=()=>{
+            const canvas=document.createElement("canvas"),scale=Math.min(1,512/Math.max(img.width,img.height));
+            canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+            canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+            try{localStorage.setItem("novanod_profile_photo_v1",canvas.toDataURL("image/jpeg",.82));loadLocalProfilePhoto();showToast("Photo enregistrée sur cet appareil.");}
+            catch(e){showToast("Photo trop volumineuse. Choisissez une image plus petite.");}
+          };img.src=reader.result;
+        };reader.readAsDataURL(file);
+      });}
+      if(remove&&!remove.dataset.bound){remove.dataset.bound="1";remove.addEventListener("click",()=>{localStorage.removeItem("novanod_profile_photo_v1");if(input)input.value="";loadLocalProfilePhoto();showToast("Photo supprimée.");});}
+    }
+    function applyNovaNodLanguage(lang) {
+      if(!["fr","en","es","pt","de","it"].includes(lang))lang="fr";
+      localStorage.setItem("novanod_language",lang);
+      document.cookie="googtrans=/fr/"+lang+";path=/;max-age=31536000;SameSite=Lax";
+      location.reload();
+    }
+    document.addEventListener("DOMContentLoaded",()=>{
+      setupLocalProfilePhoto();loadLocalProfilePhoto();
+      const select=document.getElementById("novanod-language-select");
+      if(select){select.value=localStorage.getItem("novanod_language")||"fr";select.addEventListener("change",()=>applyNovaNodLanguage(select.value));}
+    });
+
     async function syncNovaNodProfile(user, fallbackRole = '', fallbackProvider = '') {
       const pendingRole = localStorage.getItem('novanod_pending_role') || fallbackRole;
       const pendingProvider = localStorage.getItem('novanod_pending_provider') || fallbackProvider;
@@ -1638,6 +1707,9 @@
       document.getElementById('user-email-display').textContent = user.email ? `Email: ${user.email}` : "";
       const profilePhone = user.phone || user.prefs?.novanodPhone || "";
       document.getElementById('user-phone-display').textContent = profilePhone ? `Tél: ${profilePhone}` : "";
+      loadLocalProfilePhoto();
+      const languageSelect = document.getElementById("novanod-language-select");
+      if (languageSelect) languageSelect.value = localStorage.getItem("novanod_language") || "fr";
     }
 
     async function handleSuccessAccountAccess() {
@@ -2252,5 +2324,9 @@
     });
     renderPushHistory();
   </script>
+<script>
+window.googleTranslateElementInit=function(){if(window.google&&google.translate)new google.translate.TranslateElement({pageLanguage:"fr",includedLanguages:"fr,en,es,pt,de,it",autoDisplay:false},"google_translate_element");};
+(function(){var lang=localStorage.getItem("novanod_language")||"fr";if(lang!=="fr")document.cookie="googtrans=/fr/"+lang+";path=/;max-age=31536000;SameSite=Lax";var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";s.async=true;document.head.appendChild(s);})();
+</script>
 </body>
 </html>
