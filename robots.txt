@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://novanod6.github.io/NOVANOD/sitemap.xml
