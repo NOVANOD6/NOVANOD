@@ -2470,6 +2470,8 @@
       updateReservationCountdown();
       setInterval(updateReservationCountdown, 1000);
       refreshTicketStatus().catch((statusError) => console.warn('[NOVANOD tickets] Availability check failed:', statusError));
+      // Actualiser aussi l'inventaire pour que tous les visiteurs voient les tickets attribués par les autres.
+      setInterval(() => refreshTicketStatus().catch((statusError) => console.warn('[NOVANOD tickets] Availability refresh failed:', statusError)), 15000);
 
       async function reserveEventTicket() {
         if (!account || !ticketReserveButton) return;
