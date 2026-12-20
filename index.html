@@ -1290,7 +1290,7 @@
         <div class="section-title">LOG IN</div>
         <form id="login-form" style="width: 100%;" onsubmit="handleLogin(event)">
           <div class="input-group">
-            <input type="email" id="login-identifier" class="input-field" placeholder="adresse mail" aria-label="Adresse e-mail" required autocomplete="username">
+            <input type="email" id="login-identifier" class="input-field" placeholder="Email address" aria-label="Email address" required autocomplete="username">
           </div>
           <div class="input-group">
             <input type="password" id="login-password" class="input-field" placeholder="Password" aria-label="Password" required minlength="6" autocomplete="current-password">
@@ -1303,7 +1303,7 @@
             <span class="btn-text">Log in</span>
           </button>
         </form>
-        <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
+        <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Back</button>
       </div>
 
       <!-- FORGOT PASSWORD SCREEN -->
@@ -1320,7 +1320,7 @@
             <span class="btn-text">Send reset link</span>
           </button>
         </form>
-        <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
+        <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Back</button>
       </div>
 
       <!-- NEW PASSWORD SCREEN -->
@@ -1379,7 +1379,7 @@
           <div class="profile-feature-grid">
             <section class="profile-feature-card profile-language-card" aria-label="Paramètres de langue">
               <div class="profile-feature-icon" aria-hidden="true">文</div><p class="profile-card-kicker">AT YOUR OWN PACE</p><h3>Website language</h3>
-              <p class="profile-feature-description">Choisissez la langue dans laquelle vous souhaitez parcourir NOVANOD.</p>
+              <p class="profile-feature-description">Choose the language you want to browse NOVANOD in.</p>
               <label for="novanod-language-select" class="profile-field-label">Display language</label>
               <select id="novanod-language-select" class="profile-language-select">
                 <option value="fr">Français</option><option value="en">English</option><option value="es">Español</option>
@@ -1619,7 +1619,7 @@
         <button type=&quot;button&quot; data-room-action=&quot;reserve&quot; class=&quot;retro-btn-red room-action-btn font-bold tracking-wider uppercase&quot;>RESERVE</button>
         <button type=&quot;button&quot; data-room-action=&quot;map&quot; class=&quot;retro-btn-red room-action-btn is-disabled-feature font-bold tracking-wider uppercase&quot; aria-disabled=&quot;true&quot;>DISCOVER POP UP MAP</button>
       </div>
-      <button type=&quot;button&quot; data-room-action=&quot;back&quot; class=&quot;retro-btn-retour room-action-btn font-bold tracking-wider uppercase&quot;>RETOUR</button>
+      <button type=&quot;button&quot; data-room-action=&quot;back&quot; class=&quot;retro-btn-retour room-action-btn font-bold tracking-wider uppercase&quot;>BACK</button>
     </section>
   </main>
 
@@ -2120,7 +2120,7 @@
       } catch (error) {
         showToast(getFriendlyErrorMessage(error));
       } finally {
-        setButtonLoading('btn-submit-login', false, 'Se connecter');
+        setButtonLoading('btn-submit-login', false, 'Log in');
       }
     }
 
@@ -2518,7 +2518,7 @@
       if (!host) return;
       const items = JSON.parse(localStorage.getItem('novanod_push_history') || '[]');
       if (!items.length) {
-        host.innerHTML = '<p style="font-size:12px;opacity:.7;">Aucun message reçu pour le moment.</p>';
+        host.innerHTML = '<p style="font-size:12px;opacity:.7;">No messages received yet.</p>';
         return;
       }
       host.replaceChildren();
