@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>NOVANOD</title>
 
-  <meta name="description" content="NOVANOD — site e-commerce de vente de tenues béninoises de marque. Découvrez la collection et commandez en ligne.">
+  <meta name="description" content="NOVANOD™ is a Beninese clothing brand and creative universe. Discover our collections, our story and shop online.">
   <meta name="theme-color" content="#E64A38">
 
   <link rel="icon" type="image/png" href="logo.png?v=5">
@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="logo.png?v=5">
 
   <meta property="og:title" content="NOVANOD">
-  <meta property="og:description" content="Site e-commerce de vente de tenue de béninoise de marque NOVANOD">
+  <meta property="og:description" content="Discover NOVANOD™, a Beninese clothing brand and creative universe.">
   <meta property="og:image" content="https://novanod6.github.io/NOVANOD/logo.png?v=5">
   <meta property="og:type" content="website">
 
@@ -1217,7 +1217,7 @@
        ===================================================================== -->
   <div id="auth-layer">
     <div class="top-brand-logo-container">
-      <img src="logo.png?v=5" alt="Logo NOVANOD" class="top-brand-logo" onclick="navigateTo('screen-home')">
+      <img src="logo.png?v=5" alt="NOVANOD logo" class="top-brand-logo" onclick="navigateTo('screen-home')">
     </div>
 
     <video id="main-bg-video" class="bg-video" autoplay loop muted playsinline preload="metadata">
@@ -1234,40 +1234,40 @@
     <div id="seam-cover-bottom" class="seam-cover"></div>
 
     <div class="app-viewport">
-      <!-- ÉCRAN ACCUEIL -->
+      <!-- HOME SCREEN -->
       <div id="screen-home" class="view-screen active">
-        <div class="welcome-text" aria-label="Présentation NOVANOD">
+        <div class="welcome-text" aria-label="About NOVANOD">
           <p>Enter the space of NOD, a utopian world where you exist as you are.</p>
           <p>Adopt his pace, take a breath, catch his rhythm, and make yourself at home.</p>
           <p>In NOD's world, there's always a place for you.</p>
         </div>
         <div class="home-buttons-group">
-          <button class="btn-3d btn-dark" onclick="navigateTo('screen-signup')">S'inscrire</button>
-          <button class="btn-3d btn-dark" onclick="navigateTo('screen-login')">Se connecter</button>
+          <button class="btn-3d btn-dark" onclick="navigateTo('screen-signup')">Sign up</button>
+          <button class="btn-3d btn-dark" onclick="navigateTo('screen-login')">Log in</button>
         </div>
       </div>
 
-      <!-- ÉCRAN INSCRIPTION -->
+      <!-- SIGN-UP SCREEN -->
       <div id="screen-signup" class="view-screen">
-        <div class="section-title">INSCRIPTION</div>
+        <div class="section-title">CREATE AN ACCOUNT</div>
         <form id="signup-form" style="width: 100%;" onsubmit="handleSignup(event)">
           <div class="input-group">
-            <input type="text" id="signup-username" class="input-field" placeholder="username" aria-label="Nom d'utilisateur" required>
+            <input type="text" id="signup-username" class="input-field" placeholder="Username" aria-label="Username" required>
           </div>
           <div class="input-group">
-            <input type="tel" id="signup-phone" class="input-field" placeholder="numéro de téléphone" aria-label="Numéro de téléphone" autocomplete="tel" inputmode="tel" required>
+            <input type="tel" id="signup-phone" class="input-field" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" inputmode="tel" required>
           </div>
           <div class="input-group">
-            <input type="email" id="signup-email" class="input-field" placeholder="adresse mail" aria-label="Adresse e-mail" autocomplete="email" required>
+            <input type="email" id="signup-email" class="input-field" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
           </div>
           <div class="input-group">
-            <input type="password" id="signup-password" class="input-field" placeholder="mot de passe (min. 8 car.)" aria-label="Mot de passe" required minlength="8">
-            <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('signup-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('signup-password', this);}">
+            <input type="password" id="signup-password" class="input-field" placeholder="Password (at least 8 characters)" aria-label="Password" required minlength="8">
+            <span class="toggle-password" role="button" tabindex="0" aria-label="Show or hide password" onclick="togglePasswordVisibility('signup-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('signup-password', this);}">
               <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
             </span>
           </div>
           <div class="input-group">
-            <input type="password" id="signup-password-confirm" class="input-field" placeholder="confirmer le mot de passe" aria-label="Confirmer le mot de passe" required minlength="8">
+            <input type="password" id="signup-password-confirm" class="input-field" placeholder="Confirm password" aria-label="Confirm password" required minlength="8">
             <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('signup-password-confirm', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('signup-password-confirm', this);}">
               <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
             </span>
@@ -1275,90 +1275,90 @@
           <div class="terms-box">
             <input type="checkbox" id="terms-signup" required>
             <label for="terms-signup">
-              J'ai lu et j'accepte les <a href="terms.html" target="_blank">Conditions d'utilisation</a> et la <a href="privacy.html" target="_blank">Politique de confidentialité</a>.
+              I have read and agree to the <a href="terms.html" target="_blank">Terms of Use</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.
             </label>
           </div>
           <button type="submit" id="btn-submit-signup" class="btn-3d btn-dark">
-            <span class="btn-text">S'inscrire</span>
+            <span class="btn-text">Sign up</span>
           </button>
         </form>
-        <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
+        <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Back</button>
       </div>
 
-      <!-- ÉCRAN CONNEXION -->
+      <!-- LOGIN SCREEN -->
       <div id="screen-login" class="view-screen">
-        <div class="section-title">CONNEXION</div>
+        <div class="section-title">LOG IN</div>
         <form id="login-form" style="width: 100%;" onsubmit="handleLogin(event)">
           <div class="input-group">
             <input type="email" id="login-identifier" class="input-field" placeholder="adresse mail" aria-label="Adresse e-mail" required autocomplete="username">
           </div>
           <div class="input-group">
-            <input type="password" id="login-password" class="input-field" placeholder="mot de passe" aria-label="Mot de passe" required minlength="6" autocomplete="current-password">
+            <input type="password" id="login-password" class="input-field" placeholder="Password" aria-label="Password" required minlength="6" autocomplete="current-password">
             <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('login-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('login-password', this);}">
               <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
             </span>
           </div>
-          <a class="forgot-link" href="#screen-forgot" onclick="event.preventDefault(); navigateTo('screen-forgot')">mot de passe oublié ?</a>
+          <a class="forgot-link" href="#screen-forgot" onclick="event.preventDefault(); navigateTo('screen-forgot')">Forgot password?</a>
           <button type="submit" id="btn-submit-login" class="btn-3d btn-dark">
-            <span class="btn-text">Se connecter</span>
+            <span class="btn-text">Log in</span>
           </button>
         </form>
         <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
       </div>
 
-      <!-- ÉCRAN MOT DE PASSE OUBLIÉ -->
+      <!-- FORGOT PASSWORD SCREEN -->
       <div id="screen-forgot" class="view-screen">
-        <div class="section-title">RÉCUPÉRATION</div>
+        <div class="section-title">PASSWORD RECOVERY</div>
         <form id="forgot-email-form" style="width: 100%;" onsubmit="handleSendRecoveryEmail(event)">
           <p style="font-size: 11.5px; margin-bottom: 12px; width: 100%;">
-            Entrez votre adresse e-mail pour recevoir un lien de réinitialisation.
+            Enter your email address to receive a password reset link.
           </p>
           <div class="input-group">
-            <input type="email" id="forgot-email-input" class="input-field" placeholder="Adresse e-mail du compte" aria-label="Adresse e-mail du compte" required>
+            <input type="email" id="forgot-email-input" class="input-field" placeholder="Account email address" aria-label="Account email address" required>
           </div>
           <button type="submit" id="btn-forgot-submit" class="btn-3d btn-dark">
-            <span class="btn-text">Envoyer le lien E-mail</span>
+            <span class="btn-text">Send reset link</span>
           </button>
         </form>
         <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Retour</button>
       </div>
 
-      <!-- ÉCRAN NOUVEAU MOT DE PASSE -->
+      <!-- NEW PASSWORD SCREEN -->
       <div id="screen-reset-password" class="view-screen">
-        <div class="section-title">NOUVEAU MOT DE PASSE</div>
+        <div class="section-title">NEW PASSWORD</div>
         <form id="reset-password-form" style="width: 100%;" onsubmit="handleResetPasswordSubmit(event)">
           <p style="font-size: 11.5px; margin-bottom: 12px; width: 100%;">
-            Veuillez saisir votre nouveau mot de passe pour finaliser la réinitialisation.
+            Enter your new password to complete the reset.
           </p>
           <div class="input-group">
-            <input type="password" id="reset-new-password" class="input-field" placeholder="Nouveau mot de passe (min 8 car.)" aria-label="Nouveau mot de passe" required minlength="8">
+            <input type="password" id="reset-new-password" class="input-field" placeholder="New password (at least 8 characters)" aria-label="New password" required minlength="8">
             <span class="toggle-password" role="button" tabindex="0" aria-label="Afficher ou masquer le mot de passe" onclick="togglePasswordVisibility('reset-new-password', this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePasswordVisibility('reset-new-password', this);}">
               <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
             </span>
           </div>
           <button type="submit" id="btn-reset-submit" class="btn-3d btn-red">
-            <span class="btn-text">Changer le mot de passe</span>
+            <span class="btn-text">Update password</span>
           </button>
         </form>
       </div>
 
-      <!-- ÉCRAN CONFIRMATION LIEN -->
+      <!-- EMAIL LINK CONFIRMATION SCREEN -->
       <div id="screen-link-sent" class="view-screen">
-        <div class="section-title">LIEN ENVOYÉ !</div>
+        <div class="section-title">LINK SENT!</div>
         <div class="welcome-text" style="margin-bottom: 15px;">
-          <p id="link-sent-message" style="opacity: 1; animation: none;">Un lien a été envoyé sur votre adresse e-mail. Veuillez cliquer dessus pour poursuivre.</p>
+          <p id="link-sent-message" style="opacity: 1; animation: none;">A link has been sent to your email address. Click it to continue.</p>
         </div>
-        <button class="btn-3d btn-dark" onclick="navigateTo('screen-login')">Retour à la connexion</button>
+        <button class="btn-3d btn-dark" onclick="navigateTo('screen-login')">Back to login</button>
       </div>
 
-      <!-- ÉCRAN FÉLICITATIONS -->
+      <!-- SUCCESS SCREEN -->
       <div id="screen-welcome-success" class="view-screen">
-        <div class="section-title">FÉLICITATIONS !</div>
+        <div class="section-title">CONGRATULATIONS!</div>
         <div class="welcome-text" style="margin-bottom: 18px;">
-          <p style="font-size: 14px; color: var(--text-red); font-weight:800; opacity: 1; animation: none;">Bienvenue à NOVANOD !</p>
-          <p style="font-size: 12px; margin-top: 6px; opacity: 1; animation: none;">Nous vous remercions chaleureusement pour votre inscription. Votre compte est prêt à être utilisé.</p>
+          <p style="font-size: 14px; color: var(--text-red); font-weight:800; opacity: 1; animation: none;">Welcome to NOVANOD!</p>
+          <p style="font-size: 12px; margin-top: 6px; opacity: 1; animation: none;">Thank you for signing up. Your account is ready to use.</p>
         </div>
-        <button class="btn-3d btn-red" onclick="handleSuccessAccountAccess()">Entrer dans l'univers NOVANOD</button>
+        <button class="btn-3d btn-red" onclick="handleSuccessAccountAccess()">Enter the NOVANOD universe</button>
       </div>
 
       <!-- ESPACE PERSONNEL NOVANOD -->
@@ -1366,26 +1366,26 @@
         <header class="profile-topbar">
           <a class="profile-wordmark" href="#" onclick="return false;" aria-label="NOVANOD">
             <span class="profile-wordmark-symbol">N</span>
-            <span><strong>NOVANOD</strong><small>ESPACE PERSONNEL</small></span>
+            <span><strong>NOVANOD</strong><small>PERSONAL SPACE</small></span>
           </a>
-          <button class="profile-back-button" type="button" onclick="enterFusionUniverse()"><span aria-hidden="true">←</span> Retour à l’univers</button>
+          <button class="profile-back-button" type="button" onclick="enterFusionUniverse()"><span aria-hidden="true">←</span> Back to the universe</button>
         </header>
         <main class="profile-main">
           <section class="profile-intro">
-            <div><p class="profile-eyebrow">VOTRE ESPACE</p><h1>Langue</h1>
-              <p class="profile-lead">Choisissez la langue dans laquelle vous souhaitez parcourir NOVANOD.</p></div>
-            <span class="profile-status-pill"><i></i> Espace personnel</span>
+            <div><p class="profile-eyebrow">YOUR SPACE</p><h1>Language</h1>
+              <p class="profile-lead">Choose the language you want to browse NOVANOD in.</p></div>
+            <span class="profile-status-pill"><i></i> Personal space</span>
           </section>
           <div class="profile-feature-grid">
             <section class="profile-feature-card profile-language-card" aria-label="Paramètres de langue">
-              <div class="profile-feature-icon" aria-hidden="true">文</div><p class="profile-card-kicker">À VOTRE RYTHME</p><h3>Langue du site</h3>
+              <div class="profile-feature-icon" aria-hidden="true">文</div><p class="profile-card-kicker">AT YOUR OWN PACE</p><h3>Website language</h3>
               <p class="profile-feature-description">Choisissez la langue dans laquelle vous souhaitez parcourir NOVANOD.</p>
-              <label for="novanod-language-select" class="profile-field-label">Langue d’affichage</label>
+              <label for="novanod-language-select" class="profile-field-label">Display language</label>
               <select id="novanod-language-select" class="profile-language-select">
                 <option value="fr">Français</option><option value="en">English</option><option value="es">Español</option>
                 <option value="pt">Português</option><option value="de">Deutsch</option><option value="it">Italiano</option>
               </select>
-              <p class="profile-language-hint">Votre préférence est mémorisée sur cet appareil.</p>
+              <p class="profile-language-hint">Your language preference is saved on this device.</p>
             </section>
           </div>
         </main>
@@ -1400,7 +1400,7 @@
        SECTION 2 : UNIVERS INTERACTIF FUSION (SCÈNES D & C, NOD'S ROOM, LORE)
        ===================================================================== -->
   <div id="fusion-layer">
-    <button id="fusion-logout" type="button" onclick="openProfilePanel()" aria-label="Langue" title="Changer la langue">
+    <button id="fusion-logout" type="button" onclick="openProfilePanel()" aria-label="Language" title="Change language">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
     </button>
     <video id="nod-video" muted loop playsinline preload="metadata">
@@ -1408,7 +1408,7 @@
     </video>
 
     <div id="intro-loader" role="status">
-      <main id="loader-container" title="Cliquer pour relancer le chargement" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="LOADING._.">
+      <main id="loader-container" title="Click to restart loading" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="LOADING._.">
         <h1 class="loading-label">LOADING._.</h1>
         <div id="bracket-bar" class="bracket-loader-wrapper">
           <svg viewBox="0 0 820 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1427,9 +1427,9 @@
       </main>
     </div>
 
-    <button id="nod-hotspot" type="button" aria-label="Continuer vers la scène C"></button>
+    <button id="nod-hotspot" type="button" aria-label="Continue to scene C"></button>
 
-    <div id="scene-c-ui" aria-label="Navigation de la scène C" hidden>
+    <div id="scene-c-ui" aria-label="Scene C navigation" hidden>
       <div id="scene-c-layout">
         <div class="scene-c-panel">
           <svg class="scene-c-bubble-svg" viewBox="0 0 192 126" preserveAspectRatio="none" aria-hidden="true">
@@ -1460,7 +1460,7 @@
       </div>
     </div>
 
-    <div id="lore-image-page" class="image-page" aria-label="Lore The Story">
+    <div id="lore-image-page" class="image-page" aria-label="Lore: The Story">
       <div class="lore-wrapper">
         <section class="lore-card" aria-label="Lore The Story">
           <div class="lore-badge">LORE (THE STORY)</div>
@@ -1475,29 +1475,29 @@
             </span>
           </p>
         </section>
-        <button type="button" data-action="close-image" class="btn-retour lore-return-control tactile-btn" aria-label="Fermer LORE">RETOUR</button>
+        <button type="button" data-action="close-image" class="btn-retour lore-return-control tactile-btn" aria-label="Close lore">BACK</button>
       </div>
     </div>
 
-    <div id="reserve-image-page" class="image-page" aria-label="Réservation">
-      <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Réservation">
+    <div id="reserve-image-page" class="image-page" aria-label="Reservation">
+      <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Reservation">
       <div class="reserve-image-actions">
-        <button type="button" data-action="reserve-ticket" class="reserve-map-button tactile-btn">RÉSERVER MON TICKET</button>
-        <button type="button" data-action="close-image" class="reserve-back-button tactile-btn">RETOUR</button>
+        <button type="button" data-action="reserve-ticket" class="reserve-map-button tactile-btn">RESERVE MY TICKET</button>
+        <button type="button" data-action="close-image" class="reserve-back-button tactile-btn">BACK</button>
       </div>
     </div>
 
     <section id="ticket-confirmation" class="ticket-confirmation" role="dialog" aria-modal="true" aria-labelledby="ticket-confirmation-title" aria-hidden="true">
       <div class="ticket-confirmation-card">
-        <h2 id="ticket-confirmation-title">TICKET REÇU !</h2>
-        <p id="ticket-confirmation-message">Votre ticket pour l'événement NOVANOD vous a été envoyé par e-mail. Veuillez vérifier votre boîte de réception.</p>
+        <h2 id="ticket-confirmation-title">TICKET RECEIVED!</h2>
+        <p id="ticket-confirmation-message">Your NOVANOD event ticket has been sent by email. Please check your inbox.</p>
         <div id="ticket-confirmation-number" class="ticket-confirmation-number" hidden></div>
-        <button type="button" id="ticket-confirmation-return" class="ticket-confirmation-return">RETOUR</button>
+        <button type="button" id="ticket-confirmation-return" class="ticket-confirmation-return">BACK</button>
       </div>
     </section>
 
     <iframe id="nod-room-frame" title="NODS ROOM" srcdoc="<!DOCTYPE html>
-<html lang=&quot;fr&quot;>
+<html lang=&quot;en&quot;>
 <head>
 <meta charset=&quot;UTF-8&quot;>
 <meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
@@ -1642,7 +1642,7 @@
     });
   </script>
 <div id=&quot;google_translate_element&quot; style=&quot;display:none&quot;></div>
-  <script>window.googleTranslateElementInit=function(){if(window.google&&google.translate)new google.translate.TranslateElement({pageLanguage:'fr',includedLanguages:'fr,en,es,pt,de,it',autoDisplay:false},'google_translate_element');};var tr=document.createElement('script');tr.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';tr.async=true;document.head.appendChild(tr);</script>
+  <script>window.googleTranslateElementInit=function(){if(window.google&&google.translate)new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,fr,es,pt,de,it',autoDisplay:false},'google_translate_element');};var tr=document.createElement('script');tr.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';tr.async=true;document.head.appendChild(tr);</script>
 </body>
 </html>"></iframe>
   </div>
@@ -1811,20 +1811,20 @@
     function getFriendlyErrorMessage(error) {
       const type = error && error.type ? error.type : '';
       const messages = {
-        'user_already_exists': "Un compte existe déjà avec cette adresse e-mail.",
-        'user_email_already_exists': "Cette adresse e-mail est déjà utilisée.",
-        'user_invalid_credentials': "E-mail ou mot de passe incorrect.",
-        'user_password_mismatch': "Les mots de passe ne correspondent pas.",
-        'user_invalid_token': "Ce lien est invalide ou a expiré. Merci de refaire la demande.",
-        'user_recovery_mismatch': "Ce lien de réinitialisation est invalide ou a expiré.",
-        'general_argument_invalid': "Les informations saisies ne sont pas valides.",
-        'general_rate_limit_exceeded': "Trop de tentatives. Merci de réessayer dans quelques minutes.",
+        'user_already_exists': "An account already exists with this email address.",
+        'user_email_already_exists': "This email address is already in use.",
+        'user_invalid_credentials': "Incorrect email address or password.",
+        'user_password_mismatch': "The passwords do not match.",
+        'user_invalid_token': "This link is invalid or has expired. Please request a new one.",
+        'user_recovery_mismatch': "This password reset link is invalid or has expired.",
+        'general_argument_invalid': "The information you entered is invalid.",
+        'general_rate_limit_exceeded': "Too many attempts. Please try again in a few minutes.",
       };
       if (type && messages[type]) return messages[type];
       if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-        return "Pas de connexion internet. Vérifiez votre connexion et réessayez.";
+        return "No internet connection. Check your connection and try again.";
       }
-      return "Une erreur est survenue. Merci de réessayer.";
+      return "Something went wrong. Please try again.";
     }
 
     function setButtonLoading(buttonId, isLoading, originalText) {
@@ -1892,32 +1892,32 @@
       const remove=document.getElementById("novanod-profile-photo-remove");
       if(input&&!input.dataset.bound){input.dataset.bound="1";input.addEventListener("change",()=>{
         const file=input.files&&input.files[0];if(!file)return;
-        if(!file.type.startsWith("image/")){showToast("Choisissez une image.");return;}
+        if(!file.type.startsWith("image/")){showToast("Choose an image.");return;}
         const reader=new FileReader();reader.onload=()=>{
           const img=new Image();img.onload=()=>{
             const canvas=document.createElement("canvas"),scale=Math.min(1,512/Math.max(img.width,img.height));
             canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
             canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-            try{localStorage.setItem("novanod_profile_photo_v1",canvas.toDataURL("image/jpeg",.82));loadLocalProfilePhoto();showToast("Photo enregistrée sur cet appareil.");}
-            catch(e){showToast("Photo trop volumineuse. Choisissez une image plus petite.");}
+            try{localStorage.setItem("novanod_profile_photo_v1",canvas.toDataURL("image/jpeg",.82));loadLocalProfilePhoto();showToast("Photo saved on this device.");}
+            catch(e){showToast("Photo is too large. Choose a smaller image.");}
           };img.src=reader.result;
         };reader.readAsDataURL(file);
       });}
-      if(remove&&!remove.dataset.bound){remove.dataset.bound="1";remove.addEventListener("click",()=>{localStorage.removeItem("novanod_profile_photo_v1");if(input)input.value="";loadLocalProfilePhoto();showToast("Photo supprimée.");});}
+      if(remove&&!remove.dataset.bound){remove.dataset.bound="1";remove.addEventListener("click",()=>{localStorage.removeItem("novanod_profile_photo_v1");if(input)input.value="";loadLocalProfilePhoto();showToast("Photo deleted.");});}
     }
     let novanodSkipAutoLogout = false;
     function applyNovaNodLanguage(lang) {
-      if(!["fr","en","es","pt","de","it"].includes(lang))lang="fr";
+      if(!["fr","en","es","pt","de","it"].includes(lang))lang="en";
       localStorage.setItem("novanod_language",lang);
-      if(lang==="fr"){document.cookie="googtrans=; path=/; max-age=0; SameSite=Lax";}
-      else{document.cookie="googtrans=/fr/"+lang+";path=/;max-age=31536000;SameSite=Lax";}
+      if(lang==="en"){document.cookie="googtrans=; path=/; max-age=0; SameSite=Lax";}
+      else{document.cookie="googtrans=/en/"+lang+";path=/;max-age=31536000;SameSite=Lax";}
       novanodSkipAutoLogout = true;
       location.reload();
     }
     document.addEventListener("DOMContentLoaded",()=>{
       setupLocalProfilePhoto();loadLocalProfilePhoto();
       const select=document.getElementById("novanod-language-select");
-      if(select){select.value=localStorage.getItem("novanod_language")||"fr";select.addEventListener("change",()=>applyNovaNodLanguage(select.value));}
+      if(select){select.value=localStorage.getItem("novanod_language")||"en";select.addEventListener("change",()=>applyNovaNodLanguage(select.value));}
     });
 
     async function syncNovaNodProfile(user, fallbackRole = '', fallbackProvider = '') {
@@ -1963,7 +1963,7 @@
           resetUserId = userId;
           resetSecret = secret;
           navigateTo('screen-reset-password');
-          showToast("Saisissez votre nouveau mot de passe.");
+          showToast("Enter your new password.");
           return;
         }
 
@@ -1985,15 +1985,15 @@
 
     function displayUserData(user) {
       const nameEl = document.getElementById('user-display-name');
-      if (nameEl) nameEl.textContent = user.name || user.email || user.phone || "Utilisateur";
+      if (nameEl) nameEl.textContent = user.name || user.email || user.phone || "User";
       const emailEl = document.getElementById('user-email-display');
       if (emailEl) emailEl.textContent = user.email ? `Email: ${user.email}` : "";
       const profilePhone = user.phone || user.prefs?.novanodPhone || "";
       const phoneEl = document.getElementById('user-phone-display');
-      if (phoneEl) phoneEl.textContent = profilePhone ? `Tél: ${profilePhone}` : "";
+      if (phoneEl) phoneEl.textContent = profilePhone ? `Phone: ${profilePhone}` : "";
       loadLocalProfilePhoto();
       const languageSelect = document.getElementById("novanod-language-select");
-      if (languageSelect) languageSelect.value = localStorage.getItem("novanod_language") || "fr";
+      if (languageSelect) languageSelect.value = localStorage.getItem("novanod_language") || "en";
     }
 
     async function handleSuccessAccountAccess() {
@@ -2013,7 +2013,7 @@
 
       const termsCheckbox = document.getElementById('terms-signup');
       if (termsCheckbox && !termsCheckbox.checked) {
-        showToast("Veuillez cocher la case des conditions.");
+        showToast("Please accept the terms and conditions.");
         return;
       }
 
@@ -2024,19 +2024,19 @@
       const passwordConfirm = document.getElementById('signup-password-confirm').value;
 
       if (!/^[+]?[-().\s\d]{7,20}$/.test(phone) || phone.replace(/\D/g, "").length < 7) {
-        showToast("Veuillez saisir un numéro de téléphone valide.");
+        showToast("Please enter a valid phone number.");
         return;
       }
       if (password.length < 8) {
-        showToast("Le mot de passe doit comporter au moins 8 caractères.");
+        showToast("Your password must contain at least 8 characters.");
         return;
       }
       if (password !== passwordConfirm) {
-        showToast("Les deux mots de passe ne correspondent pas.");
+        showToast("The passwords do not match.");
         return;
       }
 
-      setButtonLoading('btn-submit-signup', true, "S'inscrire");
+      setButtonLoading('btn-submit-signup', true, "Sign up");
       try {
         await account.deleteSession('current').catch(() => {});
         await account.create(Appwrite.ID.unique(), email, password, username);
@@ -2064,10 +2064,10 @@
       event.preventDefault();
       if (!account) return;
       const email = document.getElementById('forgot-email-input').value.trim();
-      setButtonLoading('btn-forgot-submit', true, 'Envoyer le lien E-mail');
+      setButtonLoading('btn-forgot-submit', true, 'Send reset link');
       try {
         await account.createRecovery(email, REDIRECT_URL);
-        document.getElementById('link-sent-message').textContent = `Un lien de réinitialisation a été envoyé à ${email}. Veuillez vérifier votre boîte de réception.`;
+        document.getElementById('link-sent-message').textContent = `A password reset link has been sent to ${email}. Please check your inbox.`;
         navigateTo('screen-link-sent');
       } catch (error) {
         showToast(getFriendlyErrorMessage(error));
@@ -2079,7 +2079,7 @@
     async function handleResetPasswordSubmit(event) {
       event.preventDefault();
       if (!account || !resetUserId || !resetSecret) {
-        showToast("Session de réinitialisation invalide ou expirée.");
+        showToast("Your password reset session is invalid or has expired.");
         return;
       }
       const newPassword = document.getElementById('reset-new-password').value;
@@ -2087,10 +2087,10 @@
         showToast("Le mot de passe doit comporter au moins 8 caractères.");
         return;
       }
-      setButtonLoading('btn-reset-submit', true, 'Changer le mot de passe');
+      setButtonLoading('btn-reset-submit', true, 'Update password');
       try {
         await account.updateRecovery(resetUserId, resetSecret, newPassword);
-        showToast("Mot de passe mis à jour ! Veuillez vous connecter.");
+        showToast("Password updated! Please log in.");
         navigateTo('screen-login');
       } catch (error) {
         showToast(getFriendlyErrorMessage(error));
@@ -2104,7 +2104,7 @@
       if (!account) return;
       const identifier = document.getElementById('login-identifier').value.trim();
       const password = document.getElementById('login-password').value;
-      setButtonLoading('btn-submit-login', true, 'Se connecter');
+      setButtonLoading('btn-submit-login', true, 'Log in');
       try {
         await account.deleteSession('current').catch(() => {});
         localStorage.setItem('novanod_pending_role', 'buyer');
@@ -2115,7 +2115,7 @@
         await syncNovaNodProfile(user, 'buyer', 'email');
         displayUserData(user);
         window.dispatchEvent(new CustomEvent('novanod:authenticated', { detail: { userId: user.$id } }));
-        showToast("Connexion réussie !");
+        showToast("Login successful!");
         enterFusionUniverse();
       } catch (error) {
         showToast(getFriendlyErrorMessage(error));
@@ -2132,10 +2132,10 @@
         fusionLayer.classList.remove('is-active');
         authLayer.classList.remove('is-hidden');
         if (bgVideo) bgVideo.play().catch(() => {});
-        showToast("Vous avez été déconnecté.");
+        showToast("You have been logged out.");
         navigateTo('screen-home');
       } catch (error) {
-        showToast("Erreur lors de la déconnexion.");
+        showToast("An error occurred while logging out.");
       }
     }
 
@@ -2375,22 +2375,22 @@
         if (!account || !ticketReserveButton) return;
         ticketReserveButton.disabled = true;
         const originalLabel = ticketReserveButton.textContent;
-        ticketReserveButton.textContent = 'RÉSERVATION EN COURS…';
-        let reservationStage = 'initialisation';
+        ticketReserveButton.textContent = 'RESERVATION IN PROGRESS…';
+        let reservationStage = 'initialization';
         try {
-          reservationStage = 'vérification de la session';
+          reservationStage = 'session verification';
           const currentUser = await account.get();
           if (!currentUser || !currentUser.$id) {
-            throw new Error('Connectez-vous à votre compte NOVANOD pour réserver.');
+            throw new Error('Log in to your NOVANOD account to reserve a ticket.');
           }
 
-          reservationStage = 'création du jeton de session (JWT)';
+          reservationStage = 'session token creation (JWT)';
           const jwt = await account.createJWT();
           if (!jwt || !jwt.jwt) {
-            throw new Error('Votre session n’a pas pu être validée. Reconnectez-vous à votre compte NOVANOD.');
+            throw new Error('Your session could not be verified. Please log in to your NOVANOD account again.');
           }
 
-          reservationStage = 'envoi de la réservation à la fonction Appwrite';
+          reservationStage = 'sending the reservation to the Appwrite function';
           const response = await fetch(
             APPWRITE_ENDPOINT + '/functions/novanod-event-ticket/executions',
             {
@@ -2422,21 +2422,21 @@
           } catch {}
           const functionStatus = Number(execution.responseStatusCode || 0);
           if (functionStatus >= 400 || (!result.ok && !result.pending)) {
-            throw new Error(result.message || execution.errors || 'La réservation n’a pas abouti. Réessayez.');
+            throw new Error(result.message || execution.errors || 'The reservation could not be completed. Please try again.');
           }
           closeImagePage();
           ticketConfirmationNumber.textContent = result.ticketNumber || '';
           ticketConfirmationNumber.hidden = !result.ticketNumber;
           ticketConfirmationMessage.textContent = result.pending
-            ? 'Votre billet est créé (' + (result.ticketNumber || 'NOVANOD') + ') et l’e-mail est en cours de confirmation pour ' + (result.email || 'votre adresse e-mail') + '. Ne relancez pas la réservation : vérifiez votre boîte de réception et vos courriers indésirables dans quelques instants.'
-            : 'Votre ticket pour l’événement NOVANOD a été envoyé à ' + (result.email || 'votre adresse e-mail') + '. Veuillez vérifier votre boîte de réception.';
+            ? 'Your ticket (' + (result.ticketNumber || 'NOVANOD') + ') has been created. Email confirmation is pending for ' + (result.email || 'your email address') + '. Do not submit another reservation. Please check your inbox and spam folder shortly.'
+            : 'Your NOVANOD event ticket has been sent to ' + (result.email || 'your email address') + '. Please check your inbox.';
           ticketConfirmation.classList.add('is-visible');
           ticketConfirmation.setAttribute('aria-hidden', 'false');
           history.pushState({ view: 'ticket-confirmation' }, '', '#ticket-confirmation');
         } catch (err) {
-          console.error('[NOVANOD réservation] Échec à l’étape : ' + reservationStage, err);
-          const detail = err && err.message ? err.message : 'erreur réseau inconnue';
-          showToast('Échec pendant ' + reservationStage + ' : ' + detail);
+          console.error('[NOVANOD reservation] Failed at step: ' + reservationStage, err);
+          const detail = err && err.message ? err.message : 'unknown network error';
+          showToast('Failed during ' + reservationStage + ': ' + detail);
         } finally {
           ticketReserveButton.disabled = false;
           ticketReserveButton.textContent = originalLabel;
@@ -2530,10 +2530,10 @@
         title.textContent = item.title || 'Message NOVANOD';
         const body = document.createElement('p');
         body.style.cssText = 'font-size:12px;line-height:1.45;color:#3B1420;white-space:pre-wrap;';
-        body.textContent = item.body || 'Vous avez reçu une notification.';
+        body.textContent = item.body || 'You have received a notification.';
         const date = document.createElement('small');
         date.style.cssText = 'display:block;margin-top:5px;font-size:10px;opacity:.6;';
-        date.textContent = new Date(item.receivedAt).toLocaleString('fr-FR');
+        date.textContent = new Date(item.receivedAt).toLocaleString(localStorage.getItem("novanod_language") || "en");
         card.append(title, body, date);
         host.append(card);
       });
@@ -2554,9 +2554,9 @@
       const status = document.getElementById('push-connection-status');
       try {
         push = new Push(pushClient);
-        push.onOpen(() => { if (status) status.textContent = 'Connexion Appwrite Push active sur cet appareil.'; });
-        push.onClose(() => { active = false; if (status) status.textContent = 'Connexion Push interrompue.'; });
-        push.onError((error) => { if (status) status.textContent = 'Erreur de connexion Push : ' + (error?.message || error); });
+        push.onOpen(() => { if (status) status.textContent = 'Appwrite Push is connected on this device.'; });
+        push.onClose(() => { active = false; if (status) status.textContent = 'Push connection interrupted.'; });
+        push.onError((error) => { if (status) status.textContent = 'Push connection error: ' + (error?.message || error); });
         await push.subscribe((message) => {
           let payload = {};
           try { payload = JSON.parse(message.data || '{}'); } catch { payload = { notification: { body: message.data || '' } }; }
@@ -2576,9 +2576,9 @@
           showPushToast(item.title, item.body);
         });
         active = true;
-        if (status) status.textContent = 'Notifications connectées : les messages envoyés à ce compte apparaîtront ici.';
+        if (status) status.textContent = 'Notifications connected: messages sent to this account will appear here.';
       } catch (error) {
-        if (status) status.textContent = 'Notifications non connectées : ' + (error?.message || error);
+        if (status) status.textContent = 'Notifications not connected: ' + (error?.message || error);
         try { push?.close(); } catch {}
         push = null;
       } finally {
@@ -2592,23 +2592,23 @@
       push = null;
       active = false;
       const status = document.getElementById('push-connection-status');
-      if (status) status.textContent = 'Notifications déconnectées.';
+      if (status) status.textContent = 'Notifications disconnected.';
     }
 
     window.NOVANODPush = { start: startPush, stop: stopPush };
     document.getElementById('btn-enable-push')?.addEventListener('click', startPush);
     window.addEventListener('novanod:authenticated', () => {
       const status = document.getElementById('push-connection-status');
-      if (status && !active) status.textContent = 'Compte connecté. Connexion au service de notifications…';
+      if (status && !active) status.textContent = 'Account connected. Connecting to notifications…';
       startPush().catch(() => {});
     });
     renderPushHistory();
   </script>
 <script>
-window.googleTranslateElementInit=function(){if(window.google&&google.translate)new google.translate.TranslateElement({pageLanguage:"fr",includedLanguages:"fr,en,es,pt,de,it",autoDisplay:false},"google_translate_element");};
+window.googleTranslateElementInit=function(){if(window.google&&google.translate)new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,fr,es,pt,de,it",autoDisplay:false},"google_translate_element");};
 (function(){
-  var lang=localStorage.getItem("novanod_language")||"fr";
-  if(lang!=="fr")document.cookie="googtrans=/fr/"+lang+";path=/;max-age=31536000;SameSite=Lax";
+  var lang=localStorage.getItem("novanod_language")||"en";
+  if(lang!=="en")document.cookie="googtrans=/en/"+lang+";path=/;max-age=31536000;SameSite=Lax";
   var s=document.createElement("script");
   s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
   s.async=true;
