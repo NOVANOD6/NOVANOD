@@ -781,7 +781,7 @@
         <div class="card-main">
           <h2 class="card-title">Collecte des Données</h2>
           <div class="card-body">
-          Lors de la création et de l'utilisation d'un compte, NOVANOD traite les informations nécessaires à son fonctionnement : nom d'utilisateur, adresse e-mail, numéro de téléphone et identifiant de compte. Le service d'authentification traite également les éléments nécessaires à la gestion du mot de passe et des sessions. Aucune connexion par Google, TikTok ou Facebook n'est proposée dans le parcours actuel d'inscription.
+          Lors de l'inscription, NOVANOD traite le nom d'utilisateur, l'adresse e-mail, le numéro de téléphone et l'identifiant technique du compte. Le mot de passe est transmis au service d'authentification Appwrite pour être géré de manière sécurisée ; il n'est pas enregistré en clair dans le code du site. Le site ne propose pas actuellement d'inscription via Google, TikTok ou Facebook.
           </div>
         </div>
       </article>
@@ -791,7 +791,7 @@
         <div class="card-main">
           <h2 class="card-title">Usage des Données</h2>
           <div class="card-body">
-          Les informations sont utilisées pour créer et sécuriser le compte, ouvrir et fermer les sessions, synchroniser les informations du profil, envoyer les e-mails de vérification ou de récupération du mot de passe, gérer les notifications et traiter une demande de réservation de ticket effectuée depuis un compte connecté.
+          Ces informations servent à créer et administrer le compte, authentifier l'utilisateur, gérer les sessions, afficher les coordonnées du profil, assurer la sécurité, envoyer les e-mails nécessaires au compte et traiter une réservation de ticket effectuée depuis une session connectée. Les préférences de langue et la vitesse de lecture sont mémorisées localement pour conserver les réglages choisis.
           </div>
         </div>
       </article>
@@ -811,7 +811,7 @@
         <div class="card-main">
           <h2 class="card-title">Confidentialité Absolue</h2>
           <div class="card-body">
-          NOVANOD n'a pas vocation à vendre ou louer les données personnelles. Certaines données sont toutefois traitées par les prestataires techniques nécessaires au fonctionnement du site, notamment Appwrite Cloud pour les comptes et notifications, ainsi que les services Google utilisés pour les polices et la traduction. Ces prestataires peuvent traiter des informations techniques selon leurs propres conditions et politiques de confidentialité.
+          NOVANOD ne vend ni ne loue les données personnelles. Les données nécessaires au compte et aux fonctions associées sont traitées par Appwrite Cloud, hébergé dans le projet NOVANOD sur le point d'accès européen FRA. Le site charge également des polices depuis Google Fonts et propose des fonctions de traduction faisant appel aux services Google. Ces prestataires peuvent recevoir des données techniques liées aux requêtes du navigateur et appliquent leurs propres conditions et politiques de confidentialité.
           </div>
         </div>
       </article>
@@ -831,7 +831,7 @@
         <div class="card-main">
           <h2 class="card-title">Données enregistrées sur l'appareil</h2>
           <div class="card-body">
-          Certaines préférences et données de confort restent dans le navigateur ou sur l'appareil : langue choisie, photo de profil locale, identifiant technique utilisé pour les notifications et historique local des notifications reçues (limité aux 20 derniers messages). Le site utilise également un cookie de traduction lorsque cette fonction est activée. Ces éléments ne sont pas tous enregistrés dans le compte Appwrite. Tu peux effacer les données locales depuis les réglages de ton navigateur, ce qui peut réinitialiser certaines préférences.
+          Le navigateur conserve certaines informations dans le stockage local : langue choisie (français, anglais, espagnol, portugais, allemand ou italien), photo de profil choisie (traitée et conservée sur cet appareil, sans téléversement au compte), vitesse de lecture, identifiant technique de connexion Appwrite Push et historique local des notifications reçues (maximum 20 éléments). La fonction de traduction peut également utiliser un cookie Google. Ces données locales ne sont pas toutes synchronisées avec le compte. Effacer les données du navigateur peut supprimer ces préférences et l'historique local.
           </div>
         </div>
       </article>
@@ -841,11 +841,21 @@
         <div class="card-main">
           <h2 class="card-title">Notifications et tickets</h2>
           <div class="card-body">
-          Si les notifications sont activées, le site se connecte au service Appwrite Push et conserve un identifiant technique sur l'appareil pour cette connexion. L'historique affiché est conservé localement. Pour une réservation de ticket, le site vérifie la session du compte et transmet la demande au service NOVANOD afin de créer le ticket et d'envoyer la confirmation à l'adresse e-mail associée ou indiquée par le service. Ne partage jamais ton lien de session ou tes identifiants.
+          La page d'accueil peut établir une connexion Appwrite Push sur l'appareil afin de recevoir les messages destinés au compte ou à l'appareil. Un identifiant technique est conservé localement ; les messages reçus et leur date sont affichés dans l'espace de notifications et les 20 derniers au maximum sont gardés dans le navigateur. La disponibilité des notifications dépend de la connexion et de la configuration de l'appareil. Pour réserver un ticket, le site vérifie la session Appwrite puis transmet la demande à la fonction NOVANOD Event Ticket. Le ticket et sa confirmation sont associés aux informations nécessaires à la réservation ; la confirmation est envoyée par e-mail. Le QR code du ticket contient une signature numérique permettant d'en contrôler l'authenticité. La clé secrète de signature n'est pas communiquée au visiteur.
           </div>
         </div>
       </article>
 
+      
+      <article class="card" id="article-8">
+        <p class="card-num"><span class="card-label">Article</span> <span class="card-digit">08</span></p>
+        <div class="card-main">
+          <h2 class="card-title">Durée, contrôle et demandes</h2>
+          <div class="card-body">
+          Les données du compte et des réservations sont conservées dans la mesure nécessaire au fonctionnement du service, à la sécurité, à la gestion des tickets et au respect des obligations applicables. Les données stockées uniquement sur l'appareil peuvent être effacées depuis les réglages du navigateur. Pour demander l'accès, la rectification ou la suppression des données associées au compte, contacte NOVANOD par le canal officiel publié sur ses pages. La déconnexion ne vaut pas suppression du compte. Ne transmets jamais ton mot de passe, ton code de session ou un QR de ticket à une personne non autorisée.
+          </div>
+        </div>
+      </article>
       </div>
     </div>
 
