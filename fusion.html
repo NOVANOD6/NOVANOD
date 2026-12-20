@@ -257,7 +257,7 @@ body.scene-c #scene-c-ui {
   filter: grayscale(0.15);
 }
 
-/* Bouton POP UP NOD'S ROOM — forme SVG fournie, géométrie actuelle conservée */
+/* Bouton POP UP NOD'S ROOM */
 .scene-c-room {
   position: absolute;
   left: 7.14%;
@@ -265,71 +265,54 @@ body.scene-c #scene-c-ui {
   transform: translateY(33.333%);
   z-index: 15;
   width: 50.2857cqw;
-  aspect-ratio: 560 / 238;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  padding: 2.0277cqw 3.6497cqw;
+  background-color: var(--cream-soft);
+  border: 2px solid var(--shadow-dark);
+  border-radius: 8px;
+  box-shadow: 0 3.5px 0 var(--shadow-dark), 0 5px 0 var(--cream-soft);
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   text-align: center;
   font-family: 'Space Grotesk', sans-serif;
   cursor: pointer;
   pointer-events: auto;
   user-select: none;
   touch-action: manipulation;
-  transition: transform .08s cubic-bezier(.22, 1, .36, 1);
+  transition: transform .08s cubic-bezier(.22, 1, .36, 1), box-shadow .08s ease;
 }
-.scene-c-room:hover { filter: brightness(1.02); }
+.scene-c-room:hover {
+  filter: brightness(1.02);
+}
 .scene-c-room:active,
-.scene-c-room.is-pressed { transform: translateY(calc(33.333% + 3.5px)); }
-.scene-c-room .nodsroom-shape-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
+.scene-c-room.is-pressed {
+  transform: translateY(calc(33.333% + 4px));
+  box-shadow: 0 1px 0 var(--shadow-dark), 0 2px 0 var(--cream-soft);
 }
-.scene-c-room .nodsroom-base-layer { transition: transform .08s cubic-bezier(.22, 1, .36, 1); }
-.scene-c-room:active .nodsroom-base-layer,
-.scene-c-room.is-pressed .nodsroom-base-layer { transform: translateY(-8px); }
-.scene-c-room .nodsroom-content {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 92%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding-top: 5.5%;
-}
-.scene-c-room .nodsroom-sub-top {
+.nodsroom-sub-top {
   font-size: 2.2303cqw;
   font-weight: 700;
-  letter-spacing: .04em;
-  line-height: 1.1;
-  color: #46151E;
+  letter-spacing: .09em;
+  line-height: 1.15;
+  color: #24090F;
   text-transform: uppercase;
 }
-.scene-c-room .nodsroom-title-main {
+.nodsroom-title-main {
   font-size: 4.0554cqw;
   font-weight: 700;
   letter-spacing: .01em;
-  line-height: 1.08;
-  color: #E43B46;
+  line-height: 1.15;
+  color: var(--red-main);
   text-transform: uppercase;
-  margin-top: .9cqw;
+  margin: .4054cqw 0;
 }
-.scene-c-room .nodsroom-date-bottom {
+.nodsroom-date-bottom {
   font-size: 2.2303cqw;
   font-weight: 700;
-  letter-spacing: .04em;
-  line-height: 1.1;
-  color: #46151E;
-  margin-top: .5cqw;
+  letter-spacing: .09em;
+  line-height: 1.15;
+  color: #24090F;
 }
 
 /* ================= IFRAME NOD'S ROOM ================= */
@@ -557,17 +540,9 @@ body.scene-c #scene-c-ui {
     </div>
 
     <button type="button" id="nodsroom-trigger" data-action="open-room" class="scene-c-room tactile-btn" aria-label="Open NOD’S ROOM">
-      <svg class="nodsroom-shape-svg" viewBox="0 0 560 238" preserveAspectRatio="none" aria-hidden="true">
-        <g class="nodsroom-base-layer">
-          <path d="M 157 18 A 12 12 0 0 1 169 6 H 391 A 12 12 0 0 1 403 18 V 44 A 12 12 0 0 0 415 56 H 542 A 14 14 0 0 1 556 70 V 222 A 12 12 0 0 1 544 234 H 16 A 12 12 0 0 1 4 222 V 70 A 14 14 0 0 1 18 56 H 145 A 12 12 0 0 0 157 44 Z" fill="#3B121B" stroke="#F5E9B8" stroke-width="5" stroke-linejoin="round"/>
-        </g>
-        <path d="M 157 16 A 12 12 0 0 1 169 4 H 391 A 12 12 0 0 1 403 16 V 42 A 12 12 0 0 0 415 54 H 542 A 14 14 0 0 1 556 68 V 202 A 10 10 0 0 1 546 212 H 14 A 10 10 0 0 1 4 202 V 68 A 14 14 0 0 1 18 54 H 145 A 12 12 0 0 0 157 42 Z" fill="#F8D8DA" stroke="#F5E9B8" stroke-width="5" stroke-linejoin="round"/>
-      </svg>
-      <span class="nodsroom-content">
-        <span class="nodsroom-sub-top">POP UP</span>
-        <span class="nodsroom-title-main">NOD’S ROOM</span>
-        <span class="nodsroom-date-bottom">29/12/26</span>
-      </span>
+      <span class="nodsroom-sub-top">POP UP</span>
+      <span class="nodsroom-title-main">NOD’S ROOM</span>
+      <span class="nodsroom-date-bottom">29/12/26</span>
     </button>
   </div>
 </div>
@@ -636,59 +611,13 @@ body.scene-c #scene-c-ui {
     padding: 12px 16px 18px !important;
     gap: 18px;
   }
-  /* En-tête du panneau NOD'S ROOM : même identité graphique, dimensions et position actuelles */
   .top-badge {
-    position: relative;
-    width: 220px !important;
+    background-color: var(--pink-card);
+    border: 2px solid var(--cream-border);
+    border-radius: 8px;
+    box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream-border);
     min-width: 220px !important;
-    height: 64px;
-    padding: 0 !important;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    isolation: isolate;
-  }
-  .top-badge .nodsroom-panel-shape {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-    z-index: -1;
-  }
-  .top-badge .nodsroom-panel-base { transform: translateY(2px); }
-  .top-badge .panel-pop {
-    margin-top: 7px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .04em;
-    line-height: 1.1;
-    color: #46151E;
-    text-transform: uppercase;
-  }
-  .top-badge h1 {
-    margin-top: 4px !important;
-    font-family: 'Space Grotesk', sans-serif !important;
-    font-size: 19px !important;
-    font-weight: 700 !important;
-    letter-spacing: .01em !important;
-    line-height: 1.08 !important;
-    color: #E43B46 !important;
-    text-transform: uppercase;
-  }
-  .top-badge .panel-date {
-    margin-top: 2px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .04em;
-    line-height: 1.1;
-    color: #46151E;
+    padding: 12px 24px !important;
   }
   .retro-btn-red, .retro-btn-retour {
     border: 2px solid var(--cream-border);
@@ -883,16 +812,9 @@ body.scene-c #scene-c-ui {
 </head>
 <body class=&quot;room-page flex flex-col items-center justify-start min-h-screen px-4&quot;>
   <header class=&quot;w-full flex flex-col items-center mt-2&quot;>
-    <div class=&quot;top-badge text-center&quot;>
-      <svg class=&quot;nodsroom-panel-shape&quot; viewBox=&quot;0 0 560 238&quot; preserveAspectRatio=&quot;none&quot; aria-hidden=&quot;true&quot;>
-        <g class=&quot;nodsroom-panel-base&quot;>
-          <path d=&quot;M 157 18 A 12 12 0 0 1 169 6 H 391 A 12 12 0 0 1 403 18 V 44 A 12 12 0 0 0 415 56 H 542 A 14 14 0 0 1 556 70 V 222 A 12 12 0 0 1 544 234 H 16 A 12 12 0 0 1 4 222 V 70 A 14 14 0 0 1 18 56 H 145 A 12 12 0 0 0 157 44 Z&quot; fill=&quot;#3B121B&quot; stroke=&quot;#F5E9B8&quot; stroke-width=&quot;5&quot; stroke-linejoin=&quot;round&quot;/>
-        </g>
-        <path d=&quot;M 157 16 A 12 12 0 0 1 169 4 H 391 A 12 12 0 0 1 403 16 V 42 A 12 12 0 0 0 415 54 H 542 A 14 14 0 0 1 556 68 V 202 A 10 10 0 0 1 546 212 H 14 A 10 10 0 0 1 4 202 V 68 A 14 14 0 0 1 18 54 H 145 A 12 12 0 0 0 157 42 Z&quot; fill=&quot;#F8D8DA&quot; stroke=&quot;#F5E9B8&quot; stroke-width=&quot;5&quot; stroke-linejoin=&quot;round&quot;/>
-      </svg>
-      <span class=&quot;panel-pop&quot;>POP UP</span>
-      <h1>NOD’S ROOM</h1>
-      <span class=&quot;panel-date&quot;>29/12/26</span>
+    <div class=&quot;top-badge flex flex-col items-center justify-center text-center&quot;>
+      <span class=&quot;text-[10px] font-bold tracking-[0.14em] text-[#1E0A0C] uppercase leading-none&quot;>POP UP</span>
+      <h1 class=&quot;text-[21px] font-bold tracking-tight text-[#E43B46] uppercase leading-tight mt-0.5&quot;>NOD’S ROOM</h1>
     </div>
   </header>
 
@@ -1053,17 +975,13 @@ body.scene-c #scene-c-ui {
   applyImageEdgeColor(lorePage);
   applyImageEdgeColor(reservePage);
 
-  // Zone de clic invisible de la Scène D : recalée sur le rendu réel de la vidéo.
-  // Les proportions de la zone restent celles du personnage ciblé dans l'image source.
-  const zone = { left: 0.102, top: 0.6005, width: 0.287, height: 0.0578 };
+  // Placement Hotspot Scène D
+  const zone = { left: 0.775, top: 0.475, width: 0.21, height: 0.28 };
   function placeHotspot() {
     if (isSceneC || !video.videoWidth || !video.videoHeight) return;
     const w = document.documentElement.clientWidth;
     const h = document.documentElement.clientHeight;
-    const fit = getComputedStyle(video).objectFit;
-    const scale = fit === 'cover'
-      ? Math.max(w / video.videoWidth, h / video.videoHeight)
-      : Math.min(w / video.videoWidth, h / video.videoHeight);
+    const scale = Math.min(w / video.videoWidth, h / video.videoHeight);
     const renderedW = video.videoWidth * scale;
     const renderedH = video.videoHeight * scale;
     const offsetX = (w - renderedW) / 2;
@@ -1072,7 +990,6 @@ body.scene-c #scene-c-ui {
     hotspot.style.top = (offsetY + renderedH * zone.top) + 'px';
     hotspot.style.width = (renderedW * zone.width) + 'px';
     hotspot.style.height = (renderedH * zone.height) + 'px';
-    hotspot.hidden = false;
   }
 
   // Placement UI Scène C calé exactement sur le rendu vidéo
@@ -1097,14 +1014,7 @@ body.scene-c #scene-c-ui {
     placeHotspot();
     placeSceneCUI();
   });
-  video.addEventListener('loadeddata', () => {
-    syncVideoBackground();
-    placeHotspot();
-    placeSceneCUI();
-  });
-  video.addEventListener('canplay', placeHotspot);
-  // Couvre aussi le cas où les métadonnées sont déjà en cache au démarrage.
-  if (video.videoWidth && video.videoHeight) requestAnimationFrame(placeHotspot);
+  video.addEventListener('loadeddata', syncVideoBackground);
   window.addEventListener('resize', () => { placeHotspot(); placeSceneCUI(); }, { passive: true });
   window.addEventListener('orientationchange', () => { placeHotspot(); placeSceneCUI(); }, { passive: true });
 
