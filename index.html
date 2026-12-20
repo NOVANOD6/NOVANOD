@@ -1049,7 +1049,7 @@
     }
     .ticket-status {
       width: 100%;
-      flex: 0 0 100%;
+      flex: 0 0 auto;
       margin: 0 0 clamp(2px, 1vh, 8px);
       color: var(--cream);
       text-align: center;
@@ -1094,6 +1094,7 @@
     }
 
     @media (orientation: landscape) {
+      .ticket-status { flex: 0 0 100%; }
       .reserve-image-actions {
         flex-direction: row;
         flex-wrap: wrap;
