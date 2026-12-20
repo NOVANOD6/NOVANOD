@@ -1098,6 +1098,219 @@
       max-height:0 !important;
     }
     html, body { top:0 !important; margin-top:0 !important; }
+
+
+/* NOVANOD — NOD'S ROOM + LORE design */
+/* Bouton POP UP NOD'S ROOM — forme SVG fournie, géométrie actuelle conservée */
+.scene-c-room {
+  position: absolute;
+  left: 7.14%;
+  top: 75.2%;
+  transform: translateY(33.333%);
+  z-index: 15;
+  width: 50.2857cqw;
+  aspect-ratio: 560 / 238;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  font-family: 'Space Grotesk', sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform .08s cubic-bezier(.22, 1, .36, 1);
+}
+.scene-c-room:hover { filter: brightness(1.02); }
+.scene-c-room:active,
+.scene-c-room.is-pressed { transform: translateY(calc(33.333% + 3.5px)); }
+.scene-c-room .nodsroom-shape-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.scene-c-room .nodsroom-base-layer { transition: transform .08s cubic-bezier(.22, 1, .36, 1); }
+.scene-c-room:active .nodsroom-base-layer,
+.scene-c-room.is-pressed .nodsroom-base-layer { transform: translateY(-8px); }
+.scene-c-room .nodsroom-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 92%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 5.5%;
+}
+.scene-c-room .nodsroom-sub-top {
+  font-size: 2.2303cqw;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.1;
+  color: #46151E;
+  text-transform: uppercase;
+}
+.scene-c-room .nodsroom-title-main {
+  font-size: 4.0554cqw;
+  font-weight: 700;
+  letter-spacing: .01em;
+  line-height: 1.08;
+  color: #E43B46;
+  text-transform: uppercase;
+  margin-top: .9cqw;
+}
+.scene-c-room .nodsroom-date-bottom {
+  font-size: 2.2303cqw;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.1;
+  color: #46151E;
+  margin-top: .5cqw;
+}
+
+
+
+#lore-image-page.lore-page {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: max(22px, env(safe-area-inset-top)) 20px max(30px, env(safe-area-inset-bottom));
+  background: #230B10;
+  color: #F9F4E8;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-overflow-scrolling: touch;
+}
+#lore-image-page .lore-wrapper {
+  width: 100%;
+  max-width: 390px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+}
+#lore-image-page .lore-card {
+  width: 100%;
+  padding: 28px 22px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #230B10;
+  border: 2px solid #F5E9B8;
+  border-radius: 14px;
+  box-shadow: 0 7px 0 #E43346;
+}
+#lore-image-page .lore-badge {
+  width: 100%;
+  max-width: 270px;
+  margin-bottom: 26px;
+  padding: 12px 18px;
+  background: #E43346;
+  border: 2px solid #F5E9B8;
+  border-radius: 9px;
+  box-shadow: 0 4px 0 #140508, 0 6px 0 #F5E9B8;
+  color: #F9F4E8;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  user-select: none;
+}
+#lore-image-page .lore-text {
+  color: #F9F4E8;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: -.01em;
+}
+#lore-image-page .lore-text strong { color: #fff; font-weight: 800; }
+#lore-image-page .lore-symbol {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 3px;
+  transform: translateY(-1px);
+}
+#lore-image-page .btn-retour {
+  width: 100%;
+  max-width: 230px;
+  min-height: 54px;
+  padding: 10px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #F5E9B8;
+  border-radius: 12px;
+  background: #36121A;
+  box-shadow: 0 5px 0 #140508, 0 7px 0 #F5E9B8;
+  color: #F9F4E8;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .08s cubic-bezier(.22,1,.36,1), box-shadow .08s ease;
+}
+#lore-image-page .btn-retour:active,
+#lore-image-page .btn-retour.is-pressed {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 #140508, 0 2px 0 #F5E9B8;
+}
+/* Téléphone portrait : carte compacte, texte lisible et retour visible. */
+@media (max-width: 600px) and (orientation: portrait) {
+  #lore-image-page.lore-page { padding: max(18px,env(safe-area-inset-top)) 16px max(26px,env(safe-area-inset-bottom)); }
+  #lore-image-page .lore-wrapper { max-width: 390px; gap: clamp(24px,6vh,44px); }
+  #lore-image-page .lore-card { padding: clamp(22px,5vh,28px) 18px clamp(25px,6vh,34px); }
+  #lore-image-page .lore-text { font-size: clamp(15px,4.2vw,18px); }
+}
+/* Téléphone et tablette en paysage : mise en page horizontale plus courte. */
+@media (orientation: landscape) and (max-height: 600px) {
+  #lore-image-page.lore-page { padding: 12px max(20px,env(safe-area-inset-left)) 16px; }
+  #lore-image-page .lore-wrapper { max-width: min(760px,94vw); gap: 16px; }
+  #lore-image-page .lore-card { padding: 16px 24px 19px; }
+  #lore-image-page .lore-badge { max-width: 270px; margin-bottom: 12px; padding: 8px 14px; font-size: 13px; }
+  #lore-image-page .lore-text { max-width: 680px; font-size: clamp(13px,2.2vh,16px); line-height: 1.4; }
+  #lore-image-page .btn-retour { max-width: 190px; min-height: 42px; font-size: 13px; }
+}
+/* Tablettes portrait et écrans moyens. */
+@media (min-width: 601px) and (max-width: 1024px) and (orientation: portrait) {
+  #lore-image-page .lore-wrapper { max-width: 520px; gap: 40px; }
+  #lore-image-page .lore-card { padding: 38px 36px 42px; }
+  #lore-image-page .lore-text { font-size: 21px; }
+  #lore-image-page .btn-retour { max-width: 250px; min-height: 58px; }
+}
+/* Tablettes paysage et PC. */
+@media (min-width: 1025px), (min-width: 601px) and (orientation: landscape) and (min-height: 601px) {
+  #lore-image-page.lore-page { padding: 36px; }
+  #lore-image-page .lore-wrapper { max-width: 560px; gap: 42px; }
+  #lore-image-page .lore-card { padding: 42px 46px 48px; }
+  #lore-image-page .lore-text { font-size: 22px; line-height: 1.55; }
+  #lore-image-page .btn-retour { max-width: 230px; min-height: 56px; }
+}
+@media (max-height: 420px) {
+  #lore-image-page.lore-page { align-items: flex-start; }
+}
+
+
 </style>
 </head>
 <body>
@@ -1365,17 +1578,39 @@
         </div>
 
         <button type="button" id="nodsroom-trigger" data-action="open-room" class="scene-c-room tactile-btn" aria-label="Open NOD’S ROOM">
-          <span class="nodsroom-sub-top">POP UP</span>
-          <span class="nodsroom-title-main">NOD’S ROOM</span>
-          <span class="nodsroom-date-bottom">29/12/26</span>
-        </button>
+      <svg class="nodsroom-shape-svg" viewBox="0 0 560 238" preserveAspectRatio="none" aria-hidden="true">
+        <g class="nodsroom-base-layer">
+          <path d="M 157 18 A 12 12 0 0 1 169 6 H 391 A 12 12 0 0 1 403 18 V 44 A 12 12 0 0 0 415 56 H 542 A 14 14 0 0 1 556 70 V 222 A 12 12 0 0 1 544 234 H 16 A 12 12 0 0 1 4 222 V 70 A 14 14 0 0 1 18 56 H 145 A 12 12 0 0 0 157 44 Z" fill="#3B121B" stroke="#F5E9B8" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+        <path d="M 157 16 A 12 12 0 0 1 169 4 H 391 A 12 12 0 0 1 403 16 V 42 A 12 12 0 0 0 415 54 H 542 A 14 14 0 0 1 556 68 V 202 A 10 10 0 0 1 546 212 H 14 A 10 10 0 0 1 4 202 V 68 A 14 14 0 0 1 18 54 H 145 A 12 12 0 0 0 157 42 Z" fill="#F8D8DA" stroke="#F5E9B8" stroke-width="5" stroke-linejoin="round"/>
+      </svg>
+      <span class="nodsroom-content">
+        <span class="nodsroom-sub-top">POP UP</span>
+        <span class="nodsroom-title-main">NOD’S ROOM</span>
+        <span class="nodsroom-date-bottom">29/12/26</span>
+      </span>
+    </button>
       </div>
     </div>
 
-    <div id="lore-image-page" class="image-page" aria-label="Lore The Story">
-      <img src="https://novanod6.github.io/NOVANOD/imep.png" alt="Lore — The Story">
-      <button type="button" data-action="close-image" class="lore-return-control tactile-btn" aria-label="Fermer LORE">RETOUR</button>
-    </div>
+    <div id="lore-image-page" class="image-page lore-page" aria-label="Lore The Story">
+  <main class="lore-wrapper">
+    <section class="lore-card" aria-label="Lore The Story">
+      <div class="lore-badge">LORE (THE STORY)</div>
+      <p class="lore-text">
+        <strong>NOVANOD</strong> is a utopian brand from <strong>Benin</strong> born around an <strong>animated universe</strong>, the District. Each numbered archive brings <strong>limited pieces from the episodes</strong> into your world. Step inside and explore the narrative
+        <span class="lore-symbol" aria-hidden="true">
+          <svg width="20" height="22" viewBox="0 0 22 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.5 3.5L7.8 14.5H10.5L7.2 3.5H3.5Z" fill="#E43346" stroke="#F5E9B8" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M18.5 3.5L14.2 14.5H11.5L14.8 3.5H18.5Z" fill="#E43346" stroke="#F5E9B8" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="11" cy="19.3" r="2.7" fill="#E43346" stroke="#F5E9B8" stroke-width="1.6"/>
+          </svg>
+        </span>
+      </p>
+    </section>
+    <button type="button" data-action="close-image" class="btn-retour tactile-btn" aria-label="Fermer LORE">RETOUR</button>
+  </main>
+</div>
 
     <div id="reserve-image-page" class="image-page" aria-label="Réservation">
       <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Réservation">
@@ -1424,14 +1659,63 @@
     overflow-x: hidden;
     user-select: none;
   }
-  body.room-page { padding: 12px 16px 18px !important; gap: 18px; }
+  body.room-page {
+    padding: 12px 16px 18px !important;
+    gap: 18px;
+  }
+  /* En-tête du panneau NOD'S ROOM : même identité graphique, dimensions et position actuelles */
   .top-badge {
-    background-color: var(--pink-card);
-    border: 2px solid var(--cream-border);
-    border-radius: 8px;
-    box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream-border);
+    position: relative;
+    width: 220px !important;
     min-width: 220px !important;
-    padding: 12px 24px !important;
+    height: 64px;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    isolation: isolate;
+  }
+  .top-badge .nodsroom-panel-shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .top-badge .nodsroom-panel-base { transform: translateY(2px); }
+  .top-badge .panel-pop {
+    margin-top: 7px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.1;
+    color: #46151E;
+    text-transform: uppercase;
+  }
+  .top-badge h1 {
+    margin-top: 4px !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    letter-spacing: .01em !important;
+    line-height: 1.08 !important;
+    color: #E43B46 !important;
+    text-transform: uppercase;
+  }
+  .top-badge .panel-date {
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.1;
+    color: #46151E;
   }
   .retro-btn-red, .retro-btn-retour {
     border: 2px solid var(--cream-border);
@@ -1449,36 +1733,193 @@
     transform: translateY(4.5px);
     box-shadow: 0 1px 0 var(--shadow-dark), 0 2.5px 0 var(--cream-border);
   }
-  .is-disabled-feature { opacity: 0.52; cursor: pointer; filter: grayscale(0.15); }
-  .room-main { margin-top: clamp(20px, 4vh, 40px) !important; margin-bottom: auto !important; padding: 10px 0 !important; gap: 20px !important; }
+  .is-disabled-feature {
+    opacity: 0.52;
+    cursor: pointer;
+    filter: grayscale(0.15);
+  }
+  .room-main {
+    margin-top: clamp(20px, 4vh, 40px) !important;
+    margin-bottom: auto !important;
+    padding: 10px 0 !important;
+    gap: 20px !important;
+  }
   .copy-en {
-    font-family: 'Archivo', sans-serif; color: var(--cream-border); font-size: clamp(19px, 2.8vw, 22px) !important; line-height: 1.5 !important; max-width: 390px !important; }
-  .room-actions { gap: 18px !important; padding-top: 6px !important; transform: translateY(clamp(14px, 2.8vh, 30px)); }
+    font-family: 'Archivo', sans-serif;
+    color: var(--cream-border);
+    font-size: clamp(22px, 3.2vw, 26px) !important;
+    line-height: 1.45 !important;
+    max-width: 390px !important;
+  }
+  .room-actions { gap: 18px !important; padding-top: clamp(14px, 2.5vh, 24px) !important; }
   .room-actions > div { width: 100%; gap: 12px !important; }
   .room-actions > div > .room-action-btn {
-    flex: 1 1 0; width: 50%; min-width: 0; height: 58px; min-height: 58px; max-height: 58px;
-    padding: 14px 10px !important; font-size: clamp(11px, 1.7vw, 14px) !important;
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    line-height: 1.2;
+    flex: 1 1 0;
+    width: 50%;
+    min-width: 0;
+    min-height: 58px;
+    padding: 14px 10px !important;
+    font-size: clamp(11px, 1.7vw, 14px) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
   }
   .room-actions > .retro-btn-retour.room-action-btn {
-    width: 100%; min-height: 58px; display: flex; align-items: center; justify-content: center;
+    width: 100%;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  /* Masquer l'interface Google Translate dans l'iframe également. */
-  #google_translate_element, .goog-te-gadget, .goog-te-gadget-simple,
-  .goog-te-menu-frame, .goog-te-balloon-frame, .goog-te-spinner-pos,
-  iframe.goog-te-banner-frame, .goog-te-banner-frame {
-    display:none !important; visibility:hidden !important;
-  }
-  html, body { top:0 !important; margin-top:0 !important; }
+/* ================= LORE STORY — RESPONSIVE ================= */
+#lore-image-page.lore-page {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: max(22px, env(safe-area-inset-top)) 20px max(30px, env(safe-area-inset-bottom));
+  background: #230B10;
+  color: #F9F4E8;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-overflow-scrolling: touch;
+}
+#lore-image-page .lore-wrapper {
+  width: 100%;
+  max-width: 390px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+}
+#lore-image-page .lore-card {
+  width: 100%;
+  padding: 28px 22px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #230B10;
+  border: 2px solid #F5E9B8;
+  border-radius: 14px;
+  box-shadow: 0 7px 0 #E43346;
+}
+#lore-image-page .lore-badge {
+  width: 100%;
+  max-width: 270px;
+  margin-bottom: 26px;
+  padding: 12px 18px;
+  background: #E43346;
+  border: 2px solid #F5E9B8;
+  border-radius: 9px;
+  box-shadow: 0 4px 0 #140508, 0 6px 0 #F5E9B8;
+  color: #F9F4E8;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  user-select: none;
+}
+#lore-image-page .lore-text {
+  color: #F9F4E8;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: -.01em;
+}
+#lore-image-page .lore-text strong { color: #fff; font-weight: 800; }
+#lore-image-page .lore-symbol {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-left: 3px;
+  transform: translateY(-1px);
+}
+#lore-image-page .btn-retour {
+  width: 100%;
+  max-width: 230px;
+  min-height: 54px;
+  padding: 10px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #F5E9B8;
+  border-radius: 12px;
+  background: #36121A;
+  box-shadow: 0 5px 0 #140508, 0 7px 0 #F5E9B8;
+  color: #F9F4E8;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .08s cubic-bezier(.22,1,.36,1), box-shadow .08s ease;
+}
+#lore-image-page .btn-retour:active,
+#lore-image-page .btn-retour.is-pressed {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 #140508, 0 2px 0 #F5E9B8;
+}
+/* Téléphone portrait : carte compacte, texte lisible et retour visible. */
+@media (max-width: 600px) and (orientation: portrait) {
+  #lore-image-page.lore-page { padding: max(18px,env(safe-area-inset-top)) 16px max(26px,env(safe-area-inset-bottom)); }
+  #lore-image-page .lore-wrapper { max-width: 390px; gap: clamp(24px,6vh,44px); }
+  #lore-image-page .lore-card { padding: clamp(22px,5vh,28px) 18px clamp(25px,6vh,34px); }
+  #lore-image-page .lore-text { font-size: clamp(15px,4.2vw,18px); }
+}
+/* Téléphone et tablette en paysage : mise en page horizontale plus courte. */
+@media (orientation: landscape) and (max-height: 600px) {
+  #lore-image-page.lore-page { padding: 12px max(20px,env(safe-area-inset-left)) 16px; }
+  #lore-image-page .lore-wrapper { max-width: min(760px,94vw); gap: 16px; }
+  #lore-image-page .lore-card { padding: 16px 24px 19px; }
+  #lore-image-page .lore-badge { max-width: 270px; margin-bottom: 12px; padding: 8px 14px; font-size: 13px; }
+  #lore-image-page .lore-text { max-width: 680px; font-size: clamp(13px,2.2vh,16px); line-height: 1.4; }
+  #lore-image-page .btn-retour { max-width: 190px; min-height: 42px; font-size: 13px; }
+}
+/* Tablettes portrait et écrans moyens. */
+@media (min-width: 601px) and (max-width: 1024px) and (orientation: portrait) {
+  #lore-image-page .lore-wrapper { max-width: 520px; gap: 40px; }
+  #lore-image-page .lore-card { padding: 38px 36px 42px; }
+  #lore-image-page .lore-text { font-size: 21px; }
+  #lore-image-page .btn-retour { max-width: 250px; min-height: 58px; }
+}
+/* Tablettes paysage et PC. */
+@media (min-width: 1025px), (min-width: 601px) and (orientation: landscape) and (min-height: 601px) {
+  #lore-image-page.lore-page { padding: 36px; }
+  #lore-image-page .lore-wrapper { max-width: 560px; gap: 42px; }
+  #lore-image-page .lore-card { padding: 42px 46px 48px; }
+  #lore-image-page .lore-text { font-size: 22px; line-height: 1.55; }
+  #lore-image-page .btn-retour { max-width: 230px; min-height: 56px; }
+}
+@media (max-height: 420px) {
+  #lore-image-page.lore-page { align-items: flex-start; }
+}
+
 </style>
 </head>
 <body class=&quot;room-page flex flex-col items-center justify-start min-h-screen px-4&quot;>
   <header class=&quot;w-full flex flex-col items-center mt-2&quot;>
-    <div class=&quot;top-badge flex flex-col items-center justify-center text-center&quot;>
-      <span class=&quot;text-[10px] font-bold tracking-[0.14em] text-[#1E0A0C] uppercase leading-none&quot;>POP UP</span>
-      <h1 class=&quot;text-[21px] font-bold tracking-tight text-[#E43B46] uppercase leading-tight mt-0.5&quot;>NOD’S ROOM</h1>
+    <div class=&quot;top-badge text-center&quot;>
+      <svg class=&quot;nodsroom-panel-shape&quot; viewBox=&quot;0 0 560 238&quot; preserveAspectRatio=&quot;none&quot; aria-hidden=&quot;true&quot;>
+        <g class=&quot;nodsroom-panel-base&quot;>
+          <path d=&quot;M 157 18 A 12 12 0 0 1 169 6 H 391 A 12 12 0 0 1 403 18 V 44 A 12 12 0 0 0 415 56 H 542 A 14 14 0 0 1 556 70 V 222 A 12 12 0 0 1 544 234 H 16 A 12 12 0 0 1 4 222 V 70 A 14 14 0 0 1 18 56 H 145 A 12 12 0 0 0 157 44 Z&quot; fill=&quot;#3B121B&quot; stroke=&quot;#F5E9B8&quot; stroke-width=&quot;5&quot; stroke-linejoin=&quot;round&quot;/>
+        </g>
+        <path d=&quot;M 157 16 A 12 12 0 0 1 169 4 H 391 A 12 12 0 0 1 403 16 V 42 A 12 12 0 0 0 415 54 H 542 A 14 14 0 0 1 556 68 V 202 A 10 10 0 0 1 546 212 H 14 A 10 10 0 0 1 4 202 V 68 A 14 14 0 0 1 18 54 H 145 A 12 12 0 0 0 157 42 Z&quot; fill=&quot;#F8D8DA&quot; stroke=&quot;#F5E9B8&quot; stroke-width=&quot;5&quot; stroke-linejoin=&quot;round&quot;/>
+      </svg>
+      <span class=&quot;panel-pop&quot;>POP UP</span>
+      <h1>NOD’S ROOM</h1>
+      <span class=&quot;panel-date&quot;>29/12/26</span>
     </div>
   </header>
 
@@ -1516,8 +1957,6 @@
       });
     });
   </script>
-<div id=&quot;google_translate_element&quot; style=&quot;display:none&quot;></div>
-  <script>window.googleTranslateElementInit=function(){if(window.google&&google.translate)new google.translate.TranslateElement({pageLanguage:'fr',includedLanguages:'fr,en,es,pt,de,it',autoDisplay:false},'google_translate_element');};var tr=document.createElement('script');tr.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';tr.async=true;document.head.appendChild(tr);</script>
 </body>
 </html>"></iframe>
   </div>
