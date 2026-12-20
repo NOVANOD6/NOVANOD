@@ -1557,7 +1557,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
             <option value="nova_security">nova_security — Alertes de sécurité</option>
             <option value="nova_clients">nova_clients — Notifications clients</option>
           </select>
-          <div id="message-topic-note" class="admin-note">E-mail : sélectionne les comptes cochés ci-dessus. Les Topics Appwrite sont réservés aux notifications Push et SMS.</div>
+          <div id="message-topic-note" class="admin-note">E-mail : sélectionne les comptes cochés ci-dessus. Les Topics Appwrite sont disponibles pour les SMS ; l’e-mail utilise les comptes cochés.</div>
           <div id="message-email-compose">
             <label class="form-label" for="message-subject">Subject — Objet de l’e-mail *</label>
             <input id="message-subject" class="input-field" placeholder="Objet de l’e-mail">
@@ -1565,7 +1565,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
             <textarea id="message-content" class="input-field" placeholder="Texte ou HTML de l’e-mail"></textarea>
             <label class="hint" style="display:flex;align-items:center;gap:8px"><input id="message-html-mode" type="checkbox"> HTML — cocher uniquement si Content contient du HTML</label>
           </div>
-<div id="message-sms-compose" hidden>
+          <div id="message-sms-compose" hidden>
             <label class="form-label" for="message-content-sms">Content — Contenu SMS *</label>
             <textarea id="message-content-sms" class="input-field" maxlength="1600" placeholder="Texte du SMS"></textarea>
           </div>
