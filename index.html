@@ -1047,10 +1047,29 @@
       gap: clamp(10px, 2vh, 18px);
       pointer-events: auto;
     }
+    .ticket-status {
+      width: 100%;
+      flex: 0 0 100%;
+      margin: 0 0 clamp(2px, 1vh, 8px);
+      color: var(--cream);
+      text-align: center;
+      text-shadow: 0 2px 4px rgba(30,10,12,.75);
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.35;
+      pointer-events: none;
+    }
+    .ticket-status-inventory { margin: 0; font-size: clamp(10px, 2.5vw, 13px); font-weight: 700; letter-spacing: .04em; }
+    .ticket-status-deadline { margin: 3px 0 0; font-size: clamp(9px, 2.2vw, 11px); font-weight: 600; }
+    .ticket-status-countdown { display: inline-block; margin-left: 4px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+    .ticket-status.is-urgent { color: #FF4658; animation: ticketDeadlineBlink .85s steps(2, start) infinite; }
+    .ticket-status.is-closed { color: #FF4658; animation: none; }
+    @keyframes ticketDeadlineBlink { to { opacity: .35; } }
+
     .reserve-image-actions button {
-      width: auto;
+      width: 100%;
       max-width: 100%;
-      padding: clamp(9px, 1.8vh, 12px) clamp(16px, 4vw, 24px);
+      min-height: clamp(46px, 6vh, 58px);
+      padding: 0 clamp(16px, 4vw, 24px);
       border: 2px solid var(--cream);
       border-radius: 9px;
       color: var(--cream);
@@ -1063,11 +1082,12 @@
       box-shadow: 0 5px 0 var(--shadow-dark), 0 7px 0 var(--cream);
       cursor: pointer;
       touch-action: manipulation;
-      transition: transform .08s cubic-bezier(.22, 1, .36, 1), box-shadow .08s ease;
+      transition: transform .08s cubic-bezier(.22, 1, .36, 1), box-shadow .08s ease, opacity .15s ease;
     }
+    .reserve-image-actions button:disabled { opacity: .55; cursor: not-allowed; }
     .reserve-map-button { background: var(--red-main); }
     .reserve-back-button { background: var(--bg-plum-deep); }
-    .reserve-image-actions button:active,
+    .reserve-image-actions button:active:not(:disabled),
     .reserve-image-actions button.is-pressed {
       transform: translateY(4.5px);
       box-shadow: 0 1px 0 var(--shadow-dark), 0 2.5px 0 var(--cream);
@@ -1076,14 +1096,17 @@
     @media (orientation: landscape) {
       .reserve-image-actions {
         flex-direction: row;
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         justify-content: center;
         bottom: clamp(32px, 8vh, 72px);
         width: min(80vw, 640px);
         gap: clamp(8px, 1.5vw, 18px);
       }
       .reserve-image-actions button {
-        padding: clamp(7px, 1.1vh, 10px) clamp(12px, 1.8vw, 20px);
+        flex: 1 1 0;
+        width: calc(50% - 9px);
+        min-height: clamp(40px, 5vh, 48px);
+        padding: 0 clamp(12px, 1.8vw, 20px);
         font-size: clamp(9px, 1vw, 12px);
         border-width: 1.5px;
         border-radius: 8px;
@@ -1482,6 +1505,10 @@
     <div id="reserve-image-page" class="image-page" aria-label="Reservation">
       <img src="https://novanod6.github.io/NOVANOD/tik.png" alt="Reservation">
       <div class="reserve-image-actions">
+        <div id="ticket-status" class="ticket-status" role="status" aria-live="polite">
+          <p id="ticket-status-inventory" class="ticket-status-inventory">CHECKING TICKETS LEFT…</p>
+          <p class="ticket-status-deadline">RESERVATIONS CLOSE IN <span id="ticket-status-countdown" class="ticket-status-countdown">—</span></p>
+        </div>
         <button type="button" data-action="reserve-ticket" class="reserve-map-button tactile-btn">RESERVE MY TICKET</button>
         <button type="button" data-action="close-image" class="reserve-back-button tactile-btn">BACK</button>
       </div>
@@ -2370,6 +2397,78 @@
       const ticketConfirmationMessage = document.getElementById('ticket-confirmation-message');
       const ticketReserveButton = reservePage.querySelector('[data-action="reserve-ticket"]');
       const ticketReturnButton = document.getElementById('ticket-confirmation-return');
+      const ticketStatus = document.getElementById('ticket-status');
+      const ticketStatusInventory = document.getElementById('ticket-status-inventory');
+      const ticketStatusCountdown = document.getElementById('ticket-status-countdown');
+      const reservationDeadlineMs = Date.parse('2026-12-29T00:00:00+01:00');
+      let ticketReservationClosed = false;
+
+      function updateReservationCountdown() {
+        const remainingMs = reservationDeadlineMs - Date.now();
+        if (remainingMs <= 0) {
+          ticketStatusCountdown.textContent = 'CLOSED';
+          ticketReservationClosed = true;
+          ticketReserveButton.disabled = true;
+          ticketStatus.classList.remove('is-urgent');
+          ticketStatus.classList.add('is-closed');
+          ticketStatusInventory.textContent = 'THE RESERVATION DEADLINE HAS PASSED. TICKET REQUESTS ARE CLOSED.';
+          return;
+        }
+        const totalSeconds = Math.floor(remainingMs / 1000);
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        ticketStatusCountdown.textContent = String(hours).padStart(2, '0') + ':' + String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+        ticketStatus.classList.toggle('is-urgent', remainingMs <= 24 * 60 * 60 * 1000);
+        ticketStatus.classList.remove('is-closed');
+      }
+
+      function applyTicketStatus(data) {
+        if (typeof data.remaining === 'number') {
+          ticketStatusInventory.textContent = data.remaining + ' TICKETS LEFT / ' + data.maximum;
+        }
+        ticketReservationClosed = Boolean(data.closed || data.deadlinePassed || data.remaining <= 0);
+        if (data.deadlinePassed) {
+          ticketStatusInventory.textContent = 'THE RESERVATION DEADLINE HAS PASSED. LATE REQUESTS ARE NO LONGER ACCEPTED.';
+          ticketStatus.classList.add('is-closed');
+        } else if (data.remaining <= 0) {
+          ticketStatusInventory.textContent = 'ALL 100 TICKETS HAVE BEEN CLAIMED. RESERVATIONS ARE CLOSED.';
+          ticketStatus.classList.add('is-closed');
+        }
+        ticketReserveButton.disabled = ticketReservationClosed;
+      }
+
+      async function refreshTicketStatus(jwtToken) {
+        if (!account) return null;
+        const jwt = jwtToken ? { jwt: jwtToken } : await account.createJWT();
+        if (!jwt || !jwt.jwt) return null;
+        const statusResponse = await fetch(APPWRITE_ENDPOINT + '/functions/novanod-event-ticket/executions', {
+          method: 'POST',
+          credentials: 'omit',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Appwrite-Project': APPWRITE_PROJECT_ID,
+            'X-Appwrite-Response-Format': '1.6.0',
+            'X-Appwrite-JWT': jwt.jwt
+          },
+          body: JSON.stringify({ body: '', async: false, path: '/status', method: 'GET' })
+        });
+        const statusText = await statusResponse.text();
+        let statusExecution = {};
+        try { statusExecution = JSON.parse(statusText || '{}'); } catch {}
+        if (!statusResponse.ok) throw new Error(statusExecution.message || 'Unable to check ticket availability.');
+        let statusData = {};
+        try { statusData = JSON.parse(statusExecution.responseBody || '{}'); } catch {}
+        if (Number(statusExecution.responseStatusCode || 0) >= 400 || !statusData.ok) {
+          throw new Error(statusData.message || 'Unable to check ticket availability.');
+        }
+        applyTicketStatus(statusData);
+        return statusData;
+      }
+
+      updateReservationCountdown();
+      setInterval(updateReservationCountdown, 1000);
+      refreshTicketStatus().catch((statusError) => console.warn('[NOVANOD tickets] Availability check failed:', statusError));
 
       async function reserveEventTicket() {
         if (!account || !ticketReserveButton) return;
@@ -2388,6 +2487,12 @@
           const jwt = await account.createJWT();
           if (!jwt || !jwt.jwt) {
             throw new Error('Your session could not be verified. Please log in to your NOVANOD account again.');
+          }
+
+          reservationStage = 'checking ticket availability and reservation deadline';
+          const liveStatus = await refreshTicketStatus(jwt.jwt);
+          if (liveStatus && (liveStatus.closed || liveStatus.deadlinePassed || liveStatus.remaining <= 0)) {
+            throw new Error(liveStatus.message || 'Reservations are closed.');
           }
 
           reservationStage = 'sending the reservation to the Appwrite function';
@@ -2424,6 +2529,7 @@
           if (functionStatus >= 400 || (!result.ok && !result.pending)) {
             throw new Error(result.message || execution.errors || 'The reservation could not be completed. Please try again.');
           }
+          refreshTicketStatus(jwt.jwt).catch((statusError) => console.warn('[NOVANOD tickets] Availability refresh failed:', statusError));
           closeImagePage();
           ticketConfirmationNumber.textContent = result.ticketNumber || '';
           ticketConfirmationNumber.hidden = !result.ticketNumber;
@@ -2436,9 +2542,12 @@
         } catch (err) {
           console.error('[NOVANOD reservation] Failed at step: ' + reservationStage, err);
           const detail = err && err.message ? err.message : 'unknown network error';
-          showToast('Failed during ' + reservationStage + ': ' + detail);
+          if (/deadline|reservation|ticket|100 tickets|closed|dépassé|attribués/i.test(detail)) {
+            refreshTicketStatus().catch(() => {});
+          }
+          showToast(detail);
         } finally {
-          ticketReserveButton.disabled = false;
+          ticketReserveButton.disabled = ticketReservationClosed;
           ticketReserveButton.textContent = originalLabel;
         }
       }
