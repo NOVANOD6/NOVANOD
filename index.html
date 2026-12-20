@@ -1016,7 +1016,10 @@
             <input type="text" id="signup-username" class="input-field" placeholder="username" aria-label="Nom d'utilisateur" required>
           </div>
           <div class="input-group">
-            <input type="email" id="signup-email" class="input-field" placeholder="adresse mail" aria-label="Adresse e-mail" required>
+            <input type="tel" id="signup-phone" class="input-field" placeholder="numéro de téléphone" aria-label="Numéro de téléphone" autocomplete="tel" inputmode="tel" required>
+          </div>
+          <div class="input-group">
+            <input type="email" id="signup-email" class="input-field" placeholder="adresse mail" aria-label="Adresse e-mail" autocomplete="email" required>
           </div>
           <div class="input-group">
             <input type="password" id="signup-password" class="input-field" placeholder="mot de passe (min. 8 car.)" aria-label="Mot de passe" required minlength="8">
@@ -1114,7 +1117,7 @@
         <div class="section-title">FÉLICITATIONS !</div>
         <div class="welcome-text" style="margin-bottom: 18px;">
           <p style="font-size: 14px; color: var(--text-red); font-weight:800; opacity: 1; animation: none;">Bienvenue à NOVANOD !</p>
-          <p style="font-size: 12px; margin-top: 6px; opacity: 1; animation: none;">Nous vous remercions chaleureusement pour votre inscription. Votre compte a été vérifié avec succès.</p>
+          <p style="font-size: 12px; margin-top: 6px; opacity: 1; animation: none;">Nous vous remercions chaleureusement pour votre inscription. Votre compte est prêt à être utilisé.</p>
         </div>
         <button class="btn-3d btn-red" onclick="handleSuccessAccountAccess()">Entrer dans l'univers NOVANOD</button>
       </div>
@@ -1615,12 +1618,6 @@
         }
 
         const user = await account.get();
-        if (user.email && !user.emailVerification) {
-          await account.deleteSession('current').catch(() => {});
-          navigateTo(getInitialScreen());
-          showToast("Veuillez d'abord vérifier votre e-mail via le lien reçu dans votre boîte de réception.");
-          return;
-        }
 
         await syncNovaNodProfile(user);
         displayUserData(user);
@@ -1639,7 +1636,8 @@
     function displayUserData(user) {
       document.getElementById('user-display-name').textContent = user.name || user.email || user.phone || "Utilisateur";
       document.getElementById('user-email-display').textContent = user.email ? `Email: ${user.email}` : "";
-      document.getElementById('user-phone-display').textContent = user.phone ? `Tél: ${user.phone}` : "";
+      const profilePhone = user.phone || user.prefs?.novanodPhone || "";
+      document.getElementById('user-phone-display').textContent = profilePhone ? `Tél: ${profilePhone}` : "";
     }
 
     async function handleSuccessAccountAccess() {
@@ -1664,10 +1662,15 @@
       }
 
       const username = document.getElementById('signup-username').value.trim();
+      const phone = document.getElementById('signup-phone').value.trim();
       const email = document.getElementById('signup-email').value.trim();
       const password = document.getElementById('signup-password').value;
       const passwordConfirm = document.getElementById('signup-password-confirm').value;
 
+      if (!/^[+]?[-().\s\d]{7,20}$/.test(phone) || phone.replace(/\D/g, "").length < 7) {
+        showToast("Veuillez saisir un numéro de téléphone valide.");
+        return;
+      }
       if (password.length < 8) {
         showToast("Le mot de passe doit comporter au moins 8 caractères.");
         return;
@@ -1686,13 +1689,14 @@
         await account.createEmailPasswordSession(email, password);
         const signedUpUser = await account.get();
         await syncNovaNodProfile(signedUpUser, 'buyer', 'email');
-
-        const verificationUrl = REDIRECT_URL + (REDIRECT_URL.includes('?') ? '&' : '?') + 'action=verify';
-        await account.createVerification(verificationUrl);
-        await account.deleteSession('current').catch(() => {});
-
-        document.getElementById('link-sent-message').textContent = `Un lien de confirmation a été envoyé à l'adresse ${email}. Veuillez cliquer sur ce lien dans votre boîte mail pour valider votre compte.`;
-        navigateTo('screen-link-sent');
+        await account.updatePrefs({
+          ...(signedUpUser.prefs || {}),
+          novanodPhone: phone
+        });
+        const readyUser = await account.get();
+        displayUserData(readyUser);
+        window.dispatchEvent(new CustomEvent('novanod:authenticated', { detail: { userId: readyUser.$id } }));
+        navigateTo('screen-welcome-success');
       } catch (error) {
         showToast(getFriendlyErrorMessage(error));
       } finally {
@@ -1752,12 +1756,6 @@
         await account.createEmailPasswordSession(identifier, password);
 
         const user = await account.get();
-        if (user.email && !user.emailVerification) {
-          await account.deleteSession('current').catch(() => {});
-          showToast("Veuillez d'abord vérifier votre e-mail via le lien reçu dans votre boîte de réception.");
-          return;
-        }
-
         await syncNovaNodProfile(user, 'buyer', 'email');
         displayUserData(user);
         window.dispatchEvent(new CustomEvent('novanod:authenticated', { detail: { userId: user.$id } }));
@@ -2031,9 +2029,6 @@
           const currentUser = await account.get();
           if (!currentUser || !currentUser.$id) {
             throw new Error('Connectez-vous à votre compte NOVANOD pour réserver.');
-          }
-          if (!currentUser.emailVerification) {
-            throw new Error('Vérifiez votre adresse e-mail avant de réserver votre ticket.');
           }
 
           reservationStage = 'création du jeton de session (JWT)';
