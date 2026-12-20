@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#E64A38">
+  <meta name="theme-color" content="#FFFBD0">
   <meta name="description" content="Politique de confidentialité NOVANOD : informations sur la collecte, l’utilisation, la sécurité et les droits relatifs aux données personnelles.">
   <title>NOVANOD™ — Politique de Confidentialité</title>
   <link rel="icon" type="image/png" href="logo.png?v=6">
@@ -534,7 +534,179 @@
     }
   
     /* Palette NOVANOD identique à index.html */
-</style>
+
+    /* Identité simplifiée de l'écran inscription / connexion */
+    :root {
+      --burgundy: #3B1420;
+      --burgundy-deep: #3B1420;
+      --coral: #E64A38;
+      --coral-deep: #E64A38;
+      --coral-light: #D94432;
+      --cream: #FFFBD0;
+      --cream-soft: #D94432;
+      --line: rgba(59, 20, 32, 0.18);
+    }
+    html {
+      color-scheme: light;
+      background: #FFFBD0;
+      color: #D94432;
+      scrollbar-color: #E64A38 #FFFBD0;
+    }
+    body {
+      color: #D94432;
+      background: #FFFBD0;
+      background-image: none;
+      line-height: 1.65;
+    }
+    ::selection { background: #E64A38; color: #FFFBD0; }
+    :focus-visible { outline: 3px solid #3B1420; outline-offset: 3px; }
+    .site-header {
+      position: relative;
+      background: #FFFBD0;
+      border-bottom: 2px solid #E64A38;
+      box-shadow: 0 3px 0 rgba(59, 20, 32, .08);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .header-inner { padding-top: 10px; padding-bottom: 10px; gap: 14px; }
+    .brand { gap: 12px; color: #D94432; }
+    .brand-logo, .brand-fallback { width: 42px; height: 42px; }
+    .brand-fallback { background: #E64A38; border: 2px solid #3B1420; color: #FFFBD0; }
+    .brand-motto { color: #D94432; letter-spacing: .16em; }
+    .brand-name { color: #D94432; text-shadow: none; }
+    .doc-nav {
+      padding: 3px;
+      gap: 4px;
+      background: #FFFBD0;
+      border: 1.5px solid #3B1420;
+      border-radius: 14px;
+    }
+    .doc-nav a {
+      padding: 8px 12px;
+      color: #D94432;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+    .doc-nav a:hover { background: #E64A38; color: #fff; }
+    .doc-nav a[aria-current="page"] { background: #3B1420; color: #FFFBD0; }
+    .hero-band { background: #FFFBD0; }
+    .hero-art { display: none; }
+    .hero {
+      padding: clamp(26px, 5vw, 44px) var(--gutter) 20px;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .hero-kicker {
+      margin-bottom: 10px;
+      padding: 4px 11px;
+      color: #D94432;
+      background: rgba(230, 74, 56, .08);
+      border: 1.5px solid #E64A38;
+      border-radius: 10px;
+      font-size: 11px;
+    }
+    .hero-title {
+      margin-bottom: 10px;
+      color: #D94432;
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.08;
+      text-shadow: none;
+    }
+    .hero-lead { color: #3B1420; font-size: 15px; }
+    .hero-meta { color: #D94432; margin-top: 12px; }
+    .hero-meta span::before { background: #E64A38; }
+    .content { padding-top: 8px; }
+    .layout { gap: 26px; }
+    .toc {
+      background: #FFFBD0;
+      border-bottom: 1px solid rgba(59, 20, 32, .16);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .toc a {
+      border: 1.5px solid rgba(59, 20, 32, .22);
+      color: #3B1420;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .toc a[aria-current] {
+      background: #3B1420;
+      border-color: #3B1420;
+      color: #FFFBD0;
+    }
+    .articles { gap: 14px; }
+    .card {
+      padding: clamp(18px, 3vw, 26px);
+      border: 1.5px solid #E64A38;
+      border-radius: 14px;
+      background: #FFFBD0;
+      box-shadow: 0 3px 0 #3B1420;
+    }
+    .card.is-reading { outline: 2px solid #E64A38; outline-offset: 3px; }
+    .card-label { color: #3B1420; }
+    .card-digit { color: #E64A38; font-size: 38px; }
+    .card-title { color: #3B1420; font-size: clamp(20px, 3vw, 24px); }
+    .card-body { color: #3B1420; font-size: 14.5px; }
+    .card-body strong { color: #D94432; }
+    .card-body li { border-color: rgba(59, 20, 32, .16); }
+    .card-body li::before { background: #E64A38; }
+    .card-rule {
+      border-color: #3B1420;
+      background: #E64A38;
+      box-shadow: 0 3px 0 #3B1420;
+    }
+    .card-rule .card-label, .card-rule .card-digit,
+    .card-rule .card-title, .card-rule .card-body,
+    .card-rule .card-body strong { color: #fff; }
+    .chip { background: #FFFBD0; color: #3B1420; }
+    .player { gap: 8px; }
+    .play {
+      border: 1.5px solid #3B1420;
+      background: #3B1420;
+      color: #fff;
+    }
+    .play:hover { background: #4D1A27; }
+    .play-icon { background: #E64A38; }
+    .play-icon::before { border-left-color: #fff; }
+    .stop { border-color: #3B1420; }
+    .stop::before { background: #3B1420; }
+    .speed { border-color: #3B1420; background: #FFFBD0; }
+    .speed button, .speed output { color: #3B1420; }
+    .player.is-docked {
+      background: #FFFBD0;
+      border: 1.5px solid #3B1420;
+      box-shadow: 0 3px 0 #3B1420, 0 10px 24px rgba(59,20,32,.16);
+    }
+    .btn {
+      border: 2px solid #3B1420;
+      border-radius: 12px;
+      color: #fff;
+      box-shadow: 0 3px 0 #1A070D;
+    }
+    .btn-back { background: #3B1420; }
+    .btn-next { background: #E64A38; box-shadow: 0 3px 0 #3B1420; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(2px); box-shadow: none; }
+    .site-footer { color: #D94432; padding-bottom: 24px; }
+    @media (max-width: 640px) {
+      .site-header { position: relative; }
+      .header-inner { gap: 10px; }
+      .doc-nav { border-radius: 12px; }
+      .doc-nav a { padding: 8px 6px; font-size: 11px; }
+      .hero { padding-top: 24px; }
+      .toc { top: 0; }
+      .card { padding: 18px; }
+      .page-nav { margin-top: 28px; }
+      .btn { padding: 11px 12px; }
+    }
+    @media (min-width: 1024px) {
+      .toc a { border-radius: 10px; }
+      .toc a:hover { background: rgba(230,74,56,.10); color: #3B1420; }
+      .toc a[aria-current] { background: #3B1420; color: #FFFBD0; }
+      .card { padding: 26px; grid-template-columns: 82px minmax(0,1fr); gap: 14px; }
+      .card-digit { font-size: 48px; }
+    }
+
+  </style>
 </head>
 <body>
 
@@ -608,12 +780,7 @@
         <div class="card-main">
           <h2 class="card-title">Collecte des Données</h2>
           <div class="card-body">
-          Les informations collectées sont strictement adaptées à votre mode de navigation :
-          <ul>
-            <li><strong>Mode Anonyme / Guest :</strong> Aucune donnée nominative conservée. Identifiant temporaire unique.</li>
-            <li><strong>Réseaux Sociaux :</strong> Récupération sécurisée du nom et e-mail fournis par le fournisseur (Google, TikTok, Facebook).</li>
-            <li><strong>Mode Buyer :</strong> Collecte sécurisée du nom d'utilisateur, de l'adresse e-mail et du numéro de téléphone.</li>
-          </ul>
+          Lors de la création et de l'utilisation d'un compte, NOVANOD traite les informations nécessaires à son fonctionnement : nom d'utilisateur, adresse e-mail, numéro de téléphone et identifiant de compte. Le service d'authentification traite également les éléments nécessaires à la gestion du mot de passe et des sessions. Aucune connexion par Google, TikTok ou Facebook n'est proposée dans le parcours actuel d'inscription.
           </div>
         </div>
       </article>
@@ -623,12 +790,7 @@
         <div class="card-main">
           <h2 class="card-title">Usage des Données</h2>
           <div class="card-body">
-          Vos informations sont exclusivement réservées à :
-          <ul>
-            <li>La création et la sécurisation de votre compte sur Appwrite Cloud.</li>
-            <li>L'envoi des liens de confirmation et de réinitialisation de mot de passe.</li>
-            <li>La gestion des accès et de vos interactions dans l'univers NOVANOD.</li>
-          </ul>
+          Les informations sont utilisées pour créer et sécuriser le compte, ouvrir et fermer les sessions, synchroniser les informations du profil, envoyer les e-mails de vérification ou de récupération du mot de passe, gérer les notifications et traiter une demande de réservation de ticket effectuée depuis un compte connecté.
           </div>
         </div>
       </article>
@@ -638,7 +800,7 @@
         <div class="card-main">
           <h2 class="card-title">Sécurité &amp; Infrastructure</h2>
           <div class="card-body">
-          Toutes les données sensibles et sessions sont chiffrées et hébergées sur l'infrastructure européenne d'Appwrite Cloud (Endpoint FRA). Les mots de passe ne sont jamais sauvegardés en clair.
+          L'authentification et les données de compte sont gérées par Appwrite Cloud, configuré sur son point d'accès européen (région FRA). Le navigateur communique avec ce service pour les opérations de compte et de session. Les mots de passe sont gérés par le service d'authentification et ne sont pas enregistrés en clair dans le code du site. La sécurité dépend également de la protection de ton appareil et de tes identifiants.
           </div>
         </div>
       </article>
@@ -648,7 +810,7 @@
         <div class="card-main">
           <h2 class="card-title">Confidentialité Absolue</h2>
           <div class="card-body">
-          NOVANOD ne vend, ne loue et ne partage aucune de vos données personnelles avec des organismes tiers à des fins commerciales.
+          NOVANOD n'a pas vocation à vendre ou louer les données personnelles. Certaines données sont toutefois traitées par les prestataires techniques nécessaires au fonctionnement du site, notamment Appwrite Cloud pour les comptes et notifications, ainsi que les services Google utilisés pour les polices et la traduction. Ces prestataires peuvent traiter des informations techniques selon leurs propres conditions et politiques de confidentialité.
           </div>
         </div>
       </article>
@@ -658,7 +820,27 @@
         <div class="card-main">
           <h2 class="card-title">Vos Droits (RGPD)</h2>
           <div class="card-body">
-          Vous disposez d'un droit permanent d'accès, de rectification et de suppression de l'ensemble de vos données sur simple déconnexion ou fermeture du compte.
+          Tu peux demander l'accès aux informations associées à ton compte, leur rectification ou leur suppression en utilisant le canal de contact officiel communiqué par NOVANOD. La simple déconnexion ne supprime pas le compte ni les données associées. Certaines informations techniques peuvent être conservées pendant la durée nécessaire à la sécurité, au fonctionnement du service ou au respect d'obligations applicables.
+          </div>
+        </div>
+      </article>
+      
+      <article class="card" id="article-6">
+        <p class="card-num"><span class="card-label">Article</span> <span class="card-digit">06</span></p>
+        <div class="card-main">
+          <h2 class="card-title">Données enregistrées sur l'appareil</h2>
+          <div class="card-body">
+          Certaines préférences et données de confort restent dans le navigateur ou sur l'appareil : langue choisie, photo de profil locale, identifiant technique utilisé pour les notifications et historique local des notifications reçues (limité aux 20 derniers messages). Le site utilise également un cookie de traduction lorsque cette fonction est activée. Ces éléments ne sont pas tous enregistrés dans le compte Appwrite. Tu peux effacer les données locales depuis les réglages de ton navigateur, ce qui peut réinitialiser certaines préférences.
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="article-7">
+        <p class="card-num"><span class="card-label">Article</span> <span class="card-digit">07</span></p>
+        <div class="card-main">
+          <h2 class="card-title">Notifications et tickets</h2>
+          <div class="card-body">
+          Si les notifications sont activées, le site se connecte au service Appwrite Push et conserve un identifiant technique sur l'appareil pour cette connexion. L'historique affiché est conservé localement. Pour une réservation de ticket, le site vérifie la session du compte et transmet la demande au service NOVANOD afin de créer le ticket et d'envoyer la confirmation à l'adresse e-mail associée ou indiquée par le service. Ne partage jamais ton lien de session ou tes identifiants.
           </div>
         </div>
       </article>
