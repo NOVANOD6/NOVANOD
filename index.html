@@ -552,6 +552,18 @@
       }
     }
 
+    #fusion-menu-panel{position:fixed;top:max(58px,calc(env(safe-area-inset-top) + 50px));right:max(12px,env(safe-area-inset-right));z-index:190;width:min(250px,calc(100vw - 24px));padding:9px;border:2px solid var(--cream);border-radius:15px;background:#1E0A0C;box-shadow:0 7px 0 rgba(0,0,0,.45);display:grid;gap:7px}
+    #fusion-menu-panel[hidden],#fusion-notifications-panel[hidden]{display:none!important}
+    #fusion-menu-panel button,#fusion-notifications-panel button{min-height:40px;padding:9px 12px;border:1.5px solid var(--cream);border-radius:10px;background:var(--red-main);color:var(--cream);font:700 12px 'Plus Jakarta Sans',sans-serif;text-align:left}
+    #fusion-menu-toggle{font-size:0}
+    #fusion-logout svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+    #fusion-notifications-panel{position:fixed;top:max(58px,calc(env(safe-area-inset-top) + 50px));right:max(12px,env(safe-area-inset-right));z-index:191;width:min(330px,calc(100vw - 24px));max-height:min(65dvh,520px);overflow:auto;padding:13px;border:2px solid var(--cream);border-radius:16px;background:#FFFBD0;color:#3B1420;box-shadow:0 7px 0 #1E0A0C;font:12px 'Plus Jakarta Sans',sans-serif}
+    .fusion-notifications-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px}
+    #fusion-notifications-panel #fusion-notifications-close{min-height:28px;width:32px;padding:0;text-align:center}
+    #push-notification-list{display:grid;gap:8px;margin-top:10px}
+    #push-notification-list article{padding:10px;border:1px solid rgba(59,20,32,.15);border-radius:10px;background:#fff}
+    #push-notification-list p{margin:4px 0;line-height:1.45}
+    #fusion-menu-panel button:focus-visible,#fusion-notifications-panel button:focus-visible{outline:3px solid #E5594B;outline-offset:2px}
     #fusion-layer.is-active {
       display: block;
     }
@@ -1309,6 +1321,12 @@
         <button class="btn-3d btn-light" style="margin-top: 4px;" onclick="navigateBack()">Back</button>
       </div>
 
+      <div id="screen-verification-pending" class="view-screen">
+        <div class="section-title">VERIFY YOUR EMAIL</div>
+        <p class="welcome-text" style="min-height:0;opacity:1">A verification link has been sent to <strong id="verification-pending-email"></strong>. Open your inbox and confirm your address before logging in.</p>
+        <button class="btn-3d btn-light" onclick="navigateTo('screen-login')">Back to login</button>
+      </div>
+
       <!-- LOGIN SCREEN -->
       <div id="screen-login" class="view-screen">
         <div class="section-title">LOG IN</div>
@@ -1424,9 +1442,20 @@
        SECTION 2 : UNIVERS INTERACTIF FUSION (SCÈNES D & C, NOD'S ROOM, LORE)
        ===================================================================== -->
   <div id="fusion-layer">
-    <button id="fusion-logout" type="button" onclick="openProfilePanel()" aria-label="Language" title="Change language">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+    <button id="fusion-logout" type="button" aria-label="Open menu" title="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
+    <div id="fusion-menu-panel" hidden>
+      <button type="button" id="fusion-menu-notifications">Notifications Push</button>
+      <button type="button" id="fusion-menu-language">Language / Langue</button>
+      <button type="button" id="fusion-menu-signout">Déconnexion</button>
+    </div>
+    <section id="fusion-notifications-panel" hidden aria-label="Notifications Push">
+      <div class="fusion-notifications-head"><strong>Notifications Push</strong><button type="button" id="fusion-notifications-close" aria-label="Fermer">×</button></div>
+      <p id="push-connection-status" role="status">Connexion aux notifications…</p>
+      <button type="button" id="btn-enable-push">Activer les notifications</button>
+      <div id="push-notification-list" aria-live="polite"></div>
+    </section>
     <video id="nod-video" muted loop playsinline preload="metadata">
       <source id="nod-source" src="d.mp4" type="video/mp4">
     </video>
@@ -1895,6 +1924,31 @@
     /* ================= BASCULE VERS L'UNIVERS FUSION ================= */
     let fusionBooted = false;
 
+    const fusionMenuButton=document.getElementById('fusion-logout');
+    const fusionMenuPanel=document.getElementById('fusion-menu-panel');
+    const fusionNotificationsPanel=document.getElementById('fusion-notifications-panel');
+    fusionMenuButton?.addEventListener('click',()=>{
+      if(fusionMenuPanel)fusionMenuPanel.hidden=!fusionMenuPanel.hidden;
+      if(fusionNotificationsPanel)fusionNotificationsPanel.hidden=true;
+    });
+    document.getElementById('fusion-menu-notifications')?.addEventListener('click',()=>{
+      if(fusionMenuPanel)fusionMenuPanel.hidden=true;
+      if(fusionNotificationsPanel)fusionNotificationsPanel.hidden=false;
+      window.NOVANODPush?.start?.();
+    });
+    document.getElementById('fusion-notifications-close')?.addEventListener('click',()=>{if(fusionNotificationsPanel)fusionNotificationsPanel.hidden=true;});
+    document.getElementById('fusion-menu-language')?.addEventListener('click',()=>{
+      if(fusionMenuPanel)fusionMenuPanel.hidden=true;
+      openProfilePanel();
+    });
+    document.getElementById('fusion-menu-signout')?.addEventListener('click',()=>{
+      if(fusionMenuPanel)fusionMenuPanel.hidden=true;
+      handleLogout();
+    });
+    document.addEventListener('click',event=>{
+      if(fusionMenuPanel&&!fusionMenuPanel.hidden&&!event.target.closest('#fusion-menu-panel,#fusion-logout'))fusionMenuPanel.hidden=true;
+    });
+
     function enterFusionUniverse() {
       if (bgVideo) bgVideo.pause();
       authLayer.classList.add('is-hidden');
@@ -1992,8 +2046,10 @@
         const action = urlParams.get('action');
 
         if (secret && userId && action === 'verify') {
-          try { await account.updateVerification(userId, secret); } catch (e) {}
-          navigateTo('screen-welcome-success');
+          await account.updateVerification(userId, secret);
+          window.history.replaceState({}, document.title, window.location.pathname);
+          showToast('Email address verified. You can now log in.');
+          navigateTo('screen-login');
           return;
         }
 
@@ -2083,14 +2139,13 @@
         await account.createEmailPasswordSession(email, password);
         const signedUpUser = await account.get();
         await syncNovaNodProfile(signedUpUser, 'buyer', 'email');
-        await account.updatePrefs({
-          ...(signedUpUser.prefs || {}),
-          novanodPhone: phone
-        });
-        const readyUser = await account.get();
-        displayUserData(readyUser);
-        window.dispatchEvent(new CustomEvent('novanod:authenticated', { detail: { userId: readyUser.$id } }));
-        navigateTo('screen-welcome-success');
+        await account.updatePrefs({ ...(signedUpUser.prefs || {}), novanodPhone: phone });
+        await account.createVerification(window.location.origin + window.location.pathname + '?action=verify');
+        await account.deleteSession('current').catch(()=>{});
+        const pendingEmail=document.getElementById('signup-email').value.trim();
+        const pendingMessage=document.getElementById('verification-pending-email');
+        if(pendingMessage)pendingMessage.textContent=pendingEmail;
+        navigateTo('screen-verification-pending');
       } catch (error) {
         showToast(getFriendlyErrorMessage(error));
       } finally {
