@@ -2547,7 +2547,17 @@
       setInterval(() => refreshTicketStatus().catch((statusError) => console.warn('[NOVANOD tickets] Availability refresh failed:', statusError)), 15000);
 
       let reservationDeliveryLocked = false;
+      let reservationAccountId = null;
       const deliveryChoice = document.getElementById('ticket-delivery-choice');
+      // Réinitialiser le verrou lorsqu'un autre compte ouvre une session.
+      window.addEventListener('novanod:authenticated', (event) => {
+        const nextUserId = event.detail?.userId;
+        if (!nextUserId || (reservationAccountId && nextUserId === reservationAccountId)) return;
+        reservationDeliveryLocked = false;
+        reservationAccountId = nextUserId;
+        deliveryChoice?.querySelectorAll('[data-delivery-channel]').forEach((option) => { option.disabled = false; });
+        if (ticketReserveButton) ticketReserveButton.disabled = ticketReservationClosed;
+      });
       const deliveryCancel = document.getElementById('ticket-delivery-cancel');
       function openDeliveryChoice() {
         if (reservationDeliveryLocked || ticketReservationClosed) return;
@@ -2573,6 +2583,7 @@
           if (!currentUser || !currentUser.$id) {
             throw new Error('Log in to your NOVANOD account to reserve a ticket.');
           }
+          reservationAccountId = currentUser.$id;
 
           reservationStage = 'session token creation (JWT)';
           const jwt = await account.createJWT();
@@ -2673,6 +2684,8 @@
           const channel = button.dataset.deliveryChannel;
           deliveryChoice.querySelectorAll('[data-delivery-channel]').forEach((option) => { option.disabled = true; });
           closeDeliveryChoice();
+          // Un clic explicite sur le choix « notification » autorise le son sur mobile.
+          if (channel === 'notification') window.NOVANODPush?.unlockSound?.();
           reserveEventTicket(channel);
         });
       });
