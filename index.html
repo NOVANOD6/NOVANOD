@@ -1919,6 +1919,7 @@
     document.getElementById('fusion-menu-notifications')?.addEventListener('click',()=>{
       if(fusionMenuPanel)fusionMenuPanel.hidden=true;
       if(fusionNotificationsPanel)fusionNotificationsPanel.hidden=false;
+      window.NOVANODPush?.markAllRead?.();
       window.NOVANODPush?.start?.();
     });
     document.getElementById('fusion-notifications-close')?.addEventListener('click',()=>{if(fusionNotificationsPanel)fusionNotificationsPanel.hidden=true;});
