@@ -2624,10 +2624,12 @@
           if (/deadline|reservation|ticket|100 tickets|closed|dépassé|attribués/i.test(detail)) {
             refreshTicketStatus().catch(() => {});
           }
+          // En cas d'échec avant confirmation, autoriser une nouvelle tentative.
+          reservationDeliveryLocked = false;
+          deliveryChoice?.querySelectorAll('[data-delivery-channel]').forEach((option) => { option.disabled = false; });
           showToast(detail);
         } finally {
           ticketReserveButton.disabled = ticketReservationClosed;
-          reservationDeliveryLocked = true;
           ticketReserveButton.textContent = originalLabel;
         }
       }
