@@ -1220,19 +1220,6 @@
     #novanod-profile-photo, #novanod-profile-photo-placeholder { display:block; }
     #novanod-profile-photo[hidden], #novanod-profile-photo-placeholder[hidden] { display:none !important; }
 
-    /* Google Translate injecte parfois une barre fixe au-dessus de la page.
-       Masquer uniquement son interface flottante, sans masquer le contenu traduit. */
-    body > .skiptranslate,
-    body > iframe.goog-te-banner-frame,
-    iframe.goog-te-banner-frame,
-    .goog-te-banner-frame,
-    #goog-gt-tt, .goog-tooltip, .goog-text-highlight {
-      display:none !important;
-      visibility:hidden !important;
-      height:0 !important;
-      max-height:0 !important;
-    }
-    html, body { top:0 !important; margin-top:0 !important; }
 </style>
 </head>
 <body>
@@ -1630,13 +1617,6 @@
     width: 100%; min-height: 58px; display: flex; align-items: center; justify-content: center;
   }
 
-  /* Masquer l'interface Google Translate dans l'iframe également. */
-  #google_translate_element, .goog-te-gadget, .goog-te-gadget-simple,
-  .goog-te-menu-frame, .goog-te-balloon-frame, .goog-te-spinner-pos,
-  iframe.goog-te-banner-frame, .goog-te-banner-frame {
-    display:none !important; visibility:hidden !important;
-  }
-  html, body { top:0 !important; margin-top:0 !important; }
 </style>
 </head>
 <body class=&quot;room-page flex flex-col items-center justify-start min-h-screen px-4&quot;>
