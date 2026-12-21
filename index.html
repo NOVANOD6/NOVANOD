@@ -2906,10 +2906,13 @@
     }
 
     async function stopPush() {
-      if (!push) return;
-      try { await push.close(); } catch {}
+      const previousPush = push;
       push = null;
       active = false;
+      activeUserId = null;
+      if (previousPush) {
+        try { await previousPush.close(); } catch {}
+      }
       const status = document.getElementById('push-connection-status');
       if (status) status.textContent = 'Notifications disconnected.';
     }
@@ -2923,8 +2926,17 @@
         storePushHistory(history);
         renderPushHistory();
       },
-      addTicketNotification(item) {
-        if (!activeUserId || item.recipientUserId !== activeUserId) return;
+      async addTicketNotification(item) {
+        // Vérifier l'identité Appwrite au moment exact de l'ajout, pas seulement
+        // l'identité mémorisée lors de l'ouverture du canal Push.
+        let signedInUser;
+        try { signedInUser = await pushAccount.get(); } catch { return; }
+        if (!signedInUser?.$id || signedInUser.$id !== item.recipientUserId) return;
+        if (activeUserId !== signedInUser.$id) {
+          await stopPush();
+          await startPush();
+        }
+        if (!activeUserId || activeUserId !== signedInUser.$id || item.recipientUserId !== signedInUser.$id) return;
         const history = readPushHistory();
         if (history.some(existing => existing.id === item.id)) return;
         item.read = false;
@@ -2945,10 +2957,22 @@
       }
     });
     document.getElementById('btn-enable-push')?.addEventListener('click', startPush);
-    window.addEventListener('novanod:authenticated', () => {
-      const status = document.getElementById('push-connection-status');
-      if (status && !active) status.textContent = 'Account connected. Connecting to notifications…';
-      startPush().catch(() => {});
+    let accountSwitchVersion = 0;
+    window.addEventListener('novanod:authenticated', async (event) => {
+      const announcedUserId = event.detail?.userId || null;
+      const version = ++accountSwitchVersion;
+      // Une connexion Push ouverte sous un ancien compte ne doit jamais être
+      // réutilisée par le compte suivant sur le même navigateur/appareil.
+      await stopPush();
+      if (version !== accountSwitchVersion) return;
+      try {
+        const signedInUser = await pushAccount.get();
+        if (!signedInUser?.$id || (announcedUserId && signedInUser.$id !== announcedUserId)) return;
+        if (version !== accountSwitchVersion) return;
+        await startPush();
+      } catch (error) {
+        console.warn('[NOVANOD notifications] Account-scoped reconnect failed:', error);
+      }
     });
     renderPushHistory();
     updateNotificationIndicator();
