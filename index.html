@@ -2740,10 +2740,11 @@
       .setEndpoint('https://fra.cloud.appwrite.io/v1')
       .setProject('6ad4bd7b0036d37d3561');
 
-    // Purge une seule fois les anciens historiques partagés entre comptes.
-    if (localStorage.getItem('novanod_notifications_purge_v1') !== 'done') {
+    // Purge les anciens messages Push affichés dans l'historique local de chaque compte.
+    // La version v2 déclenche le nettoyage une seule fois sur chaque navigateur au prochain chargement.
+    if (localStorage.getItem('novanod_notifications_purge_v2') !== 'done') {
       Object.keys(localStorage).filter(key => key === 'novanod_push_history' || key.startsWith('novanod_push_history_')).forEach(key => localStorage.removeItem(key));
-      localStorage.setItem('novanod_notifications_purge_v1', 'done');
+      localStorage.setItem('novanod_notifications_purge_v2', 'done');
     }
 
     let pushClientId = localStorage.getItem('novanod_push_client_id');
