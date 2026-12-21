@@ -20,9 +20,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fredoka:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fredoka:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="preconnect" href="https://translate.google.com">
-  <link rel="preconnect" href="https://translate.googleapis.com">
-  <link rel="dns-prefetch" href="https://translate.google.com">
 
   <style>
     :root {
@@ -493,7 +490,6 @@
     .profile-settings-card h3 { margin:0; font-size:14px; font-weight:800; }
     .profile-settings-card label { align-self:flex-start; font-size:12px; font-weight:700; }
     #novanod-language-select { width:100%; min-height:42px; padding:8px 12px; border:1.5px solid var(--red-primary); border-radius:10px; background:#fff; color:var(--dark-brown); font:600 14px Archivo,sans-serif; }
-    #google_translate_element { position:absolute; left:-10000px; top:-10000px; }
 
     /* ================= LAYER 2 : EXPÉRIENCE FUSION (SCÈNES D & C) ================= */
     #fusion-layer {
@@ -871,7 +867,7 @@
       box-shadow: 0 9px 0 var(--shadow-dark), 0 12px 0 var(--cream);
     }
     .ticket-confirmation-card h2 { font-family: var(--font-heading); font-size: clamp(28px,7vw,42px); margin-bottom: 14px; }
-    .ticket-confirmation-card p { font-size: clamp(14px,3.5vw,17px); line-height: 1.65; }
+    .ticket-confirmation-card p { font-family: var(--font-body); font-size: clamp(14px,3.5vw,17px); font-weight: 600; line-height: 1.65; letter-spacing: -0.01em; }
     .ticket-confirmation-number { margin: 18px auto; padding: 12px; background: var(--cream); color: var(--dark-brown); border-radius: 10px; font-weight: 800; font-size: 22px; }
     .ticket-confirmation-return {
       margin-top: 22px; min-width: 180px; padding: 13px 26px; border: 2px solid var(--cream); border-radius: 10px;
@@ -1698,8 +1694,6 @@
       });
     });
   </script>
-<div id=&quot;google_translate_element&quot; style=&quot;display:none&quot;></div>
-  <script>window.googleTranslateElementInit=function(){if(window.google&&google.translate)new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,fr,es,pt,de,it',autoDisplay:false},'google_translate_element');};var tr=document.createElement('script');tr.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';tr.async=true;document.head.appendChild(tr);</script>
 </body>
 </html>"></iframe>
   </div>
@@ -2601,9 +2595,24 @@
           closeImagePage();
           ticketConfirmationNumber.textContent = result.ticketNumber || '';
           ticketConfirmationNumber.hidden = !result.ticketNumber;
+          const ticketMessage = result.notificationMessage || ('Your NOVANOD event ticket (' + (result.ticketNumber || 'NOVANOD') + ') is available. Check your email inbox.');
+          const ticketHistory = JSON.parse(localStorage.getItem('novanod_push_history') || '[]');
+          if (result.ticketNumber && !ticketHistory.some(item => item.id === 'ticket-' + result.ticketNumber)) {
+            ticketHistory.unshift({
+              id: 'ticket-' + result.ticketNumber,
+              title: 'NOVANOD — ' + result.ticketNumber,
+              body: ticketMessage,
+              receivedAt: new Date().toISOString(),
+              attachmentUrl: result.ticketAttachmentUrl || '',
+              downloaded: false
+            });
+            localStorage.setItem('novanod_push_history', JSON.stringify(ticketHistory.slice(0, 20)));
+            renderPushHistory();
+            showPushToast('NOVANOD — ' + result.ticketNumber, ticketMessage);
+          }
           ticketConfirmationMessage.textContent = result.pending
-            ? 'Your ticket (' + (result.ticketNumber || 'NOVANOD') + ') has been created. Email confirmation is pending for ' + (result.email || 'your email address') + '. Do not submit another reservation. Please check your inbox and spam folder shortly.'
-            : 'Your NOVANOD event ticket has been sent to ' + (result.email || 'your email address') + '. Please check your inbox.';
+            ? 'Your ticket (' + (result.ticketNumber || 'NOVANOD') + ') has been created. Email confirmation is pending for ' + (result.email || 'your email address') + '. It is also listed in your NOVANOD notifications. Do not submit another reservation.'
+            : 'Your ticket has been sent to ' + (result.email || 'your email address') + ' and added to your NOVANOD notifications.';
           ticketConfirmation.classList.add('is-visible');
           ticketConfirmation.setAttribute('aria-hidden', 'false');
           history.pushState({ view: 'ticket-confirmation' }, '', '#ticket-confirmation');
@@ -2712,6 +2721,26 @@
         date.style.cssText = 'display:block;margin-top:5px;font-size:10px;opacity:.6;';
         date.textContent = new Date(item.receivedAt).toLocaleString(localStorage.getItem("novanod_language") || "en");
         card.append(title, body, date);
+        if (item.attachmentUrl && !item.downloaded) {
+          const download = document.createElement('a');
+          download.href = item.attachmentUrl;
+          download.target = '_blank';
+          download.rel = 'noopener noreferrer';
+          download.textContent = 'OPEN TICKET ATTACHMENT';
+          download.style.cssText = 'display:inline-flex;margin-top:9px;padding:9px 12px;border-radius:9px;background:#E43B46;color:#fff;font-weight:800;text-decoration:none;font-size:11px;';
+          download.addEventListener('click', () => {
+            const history = JSON.parse(localStorage.getItem('novanod_push_history') || '[]');
+            const match = history.find(entry => entry.id === item.id);
+            if (match) { match.downloaded = true; localStorage.setItem('novanod_push_history', JSON.stringify(history)); }
+            setTimeout(renderPushHistory, 250);
+          }, { once: true });
+          card.append(download);
+        } else if (item.attachmentUrl && item.downloaded) {
+          const used = document.createElement('small');
+          used.textContent = 'Ticket attachment already opened on this device.';
+          used.style.cssText = 'display:block;margin-top:8px;font-size:10px;color:#8a5555;';
+          card.append(used);
+        }
         host.append(card);
       });
     }
@@ -2781,36 +2810,6 @@
     });
     renderPushHistory();
   </script>
-<script>
-window.googleTranslateElementInit=function(){if(window.google&&google.translate)new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"en,fr,es,pt,de,it",autoDisplay:false},"google_translate_element");};
-(function(){
-  var lang=localStorage.getItem("novanod_language")||"en";
-  if(lang==="en")document.cookie="googtrans=;path=/;max-age=0;SameSite=Lax";
-  else document.cookie="googtrans=/en/"+lang+";path=/;max-age=31536000;SameSite=Lax";
-  var s=document.createElement("script");
-  s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-  s.async=true;
-  // Ne pas bloquer le premier affichage avec le service externe de traduction.
-  window.addEventListener("load",function(){setTimeout(function(){document.head.appendChild(s);},1800);},{once:true});
 
-  function hideTranslateBar(){
-    document.querySelectorAll("iframe.goog-te-banner-frame,.goog-te-banner-frame,#goog-gt-tt,.goog-tooltip,.goog-text-highlight").forEach(function(el){
-      el.style.setProperty("display","none","important");
-      el.style.setProperty("visibility","hidden","important");
-    });
-    document.querySelectorAll("body > .skiptranslate").forEach(function(el){
-      if(el.id!=="google_translate_element"){
-        el.style.setProperty("display","none","important");
-        el.style.setProperty("visibility","hidden","important");
-      }
-    });
-    if(document.body && document.body.style.top!=="0px")document.body.style.setProperty("top","0px","important");
-    if(document.documentElement && document.documentElement.style.top!=="0px")document.documentElement.style.setProperty("top","0px","important");
-  }
-  hideTranslateBar();
-  new MutationObserver(hideTranslateBar).observe(document.documentElement,{childList:true,subtree:true});
-  window.addEventListener("load",hideTranslateBar);
-})();
-</script>
 </body>
 </html>
