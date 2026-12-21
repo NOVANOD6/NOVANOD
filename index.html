@@ -2605,6 +2605,8 @@
           if (deliveryChannel === 'notification' && result.ticketNumber) {
             window.NOVANODPush?.addTicketNotification({
               id: 'ticket-' + result.ticketNumber,
+              recipientUserId: currentUser.$id,
+              ticketNumber: result.ticketNumber,
               title: 'NOVANOD — ' + result.ticketNumber,
               body: 'Votre ticket est disponible. Consultez vos notifications sur le site NOVANOD pour ouvrir votre invitation.',
               receivedAt: new Date().toISOString(),
@@ -2696,7 +2698,7 @@
 
   <!-- NOTIFICATIONS PUSH APPWRITE -->
   <script type="module">
-    import { Client, Push } from 'https://cdn.jsdelivr.net/npm/appwrite@29.0.0/+esm';
+    import { Client, Push, Account } from 'https://cdn.jsdelivr.net/npm/appwrite@29.0.0/+esm';
 
     const pushClient = new Client()
       .setEndpoint('https://fra.cloud.appwrite.io/v1')
@@ -2709,15 +2711,20 @@
     }
     pushClient.setPushClientId(pushClientId);
 
+    const pushAccount = new Account(pushClient);
     let push = null;
+    let activeUserId = null;
     let starting = false;
     let active = false;
     let toastTimer = null;
     let notificationAudioContext = null;
     let notificationSoundEnabled = localStorage.getItem('novanod_notification_sound') !== 'off';
 
+    function pushHistoryKey() { return activeUserId ? 'novanod_push_history_' + activeUserId : null; }
     function readPushHistory() {
-      try { return JSON.parse(localStorage.getItem('novanod_push_history') || '[]'); }
+      const key = pushHistoryKey();
+      if (!key) return [];
+      try { return JSON.parse(localStorage.getItem(key) || '[]'); }
       catch { return []; }
     }
 
@@ -2758,7 +2765,8 @@
     }
 
     function storePushHistory(items) {
-      localStorage.setItem('novanod_push_history', JSON.stringify(items.slice(0, 20)));
+      const key = pushHistoryKey();
+      if (key) localStorage.setItem(key, JSON.stringify(items.slice(0, 20)));
       updateNotificationIndicator();
     }
 
@@ -2788,22 +2796,13 @@
         if (item.attachmentUrl && !item.downloaded) {
           const download = document.createElement('a');
           download.href = item.attachmentUrl;
-          download.target = '_blank';
-          download.rel = 'noopener noreferrer';
-          download.textContent = 'OPEN TICKET ATTACHMENT';
+          download.download = (item.ticketNumber || 'NOVANOD-ticket') + '.png';
+          download.textContent = 'TÉLÉCHARGER MON TICKET';
           download.style.cssText = 'display:inline-flex;margin-top:9px;padding:9px 12px;border-radius:9px;background:#E43B46;color:#fff;font-weight:800;text-decoration:none;font-size:11px;';
           download.addEventListener('click', () => {
-            const history = JSON.parse(localStorage.getItem('novanod_push_history') || '[]');
-            const match = history.find(entry => entry.id === item.id);
-            if (match) { match.downloaded = true; localStorage.setItem('novanod_push_history', JSON.stringify(history)); }
             setTimeout(renderPushHistory, 250);
           }, { once: true });
           card.append(download);
-        } else if (item.attachmentUrl && item.downloaded) {
-          const used = document.createElement('small');
-          used.textContent = 'Ticket attachment already opened on this device.';
-          used.style.cssText = 'display:block;margin-top:8px;font-size:10px;color:#8a5555;';
-          card.append(used);
         }
         host.append(card);
       });
@@ -2823,6 +2822,8 @@
       starting = true;
       const status = document.getElementById('push-connection-status');
       try {
+        const signedInUser = await pushAccount.get();
+        activeUserId = signedInUser.$id;
         push = new Push(pushClient);
         push.onOpen(() => { if (status) status.textContent = 'Appwrite Push is connected on this device.'; });
         push.onClose(() => { active = false; if (status) status.textContent = 'Push connection interrupted.'; });
@@ -2831,6 +2832,8 @@
           let payload = {};
           try { payload = JSON.parse(message.data || '{}'); } catch { payload = { notification: { body: message.data || '' } }; }
           const notification = payload.notification || {};
+          const recipientId = payload.recipientUserId || payload.userId || payload.data?.recipientUserId || payload.data?.userId;
+          if (!recipientId || recipientId !== activeUserId) return;
           const item = {
             id: payload.messageId || crypto.randomUUID(),
             title: notification.title || 'NOVANOD message',
@@ -2850,6 +2853,7 @@
         active = true;
         if (status) status.textContent = 'Notifications connected: messages sent to this account will appear here.';
       } catch (error) {
+        activeUserId = null;
         if (status) status.textContent = 'Notifications not connected: ' + (error?.message || error);
         try { push?.close(); } catch {}
         push = null;
@@ -2877,6 +2881,7 @@
         renderPushHistory();
       },
       addTicketNotification(item) {
+        if (!activeUserId || item.recipientUserId !== activeUserId) return;
         const history = readPushHistory();
         if (history.some(existing => existing.id === item.id)) return;
         item.read = false;
