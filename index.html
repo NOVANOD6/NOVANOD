@@ -2587,7 +2587,7 @@
           closeImagePage();
           ticketConfirmationNumber.textContent = result.ticketNumber || '';
           ticketConfirmationNumber.hidden = !result.ticketNumber;
-          const ticketMessage = result.notificationMessage || ('Your NOVANOD event ticket (' + (result.ticketNumber || 'NOVANOD') + ') is available. Check your email inbox.');
+          const ticketMessage = result.notificationMessage || 'BIENVENUE CHEZ NOVANOD ⭐‼️\n\nUne utopie où vous EXISTEZ COMME VOUS ÊTES. Si ça vous ressemble, vous appartenez déjà à NOVANOD ❤️\n\nVous êtes invité·e à NOD’S ROOM, une expérience éphémère de 4 heures.\n\nTrouvez votre carte d\'invitation ci-jointe — gardez-la prête à l\'entrée.\n\nNOD vous attend.\n\nDate : 29 décembre 2026\nHeures : de 16h à 20h\nLieu : Gallery Loft Lab';
           const ticketHistory = JSON.parse(localStorage.getItem('novanod_push_history') || '[]');
           if (result.ticketNumber && !ticketHistory.some(item => item.id === 'ticket-' + result.ticketNumber)) {
             ticketHistory.unshift({
@@ -2595,7 +2595,7 @@
               title: 'NOVANOD — ' + result.ticketNumber,
               body: ticketMessage,
               receivedAt: new Date().toISOString(),
-              attachmentUrl: result.ticketAttachmentUrl || '',
+              attachmentUrl: result.ticketAttachmentUrl || (APPWRITE_ENDPOINT + '/storage/buckets/novanod-ticket-images/files/ticket-' + encodeURIComponent(currentUser.$id) + '/view?project=' + encodeURIComponent(APPWRITE_PROJECT_ID)),
               downloaded: false
             });
             localStorage.setItem('novanod_push_history', JSON.stringify(ticketHistory.slice(0, 20)));
