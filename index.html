@@ -2610,7 +2610,7 @@
               title: 'NOVANOD — ' + result.ticketNumber,
               body: 'Votre ticket est disponible. Consultez vos notifications sur le site NOVANOD pour ouvrir votre invitation.',
               receivedAt: new Date().toISOString(),
-              attachmentUrl: result.ticketAttachmentUrl,
+              attachmentUrl: String(result.ticketAttachmentUrl || '').replace('/view?', '/download?'),
               downloaded: false
             });
           }
