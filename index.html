@@ -552,6 +552,13 @@
     #fusion-menu-panel[hidden],#fusion-notifications-panel[hidden]{display:none!important}
     #fusion-menu-panel button,#fusion-notifications-panel button{min-height:40px;padding:9px 12px;border:1.5px solid var(--cream);border-radius:10px;background:var(--red-main);color:var(--cream);font:700 12px 'Plus Jakarta Sans',sans-serif;text-align:left}
     #fusion-menu-toggle{font-size:0}
+    #fusion-notification-bell{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(62px,calc(env(safe-area-inset-right) + 62px));z-index:180;width:42px;height:42px;padding:8px;display:flex;align-items:center;justify-content:center;border:2px solid var(--cream);border-radius:12px;background:#1E0A0C;color:var(--cream);box-shadow:0 4px 0 rgba(0,0,0,.45);cursor:pointer;touch-action:manipulation}
+    #fusion-notification-bell svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    #fusion-notification-bell.is-muted{opacity:.72}
+    #fusion-notification-bell .notification-count{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;display:none;align-items:center;justify-content:center;border:2px solid var(--cream);border-radius:999px;background:#E43346;color:#fff;font:800 10px 'Plus Jakarta Sans',sans-serif;box-shadow:0 2px 0 #1E0A0C}
+    #fusion-notification-bell .notification-count.has-count{display:flex}
+    #fusion-notification-bell:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.45)}
+    @media(max-width:480px){#fusion-notification-bell{top:max(8px,env(safe-area-inset-top));right:max(54px,calc(env(safe-area-inset-right) + 54px));width:38px;height:38px;padding:7px}}
     #fusion-logout svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
     #fusion-notifications-panel{position:fixed;top:max(58px,calc(env(safe-area-inset-top) + 50px));right:max(12px,env(safe-area-inset-right));z-index:191;width:min(330px,calc(100vw - 24px));max-height:min(65dvh,520px);overflow:auto;padding:13px;border:2px solid var(--cream);border-radius:16px;background:#FFFBD0;color:#3B1420;box-shadow:0 7px 0 #1E0A0C;font:12px 'Plus Jakarta Sans',sans-serif}
     .fusion-notifications-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px}
@@ -1421,6 +1428,10 @@
     <button id="fusion-logout" type="button" aria-label="Open menu" title="Menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
+    <button id="fusion-notification-bell" type="button" aria-label="Notifications, sound on" title="Notifications — sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+      <span class="notification-count" aria-live="polite" aria-label="Unread notifications">0</span>
+    </button>
     <div id="fusion-menu-panel" hidden>
       <button type="button" id="fusion-menu-notifications">Notifications Push</button>
       <button type="button" id="fusion-menu-language">Language / Langue</button>
@@ -1893,6 +1904,13 @@
     const fusionMenuButton=document.getElementById('fusion-logout');
     const fusionMenuPanel=document.getElementById('fusion-menu-panel');
     const fusionNotificationsPanel=document.getElementById('fusion-notifications-panel');
+    const fusionNotificationBell=document.getElementById('fusion-notification-bell');
+    fusionNotificationBell?.addEventListener('click',()=>{
+      if(fusionNotificationsPanel)fusionNotificationsPanel.hidden=!fusionNotificationsPanel.hidden;
+      if(fusionMenuPanel)fusionMenuPanel.hidden=true;
+      if(!fusionNotificationsPanel?.hidden)window.NOVANODPush?.markAllRead?.();
+      window.NOVANODPush?.unlockSound?.();
+    });
     fusionMenuButton?.addEventListener('click',()=>{
       if(fusionMenuPanel)fusionMenuPanel.hidden=!fusionMenuPanel.hidden;
       if(fusionNotificationsPanel)fusionNotificationsPanel.hidden=true;
@@ -2666,11 +2684,71 @@
     let starting = false;
     let active = false;
     let toastTimer = null;
+    let notificationAudioContext = null;
+    let notificationSoundEnabled = localStorage.getItem('novanod_notification_sound') !== 'off';
+
+    function readPushHistory() {
+      try { return JSON.parse(localStorage.getItem('novanod_push_history') || '[]'); }
+      catch { return []; }
+    }
+
+    function updateNotificationIndicator() {
+      const badge = document.querySelector('#fusion-notification-bell .notification-count');
+      const bell = document.getElementById('fusion-notification-bell');
+      const unread = readPushHistory().filter(item => !item.read).length;
+      if (badge) {
+        badge.textContent = unread > 99 ? '99+' : String(unread);
+        badge.classList.toggle('has-count', unread > 0);
+      }
+      if (bell) {
+        bell.classList.toggle('is-muted', !notificationSoundEnabled);
+        bell.setAttribute('aria-label', 'Notifications, sound ' + (notificationSoundEnabled ? 'on' : 'off') + ', ' + unread + ' unread');
+        bell.title = 'Notifications — sound ' + (notificationSoundEnabled ? 'on' : 'off');
+      }
+    }
+
+    async function unlockNotificationSound() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!notificationAudioContext) notificationAudioContext = new AudioContextClass();
+        if (notificationAudioContext.state === 'suspended') await notificationAudioContext.resume();
+        notificationSoundEnabled = true;
+        localStorage.setItem('novanod_notification_sound', 'on');
+        updateNotificationIndicator();
+      } catch (error) { console.warn('[NOVANOD notifications] Sound unavailable:', error); }
+    }
+
+    function playNotificationChime() {
+      if (!notificationSoundEnabled || !notificationAudioContext || notificationAudioContext.state !== 'running') return;
+      try {
+        const now = notificationAudioContext.currentTime;
+        [0, 0.16].forEach((offset, index) => {
+          const oscillator = notificationAudioContext.createOscillator();
+          const gain = notificationAudioContext.createGain();
+          oscillator.type = 'sine';
+          oscillator.frequency.value = index ? 1046.5 : 783.99;
+          gain.gain.setValueAtTime(0.0001, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + offset + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.22);
+          oscillator.connect(gain);
+          gain.connect(notificationAudioContext.destination);
+          oscillator.start(now + offset);
+          oscillator.stop(now + offset + 0.24);
+        });
+      } catch (error) { console.warn('[NOVANOD notifications] Chime failed:', error); }
+    }
+
+    function storePushHistory(items) {
+      localStorage.setItem('novanod_push_history', JSON.stringify(items.slice(0, 20)));
+      updateNotificationIndicator();
+    }
 
     function renderPushHistory() {
       const host = document.getElementById('push-notification-list');
+      updateNotificationIndicator();
       if (!host) return;
-      const items = JSON.parse(localStorage.getItem('novanod_push_history') || '[]');
+      const items = readPushHistory();
       if (!items.length) {
         host.innerHTML = '<p style="font-size:12px;opacity:.7;">No messages received yet.</p>';
         return;
@@ -2741,13 +2819,15 @@
             body: notification.body || payload.body || payload.message || 'You have received a notification.',
             receivedAt: new Date().toISOString()
           };
-          const history = JSON.parse(localStorage.getItem('novanod_push_history') || '[]');
+          const history = readPushHistory();
           if (!history.some(existing => existing.id === item.id)) {
+            item.read = false;
             history.unshift(item);
-            localStorage.setItem('novanod_push_history', JSON.stringify(history.slice(0, 20)));
+            storePushHistory(history);
+            renderPushHistory();
+            playNotificationChime();
+            showPushToast(item.title, item.body);
           }
-          renderPushHistory();
-          showPushToast(item.title, item.body);
         });
         active = true;
         if (status) status.textContent = 'Notifications connected: messages sent to this account will appear here.';
@@ -2772,15 +2852,31 @@
     window.NOVANODPush = {
       start: startPush,
       stop: stopPush,
-      addTicketNotification(item) {
-        const history = JSON.parse(localStorage.getItem('novanod_push_history') || '[]');
-        if (history.some(existing => existing.id === item.id)) return;
-        history.unshift(item);
-        localStorage.setItem('novanod_push_history', JSON.stringify(history.slice(0, 20)));
+      unlockSound: unlockNotificationSound,
+      markAllRead() {
+        const history = readPushHistory().map(item => ({ ...item, read: true }));
+        storePushHistory(history);
         renderPushHistory();
+      },
+      addTicketNotification(item) {
+        const history = readPushHistory();
+        if (history.some(existing => existing.id === item.id)) return;
+        item.read = false;
+        history.unshift(item);
+        storePushHistory(history);
+        renderPushHistory();
+        playNotificationChime();
         showPushToast(item.title, item.body);
       }
     };
+    fusionNotificationBell?.addEventListener('contextmenu', event => event.preventDefault());
+    fusionNotificationBell?.addEventListener('dblclick', event => {
+      event.preventDefault();
+      notificationSoundEnabled = !notificationSoundEnabled;
+      localStorage.setItem('novanod_notification_sound', notificationSoundEnabled ? 'on' : 'off');
+      if (notificationSoundEnabled) unlockNotificationSound();
+      else updateNotificationIndicator();
+    });
     document.getElementById('btn-enable-push')?.addEventListener('click', startPush);
     window.addEventListener('novanod:authenticated', () => {
       const status = document.getElementById('push-connection-status');
@@ -2788,6 +2884,7 @@
       startPush().catch(() => {});
     });
     renderPushHistory();
+    updateNotificationIndicator();
   </script>
 
 </body>
