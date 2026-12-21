@@ -791,7 +791,7 @@
         <div class="card-main">
           <h2 class="card-title">Usage des Données</h2>
           <div class="card-body">
-          Ces informations servent à créer et administrer le compte, authentifier l'utilisateur, gérer les sessions, afficher les coordonnées du profil, assurer la sécurité, envoyer les e-mails nécessaires au compte et traiter une réservation de ticket effectuée depuis une session connectée. Les préférences de langue et la vitesse de lecture sont mémorisées localement pour conserver les réglages choisis.
+          Ces informations servent à créer et administrer le compte, authentifier l'utilisateur, gérer les sessions, afficher les coordonnées du profil, assurer la sécurité, envoyer les e-mails nécessaires au compte, gérer les notifications et traiter une réservation de ticket effectuée depuis une session connectée. Les préférences de langue, la vitesse de lecture et l'historique local des notifications sont mémorisés sur l'appareil.
           </div>
         </div>
       </article>
@@ -811,7 +811,7 @@
         <div class="card-main">
           <h2 class="card-title">Confidentialité Absolue</h2>
           <div class="card-body">
-          NOVANOD ne vend ni ne loue les données personnelles. Les données nécessaires au compte et aux fonctions associées sont traitées par Appwrite Cloud, hébergé dans le projet NOVANOD sur le point d'accès européen FRA. Le site charge également des polices depuis Google Fonts et propose des fonctions de traduction faisant appel aux services Google. Ces prestataires peuvent recevoir des données techniques liées aux requêtes du navigateur et appliquent leurs propres conditions et politiques de confidentialité.
+          NOVANOD ne vend ni ne loue les données personnelles. Les données nécessaires au compte, aux réservations et aux notifications sont traitées par Appwrite Cloud, configuré sur le point d'accès européen FRA. Le site charge également des polices depuis Google Fonts. Les prestataires peuvent recevoir des données techniques liées aux requêtes du navigateur et appliquent leurs propres conditions et politiques de confidentialité.
           </div>
         </div>
       </article>
@@ -831,7 +831,7 @@
         <div class="card-main">
           <h2 class="card-title">Données enregistrées sur l'appareil</h2>
           <div class="card-body">
-          Le navigateur conserve certaines informations dans le stockage local : langue choisie (français, anglais, espagnol, portugais, allemand ou italien), photo de profil choisie (traitée et conservée sur cet appareil, sans téléversement au compte), vitesse de lecture, identifiant technique de connexion Appwrite Push et historique local des notifications reçues (maximum 20 éléments). La fonction de traduction peut également utiliser un cookie Google. Ces données locales ne sont pas toutes synchronisées avec le compte. Effacer les données du navigateur peut supprimer ces préférences et l'historique local.
+          Le navigateur conserve certaines informations dans le stockage local : langue choisie, photo de profil si cette fonction est utilisée, vitesse de lecture, identifiant technique de connexion Appwrite Push et historique local des notifications reçues (maximum 20 éléments). Ces données locales ne sont pas nécessairement synchronisées entre les appareils. Effacer les données du navigateur peut supprimer ces préférences et l'historique local.
           </div>
         </div>
       </article>
@@ -841,7 +841,7 @@
         <div class="card-main">
           <h2 class="card-title">Notifications et tickets</h2>
           <div class="card-body">
-          La page d'accueil peut établir une connexion Appwrite Push sur l'appareil afin de recevoir les messages destinés au compte ou à l'appareil. Un identifiant technique est conservé localement ; les messages reçus et leur date sont affichés dans l'espace de notifications et les 20 derniers au maximum sont gardés dans le navigateur. La disponibilité des notifications dépend de la connexion et de la configuration de l'appareil. Pour réserver un ticket, le site vérifie la session Appwrite puis transmet la demande à la fonction NOVANOD Event Ticket. Le ticket et sa confirmation sont associés aux informations nécessaires à la réservation ; la confirmation est envoyée par e-mail. Le QR code du ticket contient une signature numérique permettant d'en contrôler l'authenticité. La clé secrète de signature n'est pas communiquée au visiteur.
+          La page d'accueil peut établir une connexion Appwrite Push sur l'appareil afin de recevoir les messages destinés à l'utilisateur. Un identifiant technique est conservé localement ; les messages reçus et leur date sont affichés dans l'espace de notifications et les 20 derniers au maximum sont conservés dans le navigateur. La disponibilité dépend du navigateur, de l'appareil, de l'autorisation et du réseau. Lorsqu'un ticket est créé, les informations nécessaires à la réservation sont enregistrées dans Appwrite et le ticket est joint au message envoyé par e-mail ; une notification correspondante peut également être affichée dans l'espace NOVANOD avec un accès au fichier du ticket. Le ticket comporte un QR code signé pour contrôler son authenticité. Une pièce jointe déjà reçue par e-mail peut être enregistrée ou copiée indépendamment du site.
           </div>
         </div>
       </article>
