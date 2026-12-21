@@ -878,11 +878,11 @@
     .ticket-delivery-choice { position:fixed; inset:0; z-index:132; display:none; align-items:center; justify-content:center; padding:22px; background:rgba(30,10,12,.94); color:var(--cream); font-family:'Space Grotesk',sans-serif; }
     .ticket-delivery-choice.is-visible { display:flex; }
     .ticket-delivery-card { width:min(100%,460px); padding:clamp(22px,5vw,36px); text-align:center; background:var(--bg-plum-deep); border:3px solid var(--cream); border-radius:20px; box-shadow:0 9px 0 var(--shadow-dark),0 12px 0 var(--cream); }
-    .ticket-delivery-card h2 { font:700 clamp(24px,6vw,34px) var(--font-heading); margin-bottom:10px; }
-    .ticket-delivery-card p { font:600 13px/1.55 var(--font-body); margin-bottom:18px; }
-    .ticket-delivery-option { display:block; width:100%; min-height:48px; margin:10px 0; padding:12px 14px; border:2px solid var(--cream); border-radius:12px; background:var(--red-main); color:var(--cream); box-shadow:0 4px 0 var(--shadow-dark); font:800 12px var(--font-body); cursor:pointer; }
+    .ticket-delivery-card h2 { font:700 clamp(24px,6vw,34px) 'Fredoka',var(--font-heading); letter-spacing:.015em; margin-bottom:10px; }
+    .ticket-delivery-card p { font:600 13px/1.6 'Space Grotesk',var(--font-body); margin-bottom:18px; }
+    .ticket-delivery-option { display:block; width:100%; min-height:48px; margin:10px 0; padding:12px 14px; border:2px solid var(--cream); border-radius:12px; background:var(--red-main); color:var(--cream); box-shadow:0 4px 0 var(--shadow-dark); font:700 12px/1.35 'Space Grotesk',var(--font-body); letter-spacing:.045em; cursor:pointer; }
     .ticket-delivery-option:disabled { opacity:.55; cursor:wait; }
-    .ticket-delivery-cancel { display:block; margin:16px auto 0; padding:9px 18px; border:0; background:transparent; color:var(--cream); font:700 12px var(--font-body); text-decoration:underline; cursor:pointer; }
+    .ticket-delivery-cancel { display:block; margin:16px auto 0; padding:9px 18px; border:0; background:transparent; color:var(--cream); font:700 12px 'Space Grotesk',var(--font-body); text-decoration:underline; cursor:pointer; }
 
     .image-page {
       position: fixed;
@@ -1539,11 +1539,11 @@
     </section>
     <section id="ticket-delivery-choice" class="ticket-delivery-choice" role="dialog" aria-modal="true" aria-labelledby="ticket-delivery-title" aria-hidden="true">
       <div class="ticket-delivery-card">
-        <h2 id="ticket-delivery-title">RECEVOIR MON TICKET</h2>
-        <p>Choisissez un seul mode de réception. L’envoi ne sera déclenché qu’une seule fois.</p>
-        <button type="button" class="ticket-delivery-option" data-delivery-channel="email">RECEVOIR LE TICKET PAR E-MAIL</button>
-        <button type="button" class="ticket-delivery-option" data-delivery-channel="notification">RECEVOIR LE TICKET PAR NOTIFICATION</button>
-        <button type="button" class="ticket-delivery-cancel" id="ticket-delivery-cancel">ANNULER</button>
+        <h2 id="ticket-delivery-title">CHOOSE HOW TO RECEIVE YOUR TICKET</h2>
+        <p id="ticket-delivery-description">Choose one delivery method. Your ticket will only be sent once.</p>
+        <button type="button" class="ticket-delivery-option" data-delivery-channel="email">RECEIVE TICKET BY EMAIL</button>
+        <button type="button" class="ticket-delivery-option" data-delivery-channel="notification">RECEIVE TICKET BY NOTIFICATION</button>
+        <button type="button" class="ticket-delivery-cancel" id="ticket-delivery-cancel">CANCEL</button>
       </div>
     </section>
 
@@ -1983,6 +1983,29 @@
       if(remove&&!remove.dataset.bound){remove.dataset.bound="1";remove.addEventListener("click",()=>{localStorage.removeItem("novanod_profile_photo_v1");if(input)input.value="";loadLocalProfilePhoto();showToast("Photo deleted.");});}
     }
     let novanodSkipAutoLogout = false;
+    function translateTicketDeliveryChoice() {
+      const lang = localStorage.getItem("novanod_language") || "en";
+      const copy = {
+        en: ["CHOOSE HOW TO RECEIVE YOUR TICKET", "Choose one delivery method. Your ticket will only be sent once.", "RECEIVE TICKET BY EMAIL", "RECEIVE TICKET BY NOTIFICATION", "CANCEL"],
+        fr: ["CHOISISSEZ COMMENT RECEVOIR VOTRE TICKET", "Choisissez un seul mode de réception. Votre ticket ne sera envoyé qu’une seule fois.", "RECEVOIR LE TICKET PAR E-MAIL", "RECEVOIR LE TICKET PAR NOTIFICATION", "ANNULER"],
+        es: ["ELIGE CÓMO RECIBIR TU ENTRADA", "Elige un solo método de entrega. Tu entrada se enviará una sola vez.", "RECIBIR LA ENTRADA POR CORREO", "RECIBIR LA ENTRADA POR NOTIFICACIÓN", "CANCELAR"],
+        pt: ["ESCOLHA COMO RECEBER SEU INGRESSO", "Escolha apenas um método de envio. Seu ingresso será enviado apenas uma vez.", "RECEBER INGRESSO POR E-MAIL", "RECEBER INGRESSO POR NOTIFICAÇÃO", "CANCELAR"],
+        de: ["WÄHLEN SIE, WIE SIE IHR TICKET ERHALTEN", "Wählen Sie eine Versandart. Ihr Ticket wird nur einmal versendet.", "TICKET PER E-MAIL ERHALTEN", "TICKET PER BENACHRICHTIGUNG ERHALTEN", "ABBRECHEN"],
+        it: ["SCEGLI COME RICEVERE IL BIGLIETTO", "Scegli un solo metodo di consegna. Il biglietto sarà inviato una sola volta.", "RICEVI IL BIGLIETTO VIA E-MAIL", "RICEVI IL BIGLIETTO CON NOTIFICA", "ANNULLA"]
+      };
+      const t = copy[lang] || copy.en;
+      const title = document.getElementById("ticket-delivery-title");
+      const description = document.getElementById("ticket-delivery-description");
+      const email = document.querySelector('[data-delivery-channel="email"]');
+      const notification = document.querySelector('[data-delivery-channel="notification"]');
+      const cancel = document.getElementById("ticket-delivery-cancel");
+      if (title) title.textContent = t[0];
+      if (description) description.textContent = t[1];
+      if (email) email.textContent = t[2];
+      if (notification) notification.textContent = t[3];
+      if (cancel) cancel.textContent = t[4];
+    }
+
     function applyNovaNodLanguage(lang) {
       if(!["fr","en","es","pt","de","it"].includes(lang))lang="en";
       localStorage.setItem("novanod_language",lang);
@@ -1992,7 +2015,7 @@
       location.reload();
     }
     document.addEventListener("DOMContentLoaded",()=>{
-      setupLocalProfilePhoto();loadLocalProfilePhoto();
+      setupLocalProfilePhoto();loadLocalProfilePhoto();translateTicketDeliveryChoice();
       const select=document.getElementById("novanod-language-select");
       if(select){select.value=localStorage.getItem("novanod_language")||"en";select.addEventListener("change",()=>applyNovaNodLanguage(select.value));}
     });
