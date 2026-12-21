@@ -1441,6 +1441,7 @@
       <div class="fusion-notifications-head"><strong>Notifications Push</strong><button type="button" id="fusion-notifications-close" aria-label="Fermer">×</button></div>
       <p id="push-connection-status" role="status">Connexion aux notifications…</p>
       <button type="button" id="btn-enable-push">Activer les notifications</button>
+      <button type="button" id="push-sound-toggle" aria-pressed="true">Sonnerie activée</button>
       <div id="push-notification-list" aria-live="polite"></div>
     </section>
     <video id="nod-video" muted loop playsinline preload="metadata">
@@ -2705,6 +2706,11 @@
         bell.setAttribute('aria-label', 'Notifications, sound ' + (notificationSoundEnabled ? 'on' : 'off') + ', ' + unread + ' unread');
         bell.title = 'Notifications — sound ' + (notificationSoundEnabled ? 'on' : 'off');
       }
+      const soundToggle = document.getElementById('push-sound-toggle');
+      if (soundToggle) {
+        soundToggle.textContent = notificationSoundEnabled ? 'Sonnerie activée' : 'Sonnerie désactivée';
+        soundToggle.setAttribute('aria-pressed', String(notificationSoundEnabled));
+      }
     }
 
     async function unlockNotificationSound() {
@@ -2869,13 +2875,14 @@
         showPushToast(item.title, item.body);
       }
     };
-    fusionNotificationBell?.addEventListener('contextmenu', event => event.preventDefault());
-    fusionNotificationBell?.addEventListener('dblclick', event => {
-      event.preventDefault();
-      notificationSoundEnabled = !notificationSoundEnabled;
-      localStorage.setItem('novanod_notification_sound', notificationSoundEnabled ? 'on' : 'off');
-      if (notificationSoundEnabled) unlockNotificationSound();
-      else updateNotificationIndicator();
+    document.getElementById('push-sound-toggle')?.addEventListener('click', async () => {
+      if (!notificationSoundEnabled) {
+        await unlockNotificationSound();
+      } else {
+        notificationSoundEnabled = false;
+        localStorage.setItem('novanod_notification_sound', 'off');
+        updateNotificationIndicator();
+      }
     });
     document.getElementById('btn-enable-push')?.addEventListener('click', startPush);
     window.addEventListener('novanod:authenticated', () => {
