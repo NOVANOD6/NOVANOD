@@ -2761,7 +2761,22 @@
     let active = false;
     let toastTimer = null;
     let notificationAudioContext = null;
-    let notificationSoundEnabled = localStorage.getItem('novanod_notification_sound') !== 'off';
+    // Le son est désactivé par défaut : il doit être activé par un geste explicite.
+    let notificationSoundEnabled = localStorage.getItem('novanod_notification_sound') === 'on';
+
+    function updateSoundToggle() {
+      const button = document.getElementById('push-sound-toggle');
+      if (!button) return;
+      button.textContent = notificationSoundEnabled ? 'Sonnerie activée' : 'Activer la sonnerie';
+      button.setAttribute('aria-pressed', notificationSoundEnabled ? 'true' : 'false');
+    }
+
+    function updatePushButton(isConnected, label) {
+      const button = document.getElementById('btn-enable-push');
+      if (!button) return;
+      button.textContent = label || (isConnected ? 'Notifications activées' : 'Activer les notifications');
+      button.setAttribute('aria-pressed', isConnected ? 'true' : 'false');
+    }
 
     function pushHistoryKey() { return activeUserId ? 'novanod_push_history_' + activeUserId : null; }
     function readPushHistory() {
@@ -2860,11 +2875,28 @@
       toastTimer = setTimeout(() => toast.classList.remove('show'), 6000);
     }
 
-    async function startPush() {
-      if (active || starting) return;
-      starting = true;
+    async function startPush({ requestPermission = false } = {}) {
       const status = document.getElementById('push-connection-status');
+
+      // La demande de permission doit partir directement du clic utilisateur,
+      // avant tout await, sinon certains navigateurs mobiles la bloquent.
+      if (requestPermission && 'Notification' in window && Notification.permission === 'default') {
+        try { await Notification.requestPermission(); }
+        catch (permissionError) { console.warn('[NOVANOD notifications] Permission request failed:', permissionError); }
+      }
+
+      if (active) {
+        updatePushButton(true);
+        if (status && 'Notification' in window && Notification.permission === 'denied') {
+          status.textContent = 'Push connecté dans NOVANOD, mais les notifications du navigateur sont bloquées dans ses paramètres.';
+        }
+        return;
+      }
+      if (starting) return;
+      starting = true;
+      updatePushButton(false, 'Connexion en cours…');
       try {
+        if (!('WebSocket' in window)) throw new Error('Ce navigateur ne prend pas en charge la connexion Push.');
         const signedInUser = await pushAccount.get();
         activeUserId = signedInUser.$id;
         renderPushHistory();
@@ -2895,10 +2927,16 @@
           }
         });
         active = true;
-        if (status) status.textContent = 'Notifications connected: messages sent to this account will appear here.';
+        updatePushButton(true);
+        if (status) {
+          status.textContent = ('Notification' in window && Notification.permission === 'denied')
+            ? 'Push connecté dans NOVANOD. Autorisez les notifications du navigateur dans ses paramètres pour recevoir les alertes système.'
+            : 'Notifications connectées : les messages destinés à ce compte apparaîtront ici.';
+        }
       } catch (error) {
         activeUserId = null;
-        if (status) status.textContent = 'Notifications not connected: ' + (error?.message || error);
+        updatePushButton(false);
+        if (status) status.textContent = 'Connexion Push impossible : ' + (error?.message || error);
         try { push?.close(); } catch {}
         push = null;
       } finally {
@@ -2954,10 +2992,12 @@
       } else {
         notificationSoundEnabled = false;
         localStorage.setItem('novanod_notification_sound', 'off');
-        updateNotificationIndicator();
       }
+      updateSoundToggle();
     });
-    document.getElementById('btn-enable-push')?.addEventListener('click', startPush);
+    document.getElementById('btn-enable-push')?.addEventListener('click', () => startPush({ requestPermission: true }));
+    updateSoundToggle();
+    updatePushButton(false);
     let accountSwitchVersion = 0;
     window.addEventListener('novanod:authenticated', async (event) => {
       const announcedUserId = event.detail?.userId || null;
