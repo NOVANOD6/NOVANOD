@@ -552,13 +552,6 @@
     #fusion-menu-panel[hidden],#fusion-notifications-panel[hidden]{display:none!important}
     #fusion-menu-panel button,#fusion-notifications-panel button{min-height:40px;padding:9px 12px;border:1.5px solid var(--cream);border-radius:10px;background:var(--red-main);color:var(--cream);font:700 12px 'Plus Jakarta Sans',sans-serif;text-align:left}
     #fusion-menu-toggle{font-size:0}
-    #fusion-notification-bell{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(62px,calc(env(safe-area-inset-right) + 62px));z-index:180;width:42px;height:42px;padding:8px;display:flex;align-items:center;justify-content:center;border:2px solid var(--cream);border-radius:12px;background:#1E0A0C;color:var(--cream);box-shadow:0 4px 0 rgba(0,0,0,.45);cursor:pointer;touch-action:manipulation}
-    #fusion-notification-bell svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    #fusion-notification-bell.is-muted{opacity:.72}
-    #fusion-notification-bell .notification-count{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;display:none;align-items:center;justify-content:center;border:2px solid var(--cream);border-radius:999px;background:#E43346;color:#fff;font:800 10px 'Plus Jakarta Sans',sans-serif;box-shadow:0 2px 0 #1E0A0C}
-    #fusion-notification-bell .notification-count.has-count{display:flex}
-    #fusion-notification-bell:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.45)}
-    @media(max-width:480px){#fusion-notification-bell{top:max(8px,env(safe-area-inset-top));right:max(54px,calc(env(safe-area-inset-right) + 54px));width:38px;height:38px;padding:7px}}
     #fusion-logout svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
     #fusion-notifications-panel{position:fixed;top:max(58px,calc(env(safe-area-inset-top) + 50px));right:max(12px,env(safe-area-inset-right));z-index:191;width:min(330px,calc(100vw - 24px));max-height:min(65dvh,520px);overflow:auto;padding:13px;border:2px solid var(--cream);border-radius:16px;background:#FFFBD0;color:#3B1420;box-shadow:0 7px 0 #1E0A0C;font:12px 'Plus Jakarta Sans',sans-serif}
     .fusion-notifications-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:14px}
@@ -1436,10 +1429,6 @@
     <button id="fusion-logout" type="button" aria-label="Open menu" title="Menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <button id="fusion-notification-bell" type="button" aria-label="Notifications, sound on" title="Notifications — sound on">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-      <span class="notification-count" aria-live="polite" aria-label="Unread notifications">0</span>
-    </button>
     <div id="fusion-menu-panel" hidden>
       <button type="button" id="fusion-menu-notifications">Notifications Push</button>
       <button type="button" id="fusion-menu-language">Language / Langue</button>
@@ -1922,13 +1911,6 @@
     const fusionMenuButton=document.getElementById('fusion-logout');
     const fusionMenuPanel=document.getElementById('fusion-menu-panel');
     const fusionNotificationsPanel=document.getElementById('fusion-notifications-panel');
-    const fusionNotificationBell=document.getElementById('fusion-notification-bell');
-    fusionNotificationBell?.addEventListener('click',()=>{
-      if(fusionNotificationsPanel)fusionNotificationsPanel.hidden=!fusionNotificationsPanel.hidden;
-      if(fusionMenuPanel)fusionMenuPanel.hidden=true;
-      if(!fusionNotificationsPanel?.hidden)window.NOVANODPush?.markAllRead?.();
-      window.NOVANODPush?.unlockSound?.();
-    });
     fusionMenuButton?.addEventListener('click',()=>{
       if(fusionMenuPanel)fusionMenuPanel.hidden=!fusionMenuPanel.hidden;
       if(fusionNotificationsPanel)fusionNotificationsPanel.hidden=true;
@@ -2595,6 +2577,7 @@
               },
               body: JSON.stringify({
                 body: JSON.stringify({ deliveryChannel }),
+                headers: { 'content-type': 'application/json' },
                 async: false,
                 path: '/',
                 method: 'POST'
@@ -2631,7 +2614,7 @@
           }
           ticketConfirmationMessage.textContent = deliveryChannel === 'email'
             ? (result.pending ? 'Votre ticket a été créé. La confirmation de livraison par e-mail est en attente pour ' + (result.email || 'votre adresse e-mail') + '. Ne relancez pas la réservation.' : 'Votre ticket a été envoyé à ' + (result.email || 'votre adresse e-mail') + '. Vérifiez votre boîte de réception.')
-            : 'Votre ticket est disponible dans les notifications du site NOVANOD. Ouvrez la cloche de notification pour le consulter.';
+            : 'Votre ticket est disponible dans les notifications du site NOVANOD. Ouvrez le menu puis « Notifications Push » pour le consulter.';
           ticketConfirmation.classList.add('is-visible');
           ticketConfirmation.setAttribute('aria-hidden', 'false');
           history.pushState({ view: 'ticket-confirmation' }, '', '#ticket-confirmation');
@@ -2737,23 +2720,7 @@
     }
 
     function updateNotificationIndicator() {
-      const badge = document.querySelector('#fusion-notification-bell .notification-count');
-      const bell = document.getElementById('fusion-notification-bell');
-      const unread = readPushHistory().filter(item => !item.read).length;
-      if (badge) {
-        badge.textContent = unread > 99 ? '99+' : String(unread);
-        badge.classList.toggle('has-count', unread > 0);
-      }
-      if (bell) {
-        bell.classList.toggle('is-muted', !notificationSoundEnabled);
-        bell.setAttribute('aria-label', 'Notifications, sound ' + (notificationSoundEnabled ? 'on' : 'off') + ', ' + unread + ' unread');
-        bell.title = 'Notifications — sound ' + (notificationSoundEnabled ? 'on' : 'off');
-      }
-      const soundToggle = document.getElementById('push-sound-toggle');
-      if (soundToggle) {
-        soundToggle.textContent = notificationSoundEnabled ? 'Sonnerie activée' : 'Sonnerie désactivée';
-        soundToggle.setAttribute('aria-pressed', String(notificationSoundEnabled));
-      }
+      // Le compteur de cloche est retiré ; l'historique reste accessible depuis le menu.
     }
 
     async function unlockNotificationSound() {
