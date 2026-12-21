@@ -2588,9 +2588,8 @@
           ticketConfirmationNumber.textContent = result.ticketNumber || '';
           ticketConfirmationNumber.hidden = !result.ticketNumber;
           const ticketMessage = result.notificationMessage || 'BIENVENUE CHEZ NOVANOD ⭐‼️\n\nUne utopie où vous EXISTEZ COMME VOUS ÊTES. Si ça vous ressemble, vous appartenez déjà à NOVANOD ❤️\n\nVous êtes invité·e à NOD’S ROOM, une expérience éphémère de 4 heures.\n\nTrouvez votre carte d\'invitation ci-jointe — gardez-la prête à l\'entrée.\n\nNOD vous attend.\n\nDate : 29 décembre 2026\nHeures : de 16h à 20h\nLieu : Gallery Loft Lab';
-          const ticketHistory = JSON.parse(localStorage.getItem('novanod_push_history') || '[]');
-          if (result.ticketNumber && !ticketHistory.some(item => item.id === 'ticket-' + result.ticketNumber)) {
-            ticketHistory.unshift({
+          if (result.ticketNumber) {
+            window.NOVANODPush?.addTicketNotification({
               id: 'ticket-' + result.ticketNumber,
               title: 'NOVANOD — ' + result.ticketNumber,
               body: ticketMessage,
@@ -2598,9 +2597,6 @@
               attachmentUrl: result.ticketAttachmentUrl || (APPWRITE_ENDPOINT + '/storage/buckets/novanod-ticket-images/files/ticket-' + encodeURIComponent(currentUser.$id) + '/view?project=' + encodeURIComponent(APPWRITE_PROJECT_ID)),
               downloaded: false
             });
-            localStorage.setItem('novanod_push_history', JSON.stringify(ticketHistory.slice(0, 20)));
-            renderPushHistory();
-            showPushToast('NOVANOD — ' + result.ticketNumber, ticketMessage);
           }
           ticketConfirmationMessage.textContent = result.pending
             ? 'Your ticket (' + (result.ticketNumber || 'NOVANOD') + ') has been created. Email confirmation is pending for ' + (result.email || 'your email address') + '. It is also listed in your NOVANOD notifications. Do not submit another reservation.'
@@ -2793,7 +2789,18 @@
       if (status) status.textContent = 'Notifications disconnected.';
     }
 
-    window.NOVANODPush = { start: startPush, stop: stopPush };
+    window.NOVANODPush = {
+      start: startPush,
+      stop: stopPush,
+      addTicketNotification(item) {
+        const history = JSON.parse(localStorage.getItem('novanod_push_history') || '[]');
+        if (history.some(existing => existing.id === item.id)) return;
+        history.unshift(item);
+        localStorage.setItem('novanod_push_history', JSON.stringify(history.slice(0, 20)));
+        renderPushHistory();
+        showPushToast(item.title, item.body);
+      }
+    };
     document.getElementById('btn-enable-push')?.addEventListener('click', startPush);
     window.addEventListener('novanod:authenticated', () => {
       const status = document.getElementById('push-connection-status');
