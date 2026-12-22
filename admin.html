@@ -1587,7 +1587,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
       <!-- ===== TICKETS ENVOYÉS ===== -->
       <div id="pane-tickets-sent" class="dash-pane"><div class="glass-card">
         <h3 class="card-title">Personnes ayant reçu leur ticket</h3>
-        <p class="hint">Seuls les envois confirmés sont listés. La signature est extraite du QR code signé ; la clé secrète reste confidentielle.</p>
+        <p class="hint">Tous les tickets enregistrés sont listés, avec leur état d’envoi. La signature est extraite du QR code signé ; la clé secrète reste confidentielle.</p>
         <div class="admin-toolbar"><button id="btn-refresh-sent-tickets" class="btn-3d btn-secondary" type="button">Actualiser la liste</button><button id="btn-export-sent-tickets" class="btn-3d" type="button" disabled>Télécharger la liste CSV</button><span id="sent-tickets-count" class="hint">0 ticket confirmé</span></div>
         <div id="sent-tickets-status" class="status-msg" role="status" aria-live="polite"></div>
         <div id="sent-tickets-list" class="admin-table-wrap"><div class="admin-note">Ouvre cet onglet pour charger les tickets confirmés.</div></div>
@@ -2652,10 +2652,10 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
     }
     function renderSentTickets(rows) {
       sentTicketRows = rows;
-      document.getElementById('sent-tickets-count').textContent = rows.length + (rows.length === 1 ? ' ticket confirmé' : ' tickets confirmés');
+      document.getElementById('sent-tickets-count').textContent = rows.length + (rows.length === 1 ? ' ticket enregistré' : ' tickets enregistrés');
       document.getElementById('btn-export-sent-tickets').disabled = !rows.length;
       const host = document.getElementById('sent-tickets-list');
-      if (!rows.length) { host.innerHTML = '<div class="admin-note">Aucun ticket dont l’envoi est confirmé pour le moment.</div>'; return; }
+      if (!rows.length) { host.innerHTML = '<div class="admin-note">Aucun ticket enregistré pour le moment.</div>'; return; }
       const body = rows.map(row => '<tr><td><b>' + escapeHtml([row.firstName,row.lastName].filter(Boolean).join(' ') || '—') + '</b></td><td>' + escapeHtml(row.email || '—') + '</td><td>' + escapeHtml(row.ticketNumber || '—') + '</td><td>' + escapeHtml(ticketStatusLabel(row)) + '</td><td>' + escapeHtml(formatDate(row.createdAt || row.$createdAt) || '—') + '</td><td><code style="white-space:normal;overflow-wrap:anywhere">' + escapeHtml(getQrSignature(row.qrPayload) || 'Signature absente') + '</code></td></tr>').join('');
       host.innerHTML = '<table class="admin-table"><thead><tr><th>Nom et prénom</th><th>E-mail</th><th>N° ticket</th><th>État</th><th>Date</th><th>Signature QR (HMAC-SHA256)</th></tr></thead><tbody>' + body + '</tbody></table>';
     }
