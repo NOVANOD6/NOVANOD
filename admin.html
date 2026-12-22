@@ -2302,6 +2302,38 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
     document.getElementById('security-event-search')?.addEventListener('input',renderSecurityEvents);
     document.getElementById('security-event-filter')?.addEventListener('change',renderSecurityEvents);
     let cachedUsers = [];
+    let cachedUserTickets = [];
+
+    async function refreshUserTickets() {
+      try {
+        const result = await adminCall('db_documents_list', {
+          databaseId: '6afc3afd003916eaca86',
+          collectionId: 'novanod_event_tickets'
+        });
+        cachedUserTickets = Array.isArray(result.documents) ? result.documents
+          : Array.isArray(result.rows) ? result.rows : [];
+      } catch (error) {
+        console.warn('[NOVANOD admin] Ticket list unavailable:', error);
+        cachedUserTickets = [];
+      }
+    }
+
+    function getUserTicket(user) {
+      const userId = String(user.$id || user.id || user.userId || '');
+      const email = String(user.email || '').trim().toLowerCase();
+      return cachedUserTickets.find(ticket =>
+        (ticket.userId && String(ticket.userId) === userId) ||
+        (ticket.email && String(ticket.email).trim().toLowerCase() === email)
+      ) || null;
+    }
+
+    function ticketStatusLabel(ticket) {
+      if (!ticket) return 'Aucun ticket';
+      if (ticket.emailSent === true && (!ticket.emailStatus || ticket.emailStatus === 'sent')) return 'Ticket envoyé';
+      if (ticket.emailStatus === 'failed' || ticket.deliveryStatus === 'failed' || ticket.emailError) return 'Échec d’envoi';
+      if (ticket.emailStatus === 'processing' || ticket.deliveryStatus === 'processing') return 'Envoi en traitement';
+      return 'Ticket créé · statut à vérifier';
+    }
 
     function normalizeUserRecord(user) {
       const prefs = user.prefs || {};
@@ -2323,7 +2355,10 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
       usersLoadedOnce = true;
       setStatus(usersStatus, 'Chargement des comptes...', 'info');
       try {
-        const result = await adminCall('list_users');
+        const [result] = await Promise.all([
+          adminCall('list_users'),
+          refreshUserTickets()
+        ]);
         const sourceUsers = Array.isArray(result.users) ? result.users : [...(result.buyers || []), ...(result.visitors || []), ...(result.unclassified || [])];
         cachedUsers = sourceUsers.map(normalizeUserRecord);
         const buyers = cachedUsers.filter(user => user.accountType === 'buyer').length;
@@ -2360,14 +2395,15 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
           '<td><b>' + loyaltyLabel + '</b><br><small>' + escapeHtml(activity) + '</small></td>' +
           '<td>' + escapeHtml(formatDate(u.lastVisitAt) || 'Non renseignée') + '</td>' +
           '<td>' + (u.verified ? 'Vérifié' : 'Non vérifié') + ' · ' + (u.status === false ? 'Bloqué' : 'Actif') + '<br><small>' + escapeHtml((u.labels || []).join(', ')) + '</small></td>' +
-          '<td>' + escapeHtml(formatDate(u.registeredAt)) + '</td><td>' +
+          '<td>' + escapeHtml(formatDate(u.registeredAt)) + '</td>' +
+          '<td>' + (getUserTicket(u) ? '<b>' + escapeHtml(getUserTicket(u).ticketNumber || 'Ticket attribué') + '</b><br><small>' + escapeHtml(ticketStatusLabel(getUserTicket(u))) + '</small>' : '—') + '</td><td>' +
           '<button class="admin-action" data-user-action="sessions" data-id="' + escapeHtml(u.id) + '">Sessions</button>' +
           '<button class="admin-action" data-user-action="edit" data-id="' + escapeHtml(u.id) + '">Modifier</button>' +
           '<button class="admin-action" data-user-action="labels" data-id="' + escapeHtml(u.id) + '">Labels</button>' +
           '<button class="admin-action" data-user-action="' + (u.status === false ? 'unblock' : 'block') + '" data-id="' + escapeHtml(u.id) + '">' + (u.status === false ? 'Débloquer' : 'Bloquer') + '</button>' +
           '<button class="admin-action danger" data-user-action="delete" data-id="' + escapeHtml(u.id) + '">Supprimer</button></td></tr>';
       }).join('');
-      host.innerHTML = '<table class="admin-table"><thead><tr><th>Utilisateur</th><th>Profil / origine</th><th>Fidélité</th><th>Activité</th><th>Statut</th><th>Inscription</th><th>Actions</th></tr></thead><tbody>' + htmlRows + '</tbody></table>';
+      host.innerHTML = '<table class="admin-table"><thead><tr><th>Utilisateur</th><th>Profil / origine</th><th>Fidélité</th><th>Activité</th><th>Statut</th><th>Inscription</th><th>Ticket</th><th>Actions</th></tr></thead><tbody>' + htmlRows + '</tbody></table>';
     }
     document.getElementById('user-search')?.addEventListener('input', renderUsersTable);
     document.getElementById('user-type-filter')?.addEventListener('change', renderUsersTable);
@@ -2620,19 +2656,19 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
       document.getElementById('btn-export-sent-tickets').disabled = !rows.length;
       const host = document.getElementById('sent-tickets-list');
       if (!rows.length) { host.innerHTML = '<div class="admin-note">Aucun ticket dont l’envoi est confirmé pour le moment.</div>'; return; }
-      const body = rows.map(row => '<tr><td><b>' + escapeHtml([row.firstName,row.lastName].filter(Boolean).join(' ') || '—') + '</b></td><td>' + escapeHtml(row.email || '—') + '</td><td>' + escapeHtml(row.ticketNumber || '—') + '</td><td>' + escapeHtml(formatDate(row.createdAt || row.$createdAt) || '—') + '</td><td><code style="white-space:normal;overflow-wrap:anywhere">' + escapeHtml(getQrSignature(row.qrPayload) || 'Signature absente') + '</code></td></tr>').join('');
-      host.innerHTML = '<table class="admin-table"><thead><tr><th>Nom et prénom</th><th>E-mail</th><th>N° ticket</th><th>Date</th><th>Signature QR (HMAC-SHA256)</th></tr></thead><tbody>' + body + '</tbody></table>';
+      const body = rows.map(row => '<tr><td><b>' + escapeHtml([row.firstName,row.lastName].filter(Boolean).join(' ') || '—') + '</b></td><td>' + escapeHtml(row.email || '—') + '</td><td>' + escapeHtml(row.ticketNumber || '—') + '</td><td>' + escapeHtml(ticketStatusLabel(row)) + '</td><td>' + escapeHtml(formatDate(row.createdAt || row.$createdAt) || '—') + '</td><td><code style="white-space:normal;overflow-wrap:anywhere">' + escapeHtml(getQrSignature(row.qrPayload) || 'Signature absente') + '</code></td></tr>').join('');
+      host.innerHTML = '<table class="admin-table"><thead><tr><th>Nom et prénom</th><th>E-mail</th><th>N° ticket</th><th>État</th><th>Date</th><th>Signature QR (HMAC-SHA256)</th></tr></thead><tbody>' + body + '</tbody></table>';
     }
     async function refreshSentTickets() {
       const status = document.getElementById('sent-tickets-status');
       setStatus(status, 'Chargement des tickets confirmés…', 'info');
       try {
-        const result = await adminCall('tablesdb_list_rows', { databaseId:'6afc3afd003916eaca86', tableId:'novanod_event_tickets' });
-        const all = Array.isArray(result.rows) ? result.rows : Array.isArray(result.documents) ? result.documents : [];
-        const confirmed = all.filter(row => row.emailSent === true && (!row.emailStatus || row.emailStatus === 'sent'));
-        confirmed.sort((a,b) => new Date(b.createdAt || b.$createdAt || 0) - new Date(a.createdAt || a.$createdAt || 0));
-        renderSentTickets(confirmed);
-        setStatus(status, confirmed.length + ' ticket(s) avec envoi confirmé chargé(s).', 'success');
+        const result = await adminCall('db_documents_list', { databaseId:'6afc3afd003916eaca86', collectionId:'novanod_event_tickets' });
+        const all = Array.isArray(result.documents) ? result.documents : Array.isArray(result.rows) ? result.rows : [];
+        const tickets = all.slice().sort((a,b) => new Date(b.createdAt || b.$createdAt || 0) - new Date(a.createdAt || a.$createdAt || 0));
+        renderSentTickets(tickets);
+        const confirmedCount = tickets.filter(row => row.emailSent === true && (!row.emailStatus || row.emailStatus === 'sent')).length;
+        setStatus(status, tickets.length + ' ticket(s) trouvé(s), dont ' + confirmedCount + ' e-mail(s) confirmé(s).', 'success');
       } catch (e) { renderSentTickets([]); setStatus(status, 'Impossible de charger la liste : ' + e.message, 'error'); }
     }
     document.getElementById('btn-refresh-sent-tickets')?.addEventListener('click', refreshSentTickets);
