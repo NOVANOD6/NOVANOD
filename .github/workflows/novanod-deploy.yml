@@ -9,6 +9,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: github-pages
@@ -38,11 +39,37 @@ jobs:
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v5
 
+      # A rerun can leave the previous github-pages artifact in the same run.
+      # deploy-pages requires exactly one artifact with this name.
+      - name: Nettoyer les anciens artefacts Pages de cette exécution
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifacts = await github.paginate(
+              github.rest.actions.listWorkflowRunArtifacts,
+              {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: context.runId,
+                per_page: 100
+              }
+            );
+            for (const artifact of artifacts) {
+              if (artifact.name === "github-pages") {
+                await github.rest.actions.deleteArtifact({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  artifact_id: artifact.id
+                });
+                core.info(`Deleted previous github-pages artifact ${artifact.id}`);
+              }
+            }
+
       - name: Préparer l'artefact statique
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-          # Keep the official default artifact name expected by deploy-pages.
+          name: github-pages
 
       - name: Déployer sur GitHub Pages
         id: deployment
