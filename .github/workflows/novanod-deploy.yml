@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for file in index.html admin.html privacy.html terms.html; do
+          for file in index.html admin.html privacy.html terms.html about.html sitemap.xml robots.txt; do
             test -s "$file" || { echo "::error::Fichier requis absent ou vide : $file"; exit 1; }
           done
           test -d .github/workflows
@@ -42,10 +42,8 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          # Keep the official default artifact name expected by deploy-pages.
 
       - name: Déployer sur GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
