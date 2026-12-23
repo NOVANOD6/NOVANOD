@@ -1532,7 +1532,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
           <h3 class="card-title">Envoyer un message</h3>
           <label class="form-label">Canal</label>
           <select id="message-channel" class="input-field">
-            <option value="email">E-mail</option><option value="sms">SMS</option><option value="push">Notification Push</option>
+            <option value="email">E-mail</option><option value="push">Notification Push</option>
           </select>
           <div class="admin-note">Sélectionne un ou plusieurs comptes dans la liste des utilisateurs NOVANOD. L’envoi sera effectué uniquement aux comptes cochés.</div>
           <div class="admin-toolbar" style="margin-bottom:8px">
@@ -1563,7 +1563,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
             <option value="nova_security">nova_security — Alertes de sécurité</option>
             <option value="nova_clients">nova_clients — Notifications clients</option>
           </select>
-          <div id="message-topic-note" class="admin-note">E-mail : sélectionne les comptes cochés ci-dessus. Les Topics Appwrite sont disponibles pour les SMS ; l’e-mail utilise les comptes cochés.</div>
+          <div id="message-topic-note" class="admin-note">E-mail : sélectionne les comptes cochés ci-dessus. Les notifications Push peuvent cibler les comptes cochés ou un Topic Appwrite.</div>
           <div id="message-email-compose">
             <label class="form-label" for="message-subject">Subject — Objet de l’e-mail *</label>
             <input id="message-subject" class="input-field" placeholder="Objet de l’e-mail">
@@ -1579,14 +1579,10 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
             <textarea id="message-push-body" class="input-field" maxlength="1000" placeholder="Message affiché sur l’appareil"></textarea>
             <div class="admin-note">Destinataires : comptes cochés ou Topic Appwrite. Chaque appareil doit être abonné à Appwrite Push.</div>
           </div>
-          <div id="message-sms-compose" hidden>
-            <label class="form-label" for="message-content-sms">Content — Contenu SMS *</label>
-            <textarea id="message-content-sms" class="input-field" maxlength="1600" placeholder="Texte du SMS"></textarea>
-          </div>
           <button id="btn-send-message" class="btn-3d">Envoyer via Appwrite Messaging</button>
           <div id="messaging-status" class="status-msg"></div>
           <div id="messaging-output" class="admin-output">Les réponses du service de messagerie apparaîtront ici.</div>
-          <div class="admin-note">Tous les canaux utilisent le Topic Appwrite sélectionné : nova_admin, nova_security ou nova_clients. Un message accepté n’est pas une preuve de livraison : contrôle deliveredAt, deliveredTotal et deliveryErrors dans le résultat. La réception dépend des abonnements actifs et des fournisseurs configurés dans Appwrite Messaging.</div>
+          <div class="admin-note">L’e-mail utilise les cibles e-mail Appwrite ; la notification Push utilise uniquement le service Push et les abonnements des appareils. Un message accepté n’est pas une preuve de livraison : contrôle deliveredAt, deliveredTotal et deliveryErrors dans le résultat.</div>
         </div>
       </div>
 
@@ -2845,9 +2841,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
           : channel==='email' ? document.getElementById('message-subject').value.trim() : '';
         const content=channel==='push'
           ? document.getElementById('message-push-body').value.trim()
-          : channel==='sms'
-            ? document.getElementById('message-content-sms').value.trim()
-            : document.getElementById('message-content').value.trim();
+          : document.getElementById('message-content').value.trim();
         const html=channel==='email' && document.getElementById('message-html-mode').checked;
         const topicLabels={nova_admin:'administrateurs',nova_security:'sécurité',nova_clients:'clients'};
         const selectedUsers=getSelectedMessageUsers();
@@ -2858,7 +2852,6 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
         if(channel==='push' && !subject) throw new Error('Le titre de la notification Push est obligatoire.');
         if(channel==='push' && subject.length>100) throw new Error('Le titre Push ne doit pas dépasser 100 caractères.');
         if(channel==='push' && content.length>1000) throw new Error('Le corps Push ne doit pas dépasser 1000 caractères.');
-        if(channel==='sms' && content.length>1600) throw new Error('Le SMS ne doit pas dépasser 1600 caractères.');
         const useTopic=channel!=='email' && !!topicId;
         if(useTopic && !topicLabels[topicId]) throw new Error('Sélectionne un Topic NOVANOD valide.');
         if(!useTopic && !userIds.length) throw new Error(channel==='email'?'Pour envoyer un e-mail, coche au moins un utilisateur dans la liste. Les Topics ne sont pas utilisés pour les e-mails.':'Sélectionne au moins un utilisateur ou un Topic.');
@@ -2890,18 +2883,17 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
     });
     function updateMessagingComposer() {
       const channel=document.getElementById('message-channel').value;
-      const email=channel==='email', push=channel==='push', sms=channel==='sms';
+      const email=channel==='email', push=channel==='push';
       document.getElementById('message-email-fields').hidden=!email;
       document.getElementById('message-email-compose').hidden=!email;
       document.getElementById('message-push-compose').hidden=!push;
-      document.getElementById('message-sms-compose').hidden=!sms;
       document.getElementById('message-html-mode').disabled=!email;
       const topicSelect=document.getElementById('message-topic-id');
       const topicNote=document.getElementById('message-topic-note');
       if(topicSelect){topicSelect.disabled=email;if(email)topicSelect.value='';}
       if(topicNote)topicNote.textContent=email
         ? 'E-mail : sélectionne les comptes cochés ci-dessus. Le serveur crée ou réutilise automatiquement une cible e-mail Appwrite pour chaque compte. Les Topics ne sont pas utilisés pour les e-mails.'
-        : 'Push / SMS : choisis un Topic Appwrite ou laisse « Utilisateurs cochés ci-dessus » pour cibler les comptes sélectionnés. Pour Push, chaque appareil doit être abonné.';
+        : 'Push : choisis un Topic Appwrite ou laisse « Utilisateurs cochés ci-dessus » pour cibler les comptes sélectionnés. Chaque appareil doit être abonné.';
     }
 
 
