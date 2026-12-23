@@ -2935,11 +2935,12 @@
         push.onClose(() => { active = false; if (status) status.textContent = 'Push connection interrupted.'; });
         push.onError((error) => { if (status) status.textContent = 'Push connection error: ' + (error?.message || error); });
         await push.subscribe((message) => {
+          // Sans topic explicite, Appwrite abonne déjà ce canal au topic privé
+          // users/<USER_ID>. Le payload standard ne contient donc pas recipientUserId :
+          // filtrer sur ce champ supprimait tous les messages légitimes.
           let payload = {};
           try { payload = JSON.parse(message.data || '{}'); } catch { payload = { notification: { body: message.data || '' } }; }
           const notification = payload.notification || {};
-          const recipientId = payload.recipientUserId || payload.userId || payload.data?.recipientUserId || payload.data?.userId;
-          if (!recipientId || recipientId !== activeUserId) return;
           const item = {
             id: payload.messageId || crypto.randomUUID(),
             title: notification.title || 'NOVANOD message',
