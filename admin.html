@@ -456,6 +456,9 @@
     .info-row .v { color: var(--text-red); word-break: break-all; text-align: right; }
   
 
+    /* Respecte l’attribut hidden même si une règle de mise en page définit display. */
+    [hidden] { display: none !important; }
+
     /* NOVANOD responsive admin shell */
     body { align-items: stretch; justify-content: flex-start; padding: clamp(10px, 2vw, 28px); }
     .admin-wrapper { max-width: 1480px; margin: 0 auto; }
@@ -1544,7 +1547,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
             <span id="message-selected-count" class="hint" style="margin:0">0 destinataire sélectionné</span>
           </div>
           <div id="message-users-list" class="user-list" style="max-height:260px"><div class="hint">Connecte-toi puis charge la liste des utilisateurs.</div></div>
-          <div id="message-email-fields">
+          <div id="message-email-fields" hidden>
             <div class="admin-note"><strong>Procédure Appwrite — E-mail.</strong> Appwrite utilise une cible e-mail active. Les champs CC/BCC ci-dessous attendent des identifiants de cibles Appwrite, pas des adresses libres.</div>
             <div class="admin-form-grid">
               <div><label class="form-label" for="message-admin-user-id">User (administrateur connecté)</label><input id="message-admin-user-id" class="input-field" type="text" readonly placeholder="Chargement de l’utilisateur…"></div>
@@ -1564,7 +1567,7 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
             <option value="nova_clients">nova_clients — Notifications clients</option>
           </select>
           <div id="message-topic-note" class="admin-note">E-mail : sélectionne les comptes cochés ci-dessus. Les notifications Push peuvent cibler les comptes cochés ou un Topic Appwrite.</div>
-          <div id="message-email-compose">
+          <div id="message-email-compose" hidden>
             <label class="form-label" for="message-subject">Subject — Objet de l’e-mail *</label>
             <input id="message-subject" class="input-field" placeholder="Objet de l’e-mail">
             <label class="form-label" for="message-content">Content — Contenu de l’e-mail *</label>
@@ -2895,6 +2898,10 @@ body{background:radial-gradient(ellipse at 14% 0%,#fff8b5 0%,#FFFBD0 55%,#f6e9b1
         ? 'E-mail : sélectionne les comptes cochés ci-dessus. Le serveur crée ou réutilise automatiquement une cible e-mail Appwrite pour chaque compte. Les Topics ne sont pas utilisés pour les e-mails.'
         : 'Push : choisis un Topic Appwrite ou laisse « Utilisateurs cochés ci-dessus » pour cibler les comptes sélectionnés. Chaque appareil doit être abonné.';
     }
+
+    // Synchronise réellement l'interface au changement de canal et au chargement.
+    document.getElementById('message-channel')?.addEventListener('change', updateMessagingComposer);
+    updateMessagingComposer();
 
 
 
