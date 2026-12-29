@@ -150,7 +150,7 @@
       filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
     }
 
-    /* Séparateur horizontal entre les cases produits */
+    /* Séparateur horizontal pleine largeur entre les cases produits */
     .product-row-divider {
       border-bottom: 1.5px solid #C87D89;
     }
@@ -171,9 +171,9 @@
   <div id="top-anchor" class="w-full max-w-[460px] bg-white min-h-screen shadow-xl relative flex flex-col border-x border-neutral-200">
 
     <!-- ========================================================= -->
-    <!-- BARRE DE NAVIGATION SUPÉRIEURE SUPERPOSÉE                  -->
+    <!-- BARRE DE NAVIGATION SUPÉRIEURE FIXE                       -->
     <!-- ========================================================= -->
-    <header class="absolute top-0 left-0 right-0 z-30 flex items-center justify-between px-4 pt-3.5 pb-3 select-none bg-gradient-to-b from-black/45 via-black/15 to-transparent">
+    <header class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-40 flex items-center justify-between px-4 pt-3.5 pb-3 select-none bg-gradient-to-b from-black/55 via-black/25 to-transparent">
       <!-- Groupe gauche : Bouton 3 points + 3 lignes & Loupe -->
       <div class="flex items-center gap-3.5">
         <button id="menu-btn" type="button" aria-label="Ouvrir le menu" class="p-1 text-[#F6E6A5] hover:opacity-80 active:scale-95 transition top-icon-shadow">
@@ -245,12 +245,15 @@
         />
       </section>
 
-      <!-- Section titre NOD'S WARDROBE et filtres TOUT / DISPONIBLE -->
+      <!-- Section titre NOD'S WARDROBE (image L1.png) et filtres TOUT / DISPONIBLE -->
       <section class="bg-[#F7F7F7] pt-7 pb-6 px-4 text-center border-b border-neutral-300">
-        <h1 class="text-[#EE2B47] font-extrabold text-[17px] tracking-[0.04em] uppercase flex items-center justify-center select-none">
-          <span class="script-initial">N</span><span>OD'S&nbsp;</span>
-          <span class="script-initial">W</span><span>ARDROBE</span>
-        </h1>
+        <div class="flex items-center justify-center select-none">
+          <img
+            src="L1.png"
+            alt="NOD'S WARDROBE"
+            class="h-[22px] sm:h-[25px] w-auto object-contain mx-auto block"
+          />
+        </div>
 
         <div class="mt-4 flex items-center justify-center gap-2.5">
           <button id="filter-all" type="button" class="nod-btn nod-btn-active px-3.5 py-1.5">
@@ -262,8 +265,8 @@
         </div>
       </section>
 
-      <!-- Grille verticale des 4 cases produits (B.png, C.png, D.png, E.png) -->
-      <main id="wardrobe-grid" class="bg-[#F5F5F5] px-7 flex-1">
+      <!-- Grille verticale des 4 cases produits (B.png, C.png, D.png, E.png) pleine largeur sans traits verticaux -->
+      <main id="wardrobe-grid" class="bg-[#F5F5F5] w-full flex-1">
         <!-- Injecté dynamiquement par JavaScript -->
       </main>
     </div>
@@ -306,16 +309,16 @@
         </button>
       </section>
 
-      <!-- Section inférieure du produit (B1.png sans flèches + tailles + panier + stock + description) -->
+      <!-- Section inférieure du produit (B1.png agrandi sans flèches + tailles + panier + stock + description) -->
       <section class="px-6 pt-7 pb-9 bg-[#F7F7F7] border-t border-neutral-800">
-        <!-- Miniature du bas (B1.png sans flèches latérales) -->
+        <!-- Miniature du bas agrandie (B1.png sans flèches latérales) -->
         <div class="w-full flex items-center justify-center mb-6">
-          <div class="w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center">
+          <div class="w-full max-w-[340px] h-52 sm:h-60 flex items-center justify-center">
             <img
               id="detail-thumb-img"
               src="B1.png"
               alt="Miniature du produit"
-              class="max-w-full max-h-full object-contain transition-opacity duration-200"
+              class="w-full h-full object-contain transition-opacity duration-200"
             />
           </div>
         </div>
@@ -626,7 +629,7 @@
 
       if (filtered.length === 0) {
         gridEl.innerHTML = `
-          <div class="bg-white border-x border-neutral-300 py-14 px-6 text-center text-xs text-neutral-500">
+          <div class="bg-white py-14 px-6 text-center text-xs text-neutral-500">
             Aucune pièce disponible ne correspond à votre sélection.
           </div>
         `;
@@ -640,7 +643,7 @@
         return `
           <article
             onclick="openProductPage('${product.id}')"
-            class="relative bg-white border-x border-neutral-300 ${isLast ? '' : 'product-row-divider'} pt-6 pb-5 px-4 flex flex-col items-center cursor-pointer group transition-colors hover:bg-neutral-50/70"
+            class="relative w-full bg-white ${isLast ? '' : 'border-b-[1.5px] border-[#C87D89]'} pt-6 pb-5 px-4 flex flex-col items-center cursor-pointer group transition-colors hover:bg-neutral-50/70"
           >
             ${isSoldOut ? `
               <div class="w-full text-center mb-1.5">
