@@ -424,15 +424,15 @@
 
       <!-- Zone inférieure : Miniature produit + Tailles + Boutons + Description + Accordéons -->
       <div class="bg-[#FFFFFF] border-t-[1.5px] border-[#47141E] px-6 pt-5 pb-9 flex-1 flex flex-col">
-        <!-- Miniature du modèle (flèches visibles uniquement si plusieurs couleurs existent) -->
-        <div class="relative w-full flex items-center justify-center py-2 mb-4">
-          <button id="detail-thumb-prev" type="button" aria-label="Couleur précédente" class="hidden absolute left-0 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full border border-[#EE2B47] bg-white text-[#EE2B47] flex items-center justify-center hover:bg-[#EE2B47] hover:text-white active:scale-90 transition-all z-10">
+        <!-- Miniature du modèle (flèches poussées vers l'extérieur pour ne pas toucher les vêtements) -->
+        <div class="relative w-full flex items-center justify-center py-2 mb-4 px-8">
+          <button id="detail-thumb-prev" type="button" aria-label="Couleur précédente" class="hidden absolute -left-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full border border-[#EE2B47] bg-white text-[#EE2B47] flex items-center justify-center hover:bg-[#EE2B47] hover:text-white active:scale-90 transition-all z-10">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
           </button>
 
-          <div class="w-full max-w-[330px] h-56 sm:h-64 flex items-center justify-center">
+          <div class="w-full max-w-[300px] h-56 sm:h-64 flex items-center justify-center">
             <img
               id="detail-thumb-img"
               src="B1.png"
@@ -441,7 +441,7 @@
             />
           </div>
 
-          <button id="detail-thumb-next" type="button" aria-label="Couleur suivante" class="hidden absolute right-0 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full border border-[#EE2B47] bg-white text-[#EE2B47] flex items-center justify-center hover:bg-[#EE2B47] hover:text-white active:scale-90 transition-all z-10">
+          <button id="detail-thumb-next" type="button" aria-label="Couleur suivante" class="hidden absolute -right-3.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full border border-[#EE2B47] bg-white text-[#EE2B47] flex items-center justify-center hover:bg-[#EE2B47] hover:text-white active:scale-90 transition-all z-10">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
