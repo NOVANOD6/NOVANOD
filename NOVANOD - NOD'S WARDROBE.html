@@ -164,7 +164,7 @@
       border-bottom-width: 1.5px;
     }
 
-    /* Boutons "-" et compteur de stock "20" : même hauteur et largeur */
+    /* Boutons "-" et compteur de stock "10" : même hauteur et largeur */
     .nod-btn-stock-action {
       width: 30px;
       height: 28px;
@@ -211,7 +211,7 @@
       user-select: none;
     }
 
-    /* Bouton RETOUR en bas de page avec effet d'enfoncement mécanique */
+    /* Bouton RETOUR et bouton Langue en bas de page avec effet d'enfoncement mécanique symétrique */
     .nod-btn-retour {
       background-color: #EE2B47;
       color: #FFFFFF;
@@ -258,10 +258,9 @@
       border-color: #47141E;
     }
 
-    /* Cartes produits en colonne unique : sans traits verticaux, ligne horizontale bord à bord */
+    /* Cartes produits en colonne unique : fond blanc pur sans lignes entre les tenues */
     .wardrobe-card {
       background-color: #FFFFFF;
-      border-bottom: 1.5px solid #C87D89;
       transition: background-color 0.2s ease;
       cursor: pointer;
     }
@@ -286,7 +285,7 @@
 <body class="min-h-screen flex justify-center bg-[#141414]">
 
   <!-- Conteneur mobile centré (460px max) -->
-  <div id="app-shell" class="w-full max-w-[460px] min-h-screen bg-[#FAF9F9] shadow-2xl relative flex flex-col justify-between overflow-x-hidden">
+  <div id="app-shell" class="w-full max-w-[460px] min-h-screen bg-[#FFFFFF] shadow-2xl relative flex flex-col justify-between overflow-x-hidden">
 
     <!-- ==================== BARRE DE NAVIGATION FIXE EN HAUT ==================== -->
     <header class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-40 px-4 pt-3.5 pb-3 flex items-center justify-between bg-gradient-to-b from-black/50 via-black/20 to-transparent pointer-events-none">
@@ -311,18 +310,18 @@
         </button>
       </div>
 
-      <!-- Centre : Logo image L.png (NOVANOD™) -->
+      <!-- Centre : Logo image L.png (NOVANOD™) taille légèrement réduite -->
       <button id="btn-logo-home" type="button" aria-label="Accueil NOVANOD" class="pointer-events-auto flex items-center justify-center hover:opacity-90 active:scale-95 transition-all">
         <img
           src="L.png"
           alt="NOVANOD™"
-          class="h-6 sm:h-7 w-auto max-w-[165px] object-contain drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]"
+          class="h-5 sm:h-5 w-auto max-w-[132px] object-contain drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)]"
         />
       </button>
 
-      <!-- Groupe Droite : Bouton Carte / Paiement + Bouton Panier -->
+      <!-- Groupe Droite : Bouton Carte / Profil + Bouton Panier -->
       <div class="flex items-center gap-3 pointer-events-auto">
-        <button id="btn-card" type="button" aria-label="Paiement et Devise" class="p-1.5 text-[#EE2B47] hover:scale-105 active:scale-95 transition-transform drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">
+        <button id="btn-card" type="button" aria-label="Profil et Paiement" class="p-1.5 text-[#EE2B47] hover:scale-105 active:scale-95 transition-transform drop-shadow-[0_1px_3px_rgba(0,0,0,0.65)]">
           <svg width="24" height="20" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect x="1.5" y="2.5" width="21" height="15" rx="3" stroke="#EE2B47" stroke-width="2.1"/>
             <circle cx="7.5" cy="10" r="2.1" fill="#EE2B47"/>
@@ -346,7 +345,7 @@
     </header>
 
     <!-- ==================== VUE 1 : ACCUEIL (NOD'S WARDROBE) ==================== -->
-    <main id="home-view" class="flex-1 flex flex-col">
+    <main id="home-view" class="flex-1 flex flex-col bg-[#FFFFFF]">
       <!-- Bannière principale A.png -->
       <section class="relative w-full bg-[#241315] overflow-hidden">
         <div class="w-full aspect-[3/3.45] max-h-[520px] relative overflow-hidden">
@@ -359,8 +358,8 @@
         </div>
       </section>
 
-      <!-- Section Titre NOD'S WARDROBE (L1.png) & Filtres -->
-      <section class="bg-[#FAF9F9] pt-6 pb-5 px-4 flex flex-col items-center border-b-[1.5px] border-[#C87D89]">
+      <!-- Section Titre NOD'S WARDROBE (L1.png) & Filtres sur fond blanc pur #FFFFFF -->
+      <section class="bg-[#FFFFFF] pt-6 pb-5 px-4 flex flex-col items-center">
         <div class="w-full flex items-center justify-center mb-4">
           <img
             src="L1.png"
@@ -380,7 +379,7 @@
         </div>
       </section>
 
-      <!-- Grille verticale pleine largeur (sans traits verticaux, lignes horizontales bord à bord) -->
+      <!-- Grille verticale pleine largeur sur fond blanc pur #FFFFFF sans lignes entre les tenues -->
       <section id="wardrobe-grid" class="w-full bg-[#FFFFFF] flex-1">
         <div id="products-container" class="grid grid-cols-1">
           <!-- Injecté dynamiquement par JS (B.png, C.png, D.png, E.png) -->
@@ -388,14 +387,14 @@
 
         <!-- Message si aucun article disponible -->
         <div id="empty-filter-msg" class="hidden py-14 px-6 text-center">
-          <p class="text-[#EE2B47] font-extrabold text-sm uppercase tracking-wider mb-1">Aucun article disponible</p>
-          <p class="text-[#47141E]/70 text-xs">Tous les modèles affichés sont actuellement en rupture de stock.</p>
+          <p id="empty-filter-title" class="text-[#EE2B47] font-extrabold text-sm uppercase tracking-wider mb-1">Aucun article disponible</p>
+          <p id="empty-filter-desc" class="text-[#47141E]/70 text-xs">Tous les modèles affichés sont actuellement en rupture de stock.</p>
         </div>
       </section>
     </main>
 
     <!-- ==================== VUE 2 : PAGE DÉTAIL PRODUIT ==================== -->
-    <section id="product-detail-view" class="hidden flex-1 flex-col bg-[#FAF9F9]">
+    <section id="product-detail-view" class="hidden flex-1 flex-col bg-[#FFFFFF]">
       <!-- Grande photo éditoriale en haut avec flèches gauche/droite -->
       <div class="relative w-full bg-[#1C1415] overflow-hidden">
         <div class="w-full aspect-[3/3.45] max-h-[520px] relative overflow-hidden">
@@ -424,7 +423,7 @@
       </div>
 
       <!-- Zone inférieure : Miniature produit + Tailles + Boutons + Description + Accordéons -->
-      <div class="bg-[#FAF9F9] border-t-[1.5px] border-[#47141E] px-6 pt-5 pb-9 flex-1 flex flex-col">
+      <div class="bg-[#FFFFFF] border-t-[1.5px] border-[#47141E] px-6 pt-5 pb-9 flex-1 flex flex-col">
         <!-- Miniature du modèle (flèches visibles uniquement si plusieurs couleurs existent) -->
         <div class="relative w-full flex items-center justify-center py-2 mb-4">
           <button id="detail-thumb-prev" type="button" aria-label="Couleur précédente" class="hidden absolute left-0 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full border border-[#EE2B47] bg-white text-[#EE2B47] flex items-center justify-center hover:bg-[#EE2B47] hover:text-white active:scale-90 transition-all z-10">
@@ -469,7 +468,7 @@
           </button>
 
           <span id="detail-stock-count" class="nod-stock-badge">
-            20
+            10
           </span>
         </div>
 
@@ -495,14 +494,14 @@
         <div class="flex flex-col items-start gap-2.5">
           <button id="btn-toggle-size-chart" type="button" class="nod-btn-info px-3.5 py-1.5 inline-flex items-center gap-1.5">
             <span class="text-[12px] leading-none font-bold">↓</span>
-            <span>Charte des tailles</span>
+            <span id="label-size-chart-btn">Charte des tailles</span>
           </button>
           <div id="panel-size-chart" class="hidden w-full bg-white border border-[#C87D89] rounded-lg p-3 text-[11.5px] text-[#47141E]">
             <div class="grid grid-cols-4 font-bold text-[#EE2B47] border-b border-[#E8D5D8] pb-1 mb-1.5">
-              <span>Taille</span>
-              <span>Poitrine</span>
-              <span>Longueur</span>
-              <span>Épaules</span>
+              <span id="sc-col-size">Taille</span>
+              <span id="sc-col-chest">Poitrine</span>
+              <span id="sc-col-length">Longueur</span>
+              <span id="sc-col-shoulders">Épaules</span>
             </div>
             <div class="grid grid-cols-4 py-0.5"><span>XS</span><span>50 cm</span><span>66 cm</span><span>45 cm</span></div>
             <div class="grid grid-cols-4 py-0.5"><span>S</span><span>53 cm</span><span>69 cm</span><span>47 cm</span></div>
@@ -513,12 +512,12 @@
 
           <button id="btn-toggle-wash-care" type="button" class="nod-btn-info px-3.5 py-1.5 inline-flex items-center gap-1.5">
             <span class="text-[12px] leading-none font-bold">↓</span>
-            <span>Lavage et repassage</span>
+            <span id="label-wash-care-btn">Lavage et repassage</span>
           </button>
           <div id="panel-wash-care" class="hidden w-full bg-white border border-[#C87D89] rounded-lg p-3 text-[11.5px] text-[#47141E] space-y-1">
-            <p>• Lavage en machine à froid (30°C maximum) sur l'envers.</p>
-            <p>• Ne pas utiliser d'eau de Javel ni de sèche-linge.</p>
-            <p>• Repassage doux à l'envers uniquement (ne pas repasser directement sur l'imprimé).</p>
+            <p id="wash-line-1">• Lavage en machine à froid (30°C maximum) sur l'envers.</p>
+            <p id="wash-line-2">• Ne pas utiliser d'eau de Javel ni de sèche-linge.</p>
+            <p id="wash-line-3">• Repassage doux à l'envers uniquement (ne pas repasser directement sur l'imprimé).</p>
           </div>
         </div>
       </div>
@@ -526,16 +525,37 @@
 
     <!-- ==================== PIED DE PAGE BORDEAUX ==================== -->
     <footer class="bg-[#47141E] text-[#EE2B47] pt-8 pb-5 px-8 flex flex-col items-center">
-      <!-- Bouton RETOUR (sans flèche à gauche, avec effet d'enfoncement mécanique) -->
-      <button id="btn-footer-retour" type="button" class="nod-btn-retour px-12 py-2.5 mb-8">
-        RETOUR
-      </button>
+      <!-- Ligne symétrique : Bouton RETOUR + Bouton Langue EN ^ alignés parfaitement -->
+      <div class="w-full max-w-[360px] flex items-center justify-center gap-3 mb-8 relative">
+        <button id="btn-footer-retour" type="button" class="nod-btn-retour flex-1 h-[42px] px-4 inline-flex items-center justify-center">
+          RETOUR
+        </button>
+
+        <div class="relative flex-1">
+          <button id="btn-footer-lang" type="button" aria-label="Changer la langue" class="nod-btn-retour w-full h-[42px] px-4 inline-flex items-center justify-center gap-1.5">
+            <span id="lang-btn-code">EN</span>
+            <span id="lang-btn-caret" class="text-[11px] leading-none transition-transform duration-150">^</span>
+          </button>
+
+          <!-- Sélecteur de langue dépliable au-dessus du bouton -->
+          <div id="lang-dropdown" class="hidden absolute bottom-full mb-2 right-0 w-full min-w-[140px] bg-white border-[1.5px] border-[#EE2B47] rounded-lg shadow-xl overflow-hidden z-30">
+            <button type="button" data-lang="fr" class="lang-option w-full px-3.5 py-2.5 text-left text-xs font-extrabold text-[#47141E] hover:bg-[#EE2B47]/10 flex items-center justify-between border-b border-[#F0E6E8]">
+              <span>Français (FR)</span>
+              <span id="check-lang-fr" class="text-[#EE2B47]">✓</span>
+            </button>
+            <button type="button" data-lang="en" class="lang-option w-full px-3.5 py-2.5 text-left text-xs font-extrabold text-[#47141E] hover:bg-[#EE2B47]/10 flex items-center justify-between">
+              <span>English (EN)</span>
+              <span id="check-lang-en" class="hidden text-[#EE2B47]">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
 
       <!-- Deux colonnes : INFORMATIONS et SOCIAL -->
       <div class="w-full max-w-[360px] grid grid-cols-2 gap-6 mb-7 text-left">
         <!-- Colonne Gauche : INFORMATIONS -->
         <div>
-          <h3 class="font-extrabold text-[12px] tracking-wider uppercase text-[#EE2B47] mb-2">
+          <h3 id="footer-info-heading" class="font-extrabold text-[12px] tracking-wider uppercase text-[#EE2B47] mb-2">
             INFORMATIONS
           </h3>
           <ul class="space-y-1.5 text-[12.5px] font-normal text-[#EE2B47]">
@@ -554,7 +574,7 @@
 
         <!-- Colonne Droite : SOCIAL -->
         <div class="pl-4">
-          <h3 class="font-extrabold text-[12px] tracking-wider uppercase text-[#EE2B47] mb-2">
+          <h3 id="footer-social-heading" class="font-extrabold text-[12px] tracking-wider uppercase text-[#EE2B47] mb-2">
             SOCIAL
           </h3>
           <ul class="space-y-1.5 text-[12.5px] font-normal text-[#EE2B47]">
@@ -583,7 +603,7 @@
       </div>
 
       <!-- Mention légale -->
-      <p class="text-[10.5px] text-[#A83246] tracking-wide text-center">
+      <p id="footer-copyright" class="text-[10.5px] text-[#A83246] tracking-wide text-center">
         ©2026 NOVANOD™, all rights reserved
       </p>
     </footer>
@@ -593,27 +613,27 @@
   <!-- ==================== TIROIR MENU LATÉRAL ==================== -->
   <div id="menu-drawer" class="fixed inset-0 z-50 hidden">
     <div id="menu-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-[1px]"></div>
-    <div class="relative w-[280px] max-w-[82vw] h-full bg-[#FAF9F9] shadow-2xl p-6 flex flex-col justify-between">
+    <div class="relative w-[280px] max-w-[82vw] h-full bg-[#FFFFFF] shadow-2xl p-6 flex flex-col justify-between">
       <div>
         <div class="flex items-center justify-between pb-5 border-b border-[#E5D5D8]">
           <span class="font-black text-lg tracking-tight text-[#EE2B47]">NOVANOD™</span>
           <button id="close-menu" type="button" class="w-8 h-8 rounded-full bg-[#47141E] text-white flex items-center justify-center text-sm font-bold">✕</button>
         </div>
         <nav class="mt-6 flex flex-col gap-3">
-          <button type="button" data-nav="all" class="menu-nav-btn text-left py-2.5 px-3 rounded-lg font-extrabold text-sm text-[#EE2B47] hover:bg-[#EE2B47]/10 transition-colors">
+          <button id="menu-nav-all" type="button" data-nav="all" class="menu-nav-btn text-left py-2.5 px-3 rounded-lg font-extrabold text-sm text-[#EE2B47] hover:bg-[#EE2B47]/10 transition-colors">
             NOD'S WARDROBE (TOUT)
           </button>
-          <button type="button" data-nav="available" class="menu-nav-btn text-left py-2.5 px-3 rounded-lg font-extrabold text-sm text-[#47141E] hover:bg-[#EE2B47]/10 transition-colors">
+          <button id="menu-nav-available" type="button" data-nav="available" class="menu-nav-btn text-left py-2.5 px-3 rounded-lg font-extrabold text-sm text-[#47141E] hover:bg-[#EE2B47]/10 transition-colors">
             ARTICLES DISPONIBLES
           </button>
-          <button type="button" data-nav="about" class="menu-nav-btn text-left py-2.5 px-3 rounded-lg font-extrabold text-sm text-[#47141E] hover:bg-[#EE2B47]/10 transition-colors">
+          <button id="menu-nav-about" type="button" data-nav="about" class="menu-nav-btn text-left py-2.5 px-3 rounded-lg font-extrabold text-sm text-[#47141E] hover:bg-[#EE2B47]/10 transition-colors">
             À PROPOS DE NOVANOD
           </button>
         </nav>
       </div>
       <div class="pt-4 border-t border-[#E5D5D8] text-[11px] text-[#47141E]/70">
-        <p class="font-bold text-[#EE2B47]">JUST AS YOU ARE</p>
-        <p class="mt-1">Collection officielle NOVANOD™</p>
+        <p class="font-bold text-[#EE2B47]">EXIST AS YOU ARE</p>
+        <p id="menu-collection-sub" class="mt-1">Collection officielle NOVANOD™</p>
       </div>
     </div>
   </div>
@@ -639,34 +659,120 @@
     </div>
   </div>
 
-  <!-- ==================== MODALE DEVISE / PAIEMENT ==================== -->
+  <!-- ==================== MODALE PROFIL (NOM / PSEUDO & MODALITÉ DE PAIEMENT) ==================== -->
   <div id="card-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center px-4">
     <div id="card-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-[1px]"></div>
-    <div class="relative w-full max-w-[380px] bg-white rounded-2xl shadow-2xl border border-[#C87D89] p-5 text-center">
-      <h3 class="font-black text-base text-[#EE2B47] uppercase mb-1">Devise & Paiement</h3>
-      <p class="text-xs text-[#47141E]/75 mb-4">Choisissez votre devise d'affichage pour la boutique :</p>
-      <div class="grid grid-cols-3 gap-2 mb-4">
-        <button type="button" data-currency="CFA" class="currency-btn nod-btn-filter nod-btn-active py-2">FCFA</button>
-        <button type="button" data-currency="EUR" class="currency-btn nod-btn-filter nod-btn-inactive py-2">EUR (€)</button>
-        <button type="button" data-currency="USD" class="currency-btn nod-btn-filter nod-btn-inactive py-2">USD ($)</button>
+    <div class="relative w-full max-w-[400px] bg-white rounded-2xl shadow-2xl border border-[#C87D89] p-5">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#F0E6E8]">
+        <div>
+          <h3 id="profile-modal-title" class="font-black text-base text-[#EE2B47] uppercase">Profil & Paiement</h3>
+          <p id="profile-greeting" class="text-[11px] font-semibold text-[#47141E]/75">Bienvenue dans le District NOVANOD™</p>
+        </div>
+        <button id="close-card-x" type="button" class="w-7 h-7 rounded-full bg-[#47141E] text-white flex items-center justify-center text-xs font-bold">✕</button>
       </div>
-      <p class="text-[11px] text-[#47141E]/70 mb-4">Paiements acceptés : Mobile Money, Carte Bancaire & Paiement à la livraison.</p>
-      <button id="close-card" type="button" class="nod-btn-filter nod-btn-active w-full py-2">CONFIRMER</button>
+
+      <!-- Onglets prioritaires : Nom (pseudo) & Modalité de paiement -->
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <button id="tab-profile-pseudo" type="button" class="nod-btn-filter nod-btn-active py-2 text-[10.5px]">
+          NOM (PSEUDO)
+        </button>
+        <button id="tab-profile-payment" type="button" class="nod-btn-filter nod-btn-inactive py-2 text-[10.5px]">
+          MODALITÉ DE PAIEMENT
+        </button>
+      </div>
+
+      <!-- Volet 1 : Nom (pseudo) + Zone de livraison rapide -->
+      <div id="pane-profile-pseudo" class="space-y-3.5 text-left">
+        <div>
+          <label id="label-pseudo-input" for="profile-pseudo-input" class="block text-[11px] font-extrabold uppercase text-[#47141E] mb-1">
+            Votre Nom ou Pseudo
+          </label>
+          <input
+            id="profile-pseudo-input"
+            type="text"
+            placeholder="Ex: NodRunner_229"
+            class="w-full px-3 py-2 text-xs font-semibold text-[#47141E] bg-[#FAF9F9] border border-[#C87D89] rounded-lg focus:outline-none focus:border-[#EE2B47]"
+          />
+        </div>
+
+        <div>
+          <label id="label-city-input" for="profile-city-input" class="block text-[11px] font-extrabold uppercase text-[#47141E] mb-1">
+            Ville / Quartier de livraison
+          </label>
+          <input
+            id="profile-city-input"
+            type="text"
+            placeholder="Ex: Cotonou, Haie Vive"
+            class="w-full px-3 py-2 text-xs font-semibold text-[#47141E] bg-[#FAF9F9] border border-[#C87D89] rounded-lg focus:outline-none focus:border-[#EE2B47]"
+          />
+        </div>
+
+        <button id="save-profile-btn" type="button" class="nod-btn-filter nod-btn-active w-full py-2.5">
+          ENREGISTRER MON PROFIL
+        </button>
+      </div>
+
+      <!-- Volet 2 : Modalité de paiement & Devise -->
+      <div id="pane-profile-payment" class="hidden space-y-3.5 text-left">
+        <div>
+          <p id="label-payment-method" class="text-[11px] font-extrabold uppercase text-[#47141E] mb-2">
+            Choisir une modalité de paiement
+          </p>
+          <div class="space-y-2">
+            <button type="button" data-pay="momo" class="pay-method-btn w-full p-2.5 rounded-lg border-[1.5px] border-[#EE2B47] bg-[#EE2B47]/5 flex items-center justify-between text-left">
+              <div>
+                <p class="text-xs font-extrabold text-[#47141E]">Mobile Money (MTN MoMo / Moov)</p>
+                <p id="pay-sub-momo" class="text-[10.5px] text-[#47141E]/70">Paiement mobile instantané</p>
+              </div>
+              <span class="pay-check text-xs font-black text-[#EE2B47]">✓</span>
+            </button>
+
+            <button type="button" data-pay="card" class="pay-method-btn w-full p-2.5 rounded-lg border border-[#C87D89] bg-white flex items-center justify-between text-left">
+              <div>
+                <p id="pay-title-card" class="text-xs font-extrabold text-[#47141E]">Carte Bancaire (Visa / Mastercard)</p>
+                <p id="pay-sub-card" class="text-[10.5px] text-[#47141E]/70">Transaction sécurisée</p>
+              </div>
+              <span class="pay-check hidden text-xs font-black text-[#EE2B47]">✓</span>
+            </button>
+
+            <button type="button" data-pay="cod" class="pay-method-btn w-full p-2.5 rounded-lg border border-[#C87D89] bg-white flex items-center justify-between text-left">
+              <div>
+                <p id="pay-title-cod" class="text-xs font-extrabold text-[#47141E]">Paiement à la livraison</p>
+                <p id="pay-sub-cod" class="text-[10.5px] text-[#47141E]/70">Réglez en espèces à réception</p>
+              </div>
+              <span class="pay-check hidden text-xs font-black text-[#EE2B47]">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <p id="label-currency-select" class="text-[11px] font-extrabold uppercase text-[#47141E] mb-1.5">
+            Devise d'affichage
+          </p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-currency="CFA" class="currency-btn nod-btn-filter nod-btn-active py-1.5">FCFA</button>
+            <button type="button" data-currency="EUR" class="currency-btn nod-btn-filter nod-btn-inactive py-1.5">EUR (€)</button>
+            <button type="button" data-currency="USD" class="currency-btn nod-btn-filter nod-btn-inactive py-1.5">USD ($)</button>
+          </div>
+        </div>
+
+        <button id="close-card" type="button" class="nod-btn-filter nod-btn-active w-full py-2">CONFIRMER</button>
+      </div>
     </div>
   </div>
 
   <!-- ==================== TIROIR PANIER ==================== -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden flex justify-end">
     <div id="cart-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-[1px]"></div>
-    <div class="relative w-full max-w-[380px] h-full bg-[#FAF9F9] shadow-2xl flex flex-col justify-between">
+    <div class="relative w-full max-w-[380px] h-full bg-[#FFFFFF] shadow-2xl flex flex-col justify-between">
       <div class="p-5 border-b border-[#E5D5D8] flex items-center justify-between bg-white">
-        <h3 class="font-black text-base text-[#EE2B47] uppercase">Votre Panier</h3>
+        <h3 id="cart-drawer-title" class="font-black text-base text-[#EE2B47] uppercase">Votre Panier</h3>
         <button id="close-cart" type="button" class="w-8 h-8 rounded-full bg-[#47141E] text-white flex items-center justify-center text-sm font-bold">✕</button>
       </div>
       <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
       <div class="p-5 border-t border-[#E5D5D8] bg-white">
         <div class="flex items-center justify-between mb-3">
-          <span class="text-xs font-bold uppercase text-[#47141E]">Total estimé</span>
+          <span id="cart-total-label" class="text-xs font-bold uppercase text-[#47141E]">Total estimé</span>
           <span id="cart-total-price" class="font-black text-base text-[#EE2B47]">0 FCFA</span>
         </div>
         <button id="checkout-btn" type="button" class="nod-btn-filter nod-btn-active w-full py-2.5">
@@ -682,7 +788,133 @@
   </div>
 
   <script>
-    // Base de données des articles (chaque déclinaison couleur possède ses propres images haut/bas et son stock)
+    // Dictionnaire bilingue FR / EN (les noms des tenues restent intacts)
+    const i18n = {
+      fr: {
+        filterAll: 'TOUT',
+        filterAvailable: 'DISPONIBLE',
+        emptyTitle: 'Aucun article disponible',
+        emptyDesc: 'Tous les modèles affichés sont actuellement en rupture de stock.',
+        soldOut: 'ÉPUISÉ',
+        addToCart: 'AJOUTER AU PANIER',
+        sizeChartBtn: 'Charte des tailles',
+        washCareBtn: 'Lavage et repassage',
+        scSize: 'Taille',
+        scChest: 'Poitrine',
+        scLength: 'Longueur',
+        scShoulders: 'Épaules',
+        wash1: "• Lavage en machine à froid (30°C maximum) sur l'envers.",
+        wash2: "• Ne pas utiliser d'eau de Javel ni de sèche-linge.",
+        wash3: "• Repassage doux à l'envers uniquement (ne pas repasser directement sur l'imprimé).",
+        retour: 'RETOUR',
+        langBtnLabel: 'EN',
+        infoHeading: 'INFORMATIONS',
+        footerSizeChart: 'Size chart',
+        footerContact: 'Contact',
+        socialHeading: 'SOCIAL',
+        copyright: '©2026 NOVANOD™, all rights reserved',
+        menuAll: "NOD'S WARDROBE (TOUT)",
+        menuAvailable: 'ARTICLES DISPONIBLES',
+        menuAbout: 'À PROPOS DE NOVANOD',
+        menuSub: 'Collection officielle NOVANOD™',
+        searchPlaceholder: 'Rechercher un modèle (ex: NOD CREAM, Burgundy...)',
+        searchClose: 'FERMER',
+        noSearchResult: 'Aucun résultat pour',
+        profileTitle: 'Profil & Paiement',
+        profileWelcome: 'Bienvenue dans le District NOVANOD™',
+        profileHello: 'Bienvenue,',
+        tabPseudo: 'NOM (PSEUDO)',
+        tabPayment: 'MODALITÉ DE PAIEMENT',
+        labelPseudo: 'Votre Nom ou Pseudo',
+        placeholderPseudo: 'Ex: NodRunner_229',
+        labelCity: 'Ville / Quartier de livraison',
+        placeholderCity: 'Ex: Cotonou, Haie Vive',
+        saveProfile: 'ENREGISTRER MON PROFIL',
+        profileSavedToast: 'Profil enregistré',
+        labelPayMethod: 'Choisir une modalité de paiement',
+        paySubMomo: 'Paiement mobile instantané',
+        payTitleCard: 'Carte Bancaire (Visa / Mastercard)',
+        paySubCard: 'Transaction sécurisée',
+        payTitleCod: 'Paiement à la livraison',
+        paySubCod: 'Réglez en espèces à réception',
+        labelCurrency: "Devise d'affichage",
+        confirmBtn: 'CONFIRMER',
+        cartTitle: 'Votre Panier',
+        cartEmpty: 'Votre panier est vide.',
+        cartTotal: 'Total estimé',
+        checkoutBtn: 'COMMANDER MAINTENANT',
+        addedToast: 'ajouté au panier',
+        removedToast: '1 unité retirée',
+        orderValidatedToast: 'Commande validée ! Merci pour votre confiance.',
+        currencyToast: 'Devise changée en',
+        langToast: 'Langue : Français',
+        sizeGuideToast: 'Guide des tailles : Coupe unisexe fidèle à la taille',
+        contactToast: 'Contact : @nod._.files sur Instagram & TikTok'
+      },
+      en: {
+        filterAll: 'ALL',
+        filterAvailable: 'AVAILABLE',
+        emptyTitle: 'No items available',
+        emptyDesc: 'All displayed styles are currently out of stock.',
+        soldOut: 'SOLD OUT',
+        addToCart: 'ADD TO CART',
+        sizeChartBtn: 'Size chart',
+        washCareBtn: 'Wash & care',
+        scSize: 'Size',
+        scChest: 'Chest',
+        scLength: 'Length',
+        scShoulders: 'Shoulders',
+        wash1: '• Machine wash cold (30°C max) inside out.',
+        wash2: '• Do not bleach or tumble dry.',
+        wash3: '• Cool iron on reverse only (do not iron directly on print).',
+        retour: 'BACK',
+        langBtnLabel: 'FR',
+        infoHeading: 'INFORMATION',
+        footerSizeChart: 'Size chart',
+        footerContact: 'Contact',
+        socialHeading: 'SOCIAL',
+        copyright: '©2026 NOVANOD™, all rights reserved',
+        menuAll: "NOD'S WARDROBE (ALL)",
+        menuAvailable: 'AVAILABLE ITEMS',
+        menuAbout: 'ABOUT NOVANOD',
+        menuSub: 'Official NOVANOD™ Collection',
+        searchPlaceholder: 'Search a piece (e.g. NOD CREAM, Burgundy...)',
+        searchClose: 'CLOSE',
+        noSearchResult: 'No results for',
+        profileTitle: 'Profile & Payment',
+        profileWelcome: 'Welcome to the NOVANOD™ District',
+        profileHello: 'Welcome,',
+        tabPseudo: 'NAME (USERNAME)',
+        tabPayment: 'PAYMENT METHOD',
+        labelPseudo: 'Your Name or Username',
+        placeholderPseudo: 'e.g. NodRunner_229',
+        labelCity: 'Delivery City / District',
+        placeholderCity: 'e.g. Cotonou, Haie Vive',
+        saveProfile: 'SAVE MY PROFILE',
+        profileSavedToast: 'Profile saved',
+        labelPayMethod: 'Choose a payment method',
+        paySubMomo: 'Instant mobile payment',
+        payTitleCard: 'Bank Card (Visa / Mastercard)',
+        paySubCard: 'Secure transaction',
+        payTitleCod: 'Cash on delivery',
+        paySubCod: 'Pay in cash upon delivery',
+        labelCurrency: 'Display currency',
+        confirmBtn: 'CONFIRM',
+        cartTitle: 'Your Cart',
+        cartEmpty: 'Your cart is empty.',
+        cartTotal: 'Estimated total',
+        checkoutBtn: 'CHECKOUT NOW',
+        addedToast: 'added to cart',
+        removedToast: '1 item removed',
+        orderValidatedToast: 'Order confirmed! Thank you for your trust.',
+        currencyToast: 'Currency switched to',
+        langToast: 'Language: English',
+        sizeGuideToast: 'Size guide: Unisex true-to-size fit',
+        contactToast: 'Contact: @nod._.files on Instagram & TikTok'
+      }
+    };
+
+    // Base de données des articles (stock réduit à 10 par produit/variante)
     const products = [
       {
         id: 'nod-cream',
@@ -697,11 +929,17 @@
             titleRegular: '',
             heroImages: ['AB1.png', 'AB2.png'],
             thumbImage: 'B1.png',
-            stock: 20,
-            descriptionHtml: `
-              <p class="font-bold text-[#2A0E13]">Tiré de l'épisode 2,</p>
-              <p>La NOD Cream incarne la douceur et l'authenticité brute avec une couleur osé parce que vous devez <strong class="font-extrabold">EXISTER TEL QUE VOUS ÊTES</strong> sans avoir peur d'être juger.</p>
-            `
+            stock: 10,
+            descriptionHtml: {
+              fr: `
+                <p class="font-bold text-[#2A0E13]">Tiré de l'épisode 2,</p>
+                <p>La NOD Cream incarne la douceur et l'authenticité brute avec une couleur osé parce que vous devez <strong class="font-extrabold">EXISTER TEL QUE VOUS ÊTES</strong> sans avoir peur d'être juger.</p>
+              `,
+              en: `
+                <p class="font-bold text-[#2A0E13]">Taken from Episode 2,</p>
+                <p>NOD Cream embodies softness and raw authenticity with a bold color because you must <strong class="font-extrabold">EXIST AS YOU ARE</strong> without fear of being judged.</p>
+              `
+            }
           }
         ]
       },
@@ -718,11 +956,17 @@
             titleRegular: '(Based)',
             heroImages: ['AC1.png', 'AC2.png'],
             thumbImage: 'C1.png',
-            stock: 20,
-            descriptionHtml: `
-              <p class="font-medium text-[#2A0E13] mb-2">Brut et fidèle à soi même,</p>
-              <p>C'est la <strong class="font-extrabold">pièce fondatrice de la garde robe</strong>. Avant le bruit, il y a la base. Ce vêtement représente <strong class="font-extrabold">les fondamentaux de NOD.</strong></p>
-            `
+            stock: 10,
+            descriptionHtml: {
+              fr: `
+                <p class="font-medium text-[#2A0E13] mb-2">Brut et fidèle à soi même,</p>
+                <p>C'est la <strong class="font-extrabold">pièce fondatrice de la garde robe</strong>. Avant le bruit, il y a la base. Ce vêtement représente <strong class="font-extrabold">les fondamentaux de NOD.</strong></p>
+              `,
+              en: `
+                <p class="font-medium text-[#2A0E13] mb-2">Raw and true to oneself,</p>
+                <p>It is the <strong class="font-extrabold">foundational piece of the wardrobe</strong>. Before the noise, there is the base. This garment represents <strong class="font-extrabold">the fundamentals of NOD.</strong></p>
+              `
+            }
           },
           {
             variantId: 'nods-tee-pink-wine',
@@ -730,11 +974,17 @@
             titleRegular: '(Pink Wine)',
             heroImages: ['AC21.png', 'AC22.png'],
             thumbImage: 'C2.png',
-            stock: 20,
-            descriptionHtml: `
-              <p class="font-medium text-[#2A0E13] mb-2">Mature et introspectif</p>
-              <p>La version <strong class="font-extrabold">"Pink wine"</strong> garde la chaleur de base et la fraîcheur du Bubblegum. Il incarne l'ambiance de fin de soirée, quand les lumières baissent dans le District ou le calme repose.</p>
-            `
+            stock: 10,
+            descriptionHtml: {
+              fr: `
+                <p class="font-medium text-[#2A0E13] mb-2">Mature et introspectif</p>
+                <p>La version <strong class="font-extrabold">"Pink wine"</strong> garde la chaleur de base et la fraîcheur du Bubblegum. Il incarne l'ambiance de fin de soirée, quand les lumières baissent dans le District ou le calme repose.</p>
+              `,
+              en: `
+                <p class="font-medium text-[#2A0E13] mb-2">Mature and introspective</p>
+                <p>The <strong class="font-extrabold">"Pink wine"</strong> version keeps the warmth of the base and the freshness of Bubblegum. It embodies the late-night vibe, when the lights dim in the District where calm settles.</p>
+              `
+            }
           },
           {
             variantId: 'nods-tee-bubblegum',
@@ -742,11 +992,17 @@
             titleRegular: '(Bubblegum)',
             heroImages: ['AC31.png', 'AC32.png'],
             thumbImage: 'C3.png',
-            stock: 20,
-            descriptionHtml: `
-              <p class="font-medium text-[#2A0E13] mb-2">Pop et frais</p>
-              <p>La version <strong class="font-extrabold">"Bubblegum"</strong> incarne la fraîcheur et un côté un peu imprévisible de NOD ; un clin d'œil assumé qui attire l'œil sans s'excuser.</p>
-            `
+            stock: 10,
+            descriptionHtml: {
+              fr: `
+                <p class="font-medium text-[#2A0E13] mb-2">Pop et frais</p>
+                <p>La version <strong class="font-extrabold">"Bubblegum"</strong> incarne la fraîcheur et un côté un peu imprévisible de NOD ; un clin d'œil assumé qui attire l'œil sans s'excuser.</p>
+              `,
+              en: `
+                <p class="font-medium text-[#2A0E13] mb-2">Pop and fresh</p>
+                <p>The <strong class="font-extrabold">"Bubblegum"</strong> version embodies freshness and a slightly unpredictable side of NOD; an unapologetic wink that catches the eye.</p>
+              `
+            }
           }
         ]
       },
@@ -763,10 +1019,15 @@
             titleRegular: '(Burgundy)',
             heroImages: ['AD1.png', 'AD2.png'],
             thumbImage: 'D1.png',
-            stock: 20,
-            descriptionHtml: `
-              <p>La version top du NOD'S TEE Pink wine incarne la maturité. Ce top vous permet de banaliser tout en portant le regard de la société et de quand même être vous même.</p>
-            `
+            stock: 10,
+            descriptionHtml: {
+              fr: `
+                <p>La version top du NOD'S TEE Pink wine incarne la maturité. Ce top vous permet de banaliser tout en portant le regard de la société et de quand même être vous même.</p>
+              `,
+              en: `
+                <p>The top version of NOD'S TEE Pink wine embodies maturity. This top lets you brush off society's gaze while still being yourself.</p>
+              `
+            }
           },
           {
             variantId: 'nod-top-pink',
@@ -774,10 +1035,15 @@
             titleRegular: '(Pink)',
             heroImages: ['AD21.png', 'AD22.png'],
             thumbImage: 'D2.png',
-            stock: 20,
-            descriptionHtml: `
-              <p>La version top du NOD'S TEE Bubblegum, vous permet de banaliser tout en le portant, le regard de la société et de quand même être vous même.</p>
-            `
+            stock: 10,
+            descriptionHtml: {
+              fr: `
+                <p>La version top du NOD'S TEE Bubblegum, vous permet de banaliser tout en le portant, le regard de la société et de quand même être vous même.</p>
+              `,
+              en: `
+                <p>The top version of NOD'S TEE Bubblegum lets you brush off society's gaze while wearing it and still being yourself.</p>
+              `
+            }
           }
         ]
       },
@@ -794,11 +1060,17 @@
             titleRegular: '(Based)',
             heroImages: ['AE1.png', 'AE2.png'],
             thumbImage: 'E1.png',
-            stock: 20,
-            descriptionHtml: `
-              <p class="font-medium text-[#2A0E13] mb-2">Explosif, fluide, libérateur</p>
-              <p>C'est l'état dans lequel NOD fait <strong class="font-extrabold">sa première figure skate</strong>. Il ressent vraiment de la liberté et quelque chose de nouveau.</p>
-            `
+            stock: 10,
+            descriptionHtml: {
+              fr: `
+                <p class="font-medium text-[#2A0E13] mb-2">Explosif, fluide, libérateur</p>
+                <p>C'est l'état dans lequel NOD fait <strong class="font-extrabold">sa première figure skate</strong>. Il ressent vraiment de la liberté et quelque chose de nouveau.</p>
+              `,
+              en: `
+                <p class="font-medium text-[#2A0E13] mb-2">Explosive, fluid, liberating</p>
+                <p>This is the state in which NOD lands <strong class="font-extrabold">his first skate trick</strong>. He truly feels freedom and something brand new.</p>
+              `
+            }
           },
           {
             variantId: 'nod-first-trick-orange',
@@ -806,12 +1078,19 @@
             titleRegular: '(Orange)',
             heroImages: ['AE21.png', 'AE22.png'],
             thumbImage: 'E2.png',
-            stock: 20,
-            descriptionHtml: `
-              <p class="font-medium text-[#2A0E13] mb-2">Explosif, fluide, libérateur</p>
-              <p class="mb-2">C'est l'état dans lequel NOD fait <strong class="font-extrabold">sa première figure skate</strong>. Il ressent vraiment de la liberté et quelque chose de nouveau.</p>
-              <p>La version orange caractérise son énergie et son explosivité.</p>
-            `
+            stock: 10,
+            descriptionHtml: {
+              fr: `
+                <p class="font-medium text-[#2A0E13] mb-2">Explosif, fluide, libérateur</p>
+                <p class="mb-2">C'est l'état dans lequel NOD fait <strong class="font-extrabold">sa première figure skate</strong>. Il ressent vraiment de la liberté et quelque chose de nouveau.</p>
+                <p>La version orange caractérise son énergie et son explosivité.</p>
+              `,
+              en: `
+                <p class="font-medium text-[#2A0E13] mb-2">Explosive, fluid, liberating</p>
+                <p class="mb-2">This is the state in which NOD lands <strong class="font-extrabold">his first skate trick</strong>. He truly feels freedom and something brand new.</p>
+                <p>The orange version characterizes his energy and explosiveness.</p>
+              `
+            }
           },
           {
             variantId: 'nod-first-trick-pink',
@@ -819,12 +1098,19 @@
             titleRegular: '(Pink)',
             heroImages: ['AE31.png', 'AE32.png'],
             thumbImage: 'E3.png',
-            stock: 20,
-            descriptionHtml: `
-              <p class="font-medium text-[#2A0E13] mb-2">Explosif, fluide, libérateur</p>
-              <p class="mb-2">C'est l'état dans lequel NOD fait <strong class="font-extrabold">sa première figure skate</strong>. Il ressent vraiment de la liberté et quelque chose de nouveau.</p>
-              <p>La version rose caractérise l'euphorie et le lâcher-prise de ce premier déclic.</p>
-            `
+            stock: 10,
+            descriptionHtml: {
+              fr: `
+                <p class="font-medium text-[#2A0E13] mb-2">Explosif, fluide, libérateur</p>
+                <p class="mb-2">C'est l'état dans lequel NOD fait <strong class="font-extrabold">sa première figure skate</strong>. Il ressent vraiment de la liberté et quelque chose de nouveau.</p>
+                <p>La version rose caractérise l'euphorie et le lâcher-prise de ce premier déclic.</p>
+              `,
+              en: `
+                <p class="font-medium text-[#2A0E13] mb-2">Explosive, fluid, liberating</p>
+                <p class="mb-2">This is the state in which NOD lands <strong class="font-extrabold">his first skate trick</strong>. He truly feels freedom and something brand new.</p>
+                <p>The pink version characterizes the euphoria and letting go of that first breakthrough.</p>
+              `
+            }
           },
           {
             variantId: 'nod-first-trick-turquoise',
@@ -832,21 +1118,41 @@
             titleRegular: '(Turquoise)',
             heroImages: ['AE41.png', 'AE42.png'],
             thumbImage: 'E4.png',
-            stock: 20,
-            descriptionHtml: `
-              <p class="font-medium text-[#2A0E13] mb-2">Explosif, fluide, libérateur</p>
-              <p class="mb-2">C'est l'état dans lequel NOD fait <strong class="font-extrabold">sa première figure skate</strong>. Il ressent vraiment de la liberté et quelque chose de nouveau.</p>
-              <p>La version turquoise dégage beaucoup plus de la sérénité et de la vitalité</p>
-            `
+            stock: 10,
+            descriptionHtml: {
+              fr: `
+                <p class="font-medium text-[#2A0E13] mb-2">Explosif, fluide, libérateur</p>
+                <p class="mb-2">C'est l'état dans lequel NOD fait <strong class="font-extrabold">sa première figure skate</strong>. Il ressent vraiment de la liberté et quelque chose de nouveau.</p>
+                <p>La version turquoise dégage beaucoup plus de la sérénité et de la vitalité</p>
+              `,
+              en: `
+                <p class="font-medium text-[#2A0E13] mb-2">Explosive, fluid, liberating</p>
+                <p class="mb-2">This is the state in which NOD lands <strong class="font-extrabold">his first skate trick</strong>. He truly feels freedom and something brand new.</p>
+                <p>The turquoise version radiates much more serenity and vitality.</p>
+              `
+            }
           }
         ]
       }
     ];
 
     // État global
+    let currentLang = 'fr';
     let currentFilter = 'all';
     let currentCurrency = 'CFA';
     let cart = [];
+    let userProfile = {
+      pseudo: '',
+      city: '',
+      paymentMethod: 'momo'
+    };
+
+    try {
+      const savedProfile = JSON.parse(localStorage.getItem('novanod_profile') || 'null');
+      if (savedProfile && typeof savedProfile === 'object') {
+        userProfile = { ...userProfile, ...savedProfile };
+      }
+    } catch (e) {}
 
     // État de la page détail
     let activeProductId = null;
@@ -879,6 +1185,82 @@
       }, 2400);
     }
 
+    // Application de la langue sur toute l'interface (sans traduire les noms des tenues)
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+
+      document.getElementById('filter-all').textContent = t.filterAll;
+      document.getElementById('filter-available').textContent = t.filterAvailable;
+      document.getElementById('empty-filter-title').textContent = t.emptyTitle;
+      document.getElementById('empty-filter-desc').textContent = t.emptyDesc;
+
+      document.getElementById('label-size-chart-btn').textContent = t.sizeChartBtn;
+      document.getElementById('label-wash-care-btn').textContent = t.washCareBtn;
+      document.getElementById('sc-col-size').textContent = t.scSize;
+      document.getElementById('sc-col-chest').textContent = t.scChest;
+      document.getElementById('sc-col-length').textContent = t.scLength;
+      document.getElementById('sc-col-shoulders').textContent = t.scShoulders;
+      document.getElementById('wash-line-1').textContent = t.wash1;
+      document.getElementById('wash-line-2').textContent = t.wash2;
+      document.getElementById('wash-line-3').textContent = t.wash3;
+
+      document.getElementById('btn-footer-retour').textContent = t.retour;
+      document.getElementById('lang-btn-code').textContent = t.langBtnLabel;
+      document.getElementById('check-lang-fr').classList.toggle('hidden', lang !== 'fr');
+      document.getElementById('check-lang-en').classList.toggle('hidden', lang !== 'en');
+
+      document.getElementById('footer-info-heading').textContent = t.infoHeading;
+      document.getElementById('footer-size-chart').textContent = t.footerSizeChart;
+      document.getElementById('footer-contact').textContent = t.footerContact;
+      document.getElementById('footer-social-heading').textContent = t.socialHeading;
+      document.getElementById('footer-copyright').textContent = t.copyright;
+
+      document.getElementById('menu-nav-all').textContent = t.menuAll;
+      document.getElementById('menu-nav-available').textContent = t.menuAvailable;
+      document.getElementById('menu-nav-about').textContent = t.menuAbout;
+      document.getElementById('menu-collection-sub').textContent = t.menuSub;
+
+      document.getElementById('search-input').placeholder = t.searchPlaceholder;
+      document.getElementById('close-search').textContent = t.searchClose;
+
+      document.getElementById('profile-modal-title').textContent = t.profileTitle;
+      updateProfileGreeting();
+      document.getElementById('tab-profile-pseudo').textContent = t.tabPseudo;
+      document.getElementById('tab-profile-payment').textContent = t.tabPayment;
+      document.getElementById('label-pseudo-input').textContent = t.labelPseudo;
+      document.getElementById('profile-pseudo-input').placeholder = t.placeholderPseudo;
+      document.getElementById('label-city-input').textContent = t.labelCity;
+      document.getElementById('profile-city-input').placeholder = t.placeholderCity;
+      document.getElementById('save-profile-btn').textContent = t.saveProfile;
+      document.getElementById('label-payment-method').textContent = t.labelPayMethod;
+      document.getElementById('pay-sub-momo').textContent = t.paySubMomo;
+      document.getElementById('pay-title-card').textContent = t.payTitleCard;
+      document.getElementById('pay-sub-card').textContent = t.paySubCard;
+      document.getElementById('pay-title-cod').textContent = t.payTitleCod;
+      document.getElementById('pay-sub-cod').textContent = t.paySubCod;
+      document.getElementById('label-currency-select').textContent = t.labelCurrency;
+      document.getElementById('close-card').textContent = t.confirmBtn;
+
+      document.getElementById('cart-drawer-title').textContent = t.cartTitle;
+      document.getElementById('cart-total-label').textContent = t.cartTotal;
+      document.getElementById('checkout-btn').textContent = t.checkoutBtn;
+
+      renderProducts();
+      updateCartUI();
+      if (activeProductId) updateDetailView();
+    }
+
+    function updateProfileGreeting() {
+      const t = i18n[currentLang];
+      const greetingEl = document.getElementById('profile-greeting');
+      if (userProfile.pseudo && userProfile.pseudo.trim() !== '') {
+        greetingEl.textContent = `${t.profileHello} ${userProfile.pseudo.trim()}`;
+      } else {
+        greetingEl.textContent = t.profileWelcome;
+      }
+    }
+
     // Calcule le stock cumulé de toutes les déclinaisons d'un produit
     function getProductTotalStock(product) {
       return product.variants.reduce((sum, v) => sum + v.stock, 0);
@@ -888,6 +1270,7 @@
     function renderProducts() {
       const container = document.getElementById('products-container');
       const emptyMsg = document.getElementById('empty-filter-msg');
+      const t = i18n[currentLang];
 
       const filtered = products.filter(p => {
         if (currentFilter === 'available') {
@@ -914,7 +1297,7 @@
           : '';
 
         const outOfStockBadgeHtml = isOutOfStock
-          ? `<span class="block text-center text-[10px] font-black uppercase tracking-[0.18em] text-[#47141E] mb-2">ÉPUISÉ</span>`
+          ? `<span class="block text-center text-[10px] font-black uppercase tracking-[0.18em] text-[#47141E] mb-2">${t.soldOut}</span>`
           : '';
 
         return `
@@ -985,11 +1368,11 @@
     function updateDetailView() {
       const product = products.find(p => p.id === activeProductId);
       if (!product) return;
+      const t = i18n[currentLang];
 
       const variant = product.variants[activeVariantIndex];
       const hasMultipleVariants = product.variants.length > 1;
 
-      // Flèches de la miniature du bas : affichées uniquement s'il y a plusieurs couleurs
       const thumbPrevBtn = document.getElementById('detail-thumb-prev');
       const thumbNextBtn = document.getElementById('detail-thumb-next');
       if (hasMultipleVariants) {
@@ -1000,21 +1383,17 @@
         thumbNextBtn.classList.add('hidden');
       }
 
-      // Image du haut (ex: AB1.png / AB2.png, AC1.png / AC2.png, AD1.png / AD2.png, etc.)
       const heroImg = document.getElementById('detail-hero-img');
       heroImg.src = variant.heroImages[activeHeroIndex];
 
-      // Miniature du bas (ex: B1.png, C1.png, C2.png, C3.png, D1.png, D2.png, E1.png)
       const thumbImg = document.getElementById('detail-thumb-img');
       thumbImg.src = variant.thumbImage;
 
-      // Titre, variante, prix et description
       document.getElementById('detail-name').textContent = variant.titleBold;
       document.getElementById('detail-variant').textContent = variant.titleRegular;
       document.getElementById('detail-price').textContent = formatPrice(product.priceCFA);
-      document.getElementById('detail-description').innerHTML = variant.descriptionHtml;
+      document.getElementById('detail-description').innerHTML = variant.descriptionHtml[currentLang] || variant.descriptionHtml.fr;
 
-      // Stock et état épuisé (0)
       const stockBadge = document.getElementById('detail-stock-count');
       const addBtn = document.getElementById('detail-add-cart-btn');
       const decBtn = document.getElementById('detail-decrement-btn');
@@ -1024,11 +1403,11 @@
       if (variant.stock <= 0) {
         thumbImg.classList.add('opacity-40');
         addBtn.disabled = true;
-        addBtn.textContent = 'ÉPUISÉ';
+        addBtn.textContent = t.soldOut;
       } else {
         thumbImg.classList.remove('opacity-40');
         addBtn.disabled = false;
-        addBtn.textContent = 'AJOUTER AU PANIER';
+        addBtn.textContent = t.addToCart;
       }
 
       const inCartQty = cart
@@ -1037,7 +1416,7 @@
       decBtn.disabled = inCartQty <= 0;
     }
 
-    // Flèches de la bannière photo du haut (boucle entre les 2 photos du haut de la couleur active)
+    // Flèches de la bannière photo du haut
     document.getElementById('detail-hero-prev').addEventListener('click', () => {
       const product = products.find(p => p.id === activeProductId);
       if (!product) return;
@@ -1054,7 +1433,7 @@
       document.getElementById('detail-hero-img').src = variant.heroImages[activeHeroIndex];
     });
 
-    // Flèches de la miniature du bas (changement de couleur indépendant avec ses propres images haut & bas)
+    // Flèches de la miniature du bas
     document.getElementById('detail-thumb-prev').addEventListener('click', () => {
       const product = products.find(p => p.id === activeProductId);
       if (!product || product.variants.length <= 1) return;
@@ -1118,7 +1497,7 @@
       updateDetailView();
       updateCartUI();
       renderProducts();
-      showToast(`${variant.titleBold}${labelVariant} (${selectedSize}) ajouté au panier`);
+      showToast(`${variant.titleBold}${labelVariant} (${selectedSize}) ${i18n[currentLang].addedToast}`);
     });
 
     // Bouton "-" : retirer 1 unité ajoutée en trop pour la couleur active
@@ -1145,13 +1524,14 @@
       updateDetailView();
       updateCartUI();
       renderProducts();
-      showToast(`1 unité retirée (${removedItem.size})`);
+      showToast(`${i18n[currentLang].removedToast} (${removedItem.size})`);
     });
 
     // Mise à jour de l'interface panier
     function updateCartUI() {
       const badge = document.getElementById('cart-badge');
       const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const t = i18n[currentLang];
 
       if (totalItems > 0) {
         badge.textContent = totalItems;
@@ -1166,7 +1546,7 @@
       if (cart.length === 0) {
         list.innerHTML = `
           <div class="py-12 text-center">
-            <p class="text-sm font-bold text-[#47141E]/60">Votre panier est vide.</p>
+            <p class="text-sm font-bold text-[#47141E]/60">${t.cartEmpty}</p>
           </div>
         `;
         totalEl.textContent = formatPrice(0);
@@ -1255,7 +1635,7 @@
           setFilter('available');
           document.getElementById('wardrobe-grid').scrollIntoView({ behavior: 'smooth' });
         } else if (action === 'about') {
-          showToast('NOVANOD™ — JUST AS YOU ARE');
+          showToast('NOVANOD™ — EXIST AS YOU ARE');
         }
       });
     });
@@ -1276,6 +1656,7 @@
 
     function updateSearchResults(query) {
       const q = query.trim().toLowerCase();
+      const t = i18n[currentLang];
       const matches = products.filter(p =>
         p.name.toLowerCase().includes(q) ||
         p.variant.toLowerCase().includes(q) ||
@@ -1283,7 +1664,7 @@
       );
 
       if (matches.length === 0) {
-        searchResults.innerHTML = `<p class="py-4 text-center text-xs text-[#47141E]/60">Aucun résultat pour "${query}"</p>`;
+        searchResults.innerHTML = `<p class="py-4 text-center text-xs text-[#47141E]/60">${t.noSearchResult} "${query}"</p>`;
         return;
       }
 
@@ -1315,10 +1696,79 @@
     document.getElementById('search-backdrop').addEventListener('click', () => searchModal.classList.add('hidden'));
     searchInput.addEventListener('input', (e) => updateSearchResults(e.target.value));
 
-    // Carte / Devise
+    // Menu Profil (Nom / pseudo & Modalité de paiement)
     const cardModal = document.getElementById('card-modal');
-    document.getElementById('btn-card').addEventListener('click', () => cardModal.classList.remove('hidden'));
+    const tabPseudoBtn = document.getElementById('tab-profile-pseudo');
+    const tabPaymentBtn = document.getElementById('tab-profile-payment');
+    const panePseudo = document.getElementById('pane-profile-pseudo');
+    const panePayment = document.getElementById('pane-profile-payment');
+
+    function setProfileTab(tab) {
+      if (tab === 'pseudo') {
+        tabPseudoBtn.classList.add('nod-btn-active');
+        tabPseudoBtn.classList.remove('nod-btn-inactive');
+        tabPaymentBtn.classList.add('nod-btn-inactive');
+        tabPaymentBtn.classList.remove('nod-btn-active');
+        panePseudo.classList.remove('hidden');
+        panePayment.classList.add('hidden');
+      } else {
+        tabPaymentBtn.classList.add('nod-btn-active');
+        tabPaymentBtn.classList.remove('nod-btn-inactive');
+        tabPseudoBtn.classList.add('nod-btn-inactive');
+        tabPseudoBtn.classList.remove('nod-btn-active');
+        panePayment.classList.remove('hidden');
+        panePseudo.classList.add('hidden');
+      }
+    }
+
+    function syncPaymentMethodUI() {
+      document.querySelectorAll('.pay-method-btn').forEach(btn => {
+        const isSelected = btn.dataset.pay === userProfile.paymentMethod;
+        btn.classList.toggle('border-[#EE2B47]', isSelected);
+        btn.classList.toggle('border-[1.5px]', isSelected);
+        btn.classList.toggle('bg-[#EE2B47]/5', isSelected);
+        btn.classList.toggle('border-[#C87D89]', !isSelected);
+        btn.classList.toggle('bg-white', !isSelected);
+        const check = btn.querySelector('.pay-check');
+        if (check) check.classList.toggle('hidden', !isSelected);
+      });
+    }
+
+    document.getElementById('btn-card').addEventListener('click', () => {
+      document.getElementById('profile-pseudo-input').value = userProfile.pseudo || '';
+      document.getElementById('profile-city-input').value = userProfile.city || '';
+      updateProfileGreeting();
+      syncPaymentMethodUI();
+      setProfileTab('pseudo');
+      cardModal.classList.remove('hidden');
+    });
+
+    tabPseudoBtn.addEventListener('click', () => setProfileTab('pseudo'));
+    tabPaymentBtn.addEventListener('click', () => setProfileTab('payment'));
+
+    document.getElementById('save-profile-btn').addEventListener('click', () => {
+      userProfile.pseudo = document.getElementById('profile-pseudo-input').value.trim();
+      userProfile.city = document.getElementById('profile-city-input').value.trim();
+      try {
+        localStorage.setItem('novanod_profile', JSON.stringify(userProfile));
+      } catch (e) {}
+      updateProfileGreeting();
+      showToast(userProfile.pseudo ? `${i18n[currentLang].profileSavedToast} (${userProfile.pseudo})` : i18n[currentLang].profileSavedToast);
+      setProfileTab('payment');
+    });
+
+    document.querySelectorAll('.pay-method-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        userProfile.paymentMethod = btn.dataset.pay;
+        try {
+          localStorage.setItem('novanod_profile', JSON.stringify(userProfile));
+        } catch (e) {}
+        syncPaymentMethodUI();
+      });
+    });
+
     document.getElementById('close-card').addEventListener('click', () => cardModal.classList.add('hidden'));
+    document.getElementById('close-card-x').addEventListener('click', () => cardModal.classList.add('hidden'));
     document.getElementById('card-backdrop').addEventListener('click', () => cardModal.classList.add('hidden'));
 
     document.querySelectorAll('.currency-btn').forEach(btn => {
@@ -1331,7 +1781,7 @@
         renderProducts();
         updateCartUI();
         if (activeProductId) updateDetailView();
-        showToast(`Devise changée en ${currentCurrency}`);
+        showToast(`${i18n[currentLang].currencyToast} ${currentCurrency}`);
       });
     });
 
@@ -1345,18 +1795,47 @@
     document.getElementById('cart-backdrop').addEventListener('click', () => cartDrawer.classList.add('hidden'));
 
     document.getElementById('checkout-btn').addEventListener('click', () => {
+      const t = i18n[currentLang];
       if (cart.length === 0) {
-        showToast('Votre panier est vide');
+        showToast(t.cartEmpty);
         return;
       }
       cart = [];
       updateCartUI();
       if (activeProductId) updateDetailView();
       cartDrawer.classList.add('hidden');
-      showToast('Commande validée ! Merci pour votre confiance.');
+      showToast(userProfile.pseudo ? `${t.orderValidatedToast} (${userProfile.pseudo})` : t.orderValidatedToast);
     });
 
-    // Bouton RETOUR en bas de page
+    // Bouton RETOUR & Sélecteur de langue EN ^ en bas de page
+    const langBtn = document.getElementById('btn-footer-lang');
+    const langDropdown = document.getElementById('lang-dropdown');
+    const langCaret = document.getElementById('lang-btn-caret');
+
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = langDropdown.classList.toggle('hidden');
+      langCaret.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+
+    document.querySelectorAll('.lang-option').forEach(opt => {
+      opt.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const selectedLang = opt.dataset.lang;
+        langDropdown.classList.add('hidden');
+        langCaret.style.transform = 'rotate(0deg)';
+        applyLanguage(selectedLang);
+        showToast(i18n[selectedLang].langToast);
+      });
+    });
+
+    document.addEventListener('click', () => {
+      if (!langDropdown.classList.contains('hidden')) {
+        langDropdown.classList.add('hidden');
+        langCaret.style.transform = 'rotate(0deg)';
+      }
+    });
+
     document.getElementById('btn-footer-retour').addEventListener('click', () => {
       if (activeProductId) {
         closeProductDetail();
@@ -1366,11 +1845,11 @@
     });
 
     document.getElementById('footer-size-chart').addEventListener('click', () => {
-      showToast('Guide des tailles : Coupe unisexe fidèle à la taille');
+      showToast(i18n[currentLang].sizeGuideToast);
     });
 
     document.getElementById('footer-contact').addEventListener('click', () => {
-      showToast('Contact : @nod._.files sur Instagram & TikTok');
+      showToast(i18n[currentLang].contactToast);
     });
 
     // Initialisation au chargement
